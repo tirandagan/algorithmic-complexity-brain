@@ -25,7 +25,7 @@ source_urls: []
 
 ## Current State
 
-The CS 601 brain is built: 19 lecture notes, 42 concept notes, 24 problem-set coaching notes, 8 study hubs, 41 infographics, 13 tested labs and a 157-source ledger. A fresh-eyes correctness review of every lecture by a different builder fixed 98 errors.
+The CS 601 brain is built through the last lecture: 22 lecture notes, 49 concept notes, 24 problem-set coaching notes, 9 study hubs (including the [[Act IV Quiz]]), 47 infographics, 16 tested labs and a 193-source ledger. A fresh-eyes correctness review of every lecture by a different builder fixed errors before release. L20 to L22 (log space, NL = coNL, hierarchy theorems, BPP, interactive proofs) were added on 2026-12-10.
 
 ## Next Action
 
@@ -36,8 +36,8 @@ The CS 601 brain is built: 19 lecture notes, 42 concept notes, 24 problem-set co
 
 ## Open Gaps
 
-- Exam dates and scope are not in the supplied materials.
-- Whether L, NL and the hierarchy theorems are examinable is unconfirmed.
+- The L22 slides give the final's slot (Wednesday, December 9, 10:30 am to 1:30 pm); the midterm date, exam formats and exact scope are not in the supplied materials.
+- Whether Act IV (L20 to L22) is examinable is unconfirmed; the Final Review assumes it is.
 
 ## Related
 

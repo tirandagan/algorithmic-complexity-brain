@@ -12,7 +12,7 @@ tags:
 
 # 030. Immerman (1988) and Szelepcsenyi (1987) - Nondeterministic Space is Closed Under
 
-Ledger: 030 | confidence: evidence-based | fold: [[Space Complexity]] | lectures: L18 | status: distilled.
+Ledger: 030 | confidence: evidence-based | fold: [[Space Complexity]], [[Immerman-Szelepcsenyi Theorem]] | lectures: L18, L20-L21 | status: distilled.
 
 ## What It Established
 
@@ -24,7 +24,7 @@ The analogous question for time, NP versus coNP, remains open.
 
 ## Why It Matters For CS 601
 
-Context for L18's space classes and why space behaves differently from time.
+Context for L18's space classes and the full inductive-counting proof in L20 and L21; why space behaves differently from time.
 
 ## Ledger Sources
 
@@ -35,5 +35,6 @@ Context for L18's space classes and why space behaves differently from time.
 ## Brain Hooks
 
 - Folded concept: [[Space Complexity]]
+- Folded concept: [[Immerman-Szelepcsenyi Theorem]]
 - Verification path: [[Claim Verification Flow]]
 - Source intake path: [[Source Intake Workflow]]

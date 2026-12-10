@@ -12,7 +12,7 @@ tags:
 
 # 001. Michael Sipser - Introduction to the Theory of Computation, 3rd edition (2012)
 
-Ledger: 001 | confidence: evidence-based | fold: [[What Is a Computation]], [[Deterministic Finite Automata]], [[Church-Turing Thesis]] | lectures: L01-L19 | status: distilled.
+Ledger: 001 | confidence: evidence-based | fold: [[What Is a Computation]], [[Deterministic Finite Automata]], [[Church-Turing Thesis]] | lectures: L01-L22 | status: distilled.
 
 ## What It Established
 

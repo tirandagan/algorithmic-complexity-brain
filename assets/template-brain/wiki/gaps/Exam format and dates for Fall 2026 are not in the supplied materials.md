@@ -4,7 +4,7 @@ title: "Exam format and dates for Fall 2026 are not in the supplied materials"
 domain: "Theory of computation and computational complexity at the PhD core-course level, following Stevens CS 601 Algorithmic Complexity (Fall 2026, instructor Sandeep Bhatt) and Michael Sipser's Introduction to the Theory of Computation (3rd edition): finite automata, nondeterminism, regular expressions and Kleene's theorem, the pumping lemma and DFA minimization; context-free grammars, Chomsky normal form, pushdown automata, the CFG-PDA equivalence and the CFL pumping lemma; Turing machines and their variants, the Church-Turing thesis, recognizable versus decidable languages, diagonalization and the halting problem; undecidability by reduction, mapping reducibility, Rice's theorem, the recursion theorem, the computation-history method, linear bounded automata and the Post Correspondence Problem; time complexity, P, NP, the Cook-Levin theorem and NP-completeness reductions; approximation algorithms for NP-hard optimization problems; and space complexity, Savitch's theorem, PSPACE-completeness, TQBF, formula games and generalized geography; taught through story-driven notes, illustrations, animated infographics, visual concept maps and interactive labs, grounded in Sipser and the original primary-source papers"
 status: "seed"
 created: "{{date}}"
-updated: "{{date}}"
+updated: "2026-12-10"
 tags:
   - "domain/theory-of-computation-and-computational-complexity-at-the-phd-co"
   - "type/gap"
@@ -23,6 +23,9 @@ source_urls: []
 # Exam format and dates for Fall 2026 are not in the supplied materials
 
 Confidence tag: practitioner.
+
+> [!info] Partly resolved 2026-12-10
+> The L22 slides give the final's slot: Wednesday, December 9, 10:30 am to 1:30 pm (three hours). The midterm date, both exams' format, and their exact scope are still not in the supplied materials; [[Midterm Review]] and [[Final Review]] keep their scope assumptions visible.
 
 This gap records a known missing evidence path.
 

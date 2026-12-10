@@ -24,6 +24,9 @@ source_urls: []
 
 Confidence tag: practitioner.
 
+> [!info] Answered in the Course Map
+> The question was seeded when the course had 19 lectures; it now has 22. The [[Course Map]] gives the one idea and headline result of every lecture in four acts, and the [[Act IV Quiz]] covers the three added on 2026-12-10.
+
 This question records a research decision that needs a dated source.
 
 ## Evidence Callouts

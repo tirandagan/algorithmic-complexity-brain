@@ -317,6 +317,104 @@
         "node",
         "engines"
       ]
+    },
+    {
+      "id": "l20-path-nl-complete",
+      "question": "Does the brain explain why PATH is NL-complete under log-space reductions?",
+      "expected_note": "Log Space and NL",
+      "must_mention": [
+        "path",
+        "log-space",
+        "transducer"
+      ]
+    },
+    {
+      "id": "l20-immerman-szelepcsenyi",
+      "question": "Does the brain prove NL = coNL by inductive counting?",
+      "expected_note": "Immerman-Szelepcsenyi Theorem",
+      "must_mention": [
+        "inductive counting",
+        "conl"
+      ]
+    },
+    {
+      "id": "l21-hierarchy-theorems",
+      "question": "Does the brain cover the space and time hierarchy theorems with space constructibility?",
+      "expected_note": "Hierarchy Theorems",
+      "must_mention": [
+        "constructible",
+        "diagonal"
+      ]
+    },
+    {
+      "id": "l21-bpp-amplification",
+      "question": "Does the brain define BPP and explain amplification?",
+      "expected_note": "Probabilistic Computation and BPP",
+      "must_mention": [
+        "amplification",
+        "majority",
+        "bpp"
+      ]
+    },
+    {
+      "id": "l21-iso-protocol",
+      "question": "Does the brain give the interactive proof for graph non-isomorphism?",
+      "expected_note": "Interactive Proofs",
+      "must_mention": [
+        "isomorph",
+        "prover",
+        "verifier"
+      ]
+    },
+    {
+      "id": "l22-sumcheck",
+      "question": "Does the brain show #SAT is in IP by arithmetization and sum-check?",
+      "expected_note": "Arithmetization and Sum-Check",
+      "must_mention": [
+        "#sat",
+        "arithmetiz",
+        "conp"
+      ]
+    },
+    {
+      "id": "l22-schwartz-zippel",
+      "question": "Does the brain state and prove the Schwartz-Zippel lemma?",
+      "expected_note": "Schwartz-Zippel Lemma",
+      "must_mention": [
+        "degree",
+        "field",
+        "random"
+      ]
+    },
+    {
+      "id": "act-iv-quiz",
+      "question": "Is there a quiz covering L20 to L22?",
+      "expected_note": "Act IV Quiz",
+      "must_mention": [
+        "nl = conl",
+        "bpp",
+        "schwartz-zippel"
+      ]
+    },
+    {
+      "id": "final-review-act-iv",
+      "question": "Does the Final Review cover Act IV?",
+      "expected_note": "Final Review",
+      "must_mention": [
+        "act iv",
+        "immerman",
+        "sum-check"
+      ]
+    },
+    {
+      "id": "class-zoo-bpp-ip",
+      "question": "Does the Class Zoo place BPP and IP and mark what is open?",
+      "expected_note": "Complexity Class Zoo",
+      "must_mention": [
+        "bpp",
+        "ip = pspace",
+        "open"
+      ]
     }
   ],
   "schema": "brainstein.eval-suite.v1",

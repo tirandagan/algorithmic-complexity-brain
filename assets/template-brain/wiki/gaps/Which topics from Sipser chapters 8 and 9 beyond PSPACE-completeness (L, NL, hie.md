@@ -2,9 +2,9 @@
 type: "gap"
 title: "Which topics from Sipser chapters 8 and 9 beyond PSPACE-completeness (L, NL, hie"
 domain: "Theory of computation and computational complexity at the PhD core-course level, following Stevens CS 601 Algorithmic Complexity (Fall 2026, instructor Sandeep Bhatt) and Michael Sipser's Introduction to the Theory of Computation (3rd edition): finite automata, nondeterminism, regular expressions and Kleene's theorem, the pumping lemma and DFA minimization; context-free grammars, Chomsky normal form, pushdown automata, the CFG-PDA equivalence and the CFL pumping lemma; Turing machines and their variants, the Church-Turing thesis, recognizable versus decidable languages, diagonalization and the halting problem; undecidability by reduction, mapping reducibility, Rice's theorem, the recursion theorem, the computation-history method, linear bounded automata and the Post Correspondence Problem; time complexity, P, NP, the Cook-Levin theorem and NP-completeness reductions; approximation algorithms for NP-hard optimization problems; and space complexity, Savitch's theorem, PSPACE-completeness, TQBF, formula games and generalized geography; taught through story-driven notes, illustrations, animated infographics, visual concept maps and interactive labs, grounded in Sipser and the original primary-source papers"
-status: "seed"
+status: "active"
 created: "{{date}}"
-updated: "{{date}}"
+updated: "2026-12-10"
 tags:
   - "domain/theory-of-computation-and-computational-complexity-at-the-phd-co"
   - "type/gap"
@@ -24,7 +24,10 @@ source_urls: []
 
 Confidence tag: practitioner.
 
-This gap records a known missing evidence path.
+> [!done] Resolved 2026-12-10
+> The instructor added three lectures that settle this: L20 covers L, NL, log-space reductions, PATH NL-completeness and NL = coNL; L21 covers the space and time hierarchy theorems, BPP and interactive proofs; L22 covers #SAT $\in$ IP. They are taught in [[L20 Sublinear Space and NL]], [[L21 Hierarchy Theorems, BPP and Interactive Proofs]] and [[L22 Interactive Proofs and Sharp SAT]], and reviewed in [[Final Review]] and [[Act IV Quiz]]. Whether they are on the final is still unconfirmed.
+
+This gap recorded a known missing evidence path.
 
 ## Evidence Callouts
 

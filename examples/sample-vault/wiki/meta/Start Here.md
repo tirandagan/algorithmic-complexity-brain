@@ -24,7 +24,7 @@ source_urls: []
 
 # Start Here
 
-**CS 601 Algorithmic Complexity** (Stevens, Fall 2026, Prof. Sandeep Bhatt; Sipser 3rd ed.) as a learning brain: 19 story-driven lecture notes, animated infographics, 13 browser labs plus deep links into the companion app, concept cards, problem-set coaching with hint ladders, and review packs.
+**CS 601 Algorithmic Complexity** (Stevens, Fall 2026, Prof. Sandeep Bhatt; Sipser 3rd ed.) as a learning brain: 22 story-driven lecture notes, animated infographics, 16 browser labs plus deep links into the companion app, concept cards, problem-set coaching with hint ladders, and review packs.
 
 ![[course-map.svg]]
 
@@ -35,7 +35,7 @@ source_urls: []
 3. Work the **Practice problems** with the solutions folded, then take the **Self-check**.
 4. Doing a problem set? Open its coaching note from [[wiki/problem-sets/_index|Problem Sets Hub]] and climb the hint ladder one rung at a time.
 5. Keep [[Proof Techniques]], the [[Reduction Atlas]] and the [[Complexity Class Zoo]] open while you write proofs.
-6. Before exams: [[Midterm Review]], [[Final Review]] and the [[Misconception Catalog]].
+6. Before exams: [[Midterm Review]], [[Final Review]], the [[Act IV Quiz]] and the [[Misconception Catalog]].
 
 ## If you are maintaining the brain
 

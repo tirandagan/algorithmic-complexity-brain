@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sum-Check Protocol Lab: #SAT in IP - CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .poly { font-family: var(--mono); font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+    .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 14px; margin: 8px 0; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    .truth { color: var(--violet); }
+    .chk { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--ink); }
+    .chk input { width: auto; }
+    .fresh { animation: fadein .45s ease-out; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .bar-label { fill: var(--ink); font: 13px var(--sans); }
+    .bar-val { fill: var(--ink); font: 600 13px var(--mono); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .stage h2 { margin-top: 4px; }
+    .path-node { stroke-width: 2.5; }
+    .ok-text { fill: var(--accept); }
+    .bad-text { fill: var(--reject); }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L22 · Sipser §10.4</span>
+    <h1>Sum-Check Protocol: #SAT ∈ IP</h1>
+  </header>
+  <p class="lab-goal">Arithmetize a small CNF formula, then play verifier against an honest or a crooked prover. Watch one random path replace the exponential tree of counts, and measure how often a liar survives against the bound (Σ dᵢ)/q.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>Formula, field and claim</h2>
+      <label for="preset-sel">Preset</label>
+      <select id="preset-sel"></select>
+
+      <label for="formula-in">CNF formula over x1..x4 (! for NOT, | for OR, &amp; for AND)</label>
+      <input type="text" id="formula-in" spellcheck="false" autocomplete="off">
+
+      <div class="row">
+        <div style="flex:1; min-width:90px;">
+          <label for="q-in">Prime q</label>
+          <input type="number" id="q-in" min="3" max="65521" step="1">
+        </div>
+        <div style="flex:1; min-width:90px;">
+          <label for="k-in">Claimed k</label>
+          <input type="number" id="k-in" min="0" step="1">
+        </div>
+      </div>
+
+      <label for="strategy-sel">Prover</label>
+      <select id="strategy-sel"></select>
+      <p class="muted" id="strategy-note" style="font-size:13px; margin:6px 0 0;"></p>
+
+      <label for="r-in">Verifier's r₁, r₂, … (optional, comma-separated; blank means random)</label>
+      <input type="text" id="r-in" placeholder="e.g. 5, 3" spellcheck="false" autocomplete="off">
+
+      <div class="row">
+        <button id="btn-run" class="primary">New run</button>
+        <button id="btn-step">Step</button>
+        <button id="btn-play">Play</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div class="row">
+        <button id="btn-trials">Run 1000 trials</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="truth-chk"> Show the truth (values the verifier cannot see)</label>
+
+      <div id="status-box" class="status note" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Protocol visualization">
+      <h2>Arithmetization</h2>
+      <dl class="kv" id="arith-box"></dl>
+      <h2>One random path instead of 2<sup>m</sup> leaves</h2>
+      <svg id="path-svg" viewBox="0 0 640 300" role="img" aria-label="Sum-check path diagram"></svg>
+      <div class="table-wrap">
+        <table class="grid-table" id="round-table" aria-label="Rounds of the protocol"></table>
+      </div>
+    </section>
+  </div>
+
+  <div class="two-col">
+    <section class="panel" aria-label="Trials">
+      <h2>Many trials: empirical acceptance versus the bound</h2>
+      <p class="muted" style="font-size:14px; margin:0;">Same formula, q, k and prover; fresh random rᵢ each time.</p>
+      <svg id="bars-svg" viewBox="0 0 460 150" role="img" aria-label="Acceptance rates"></svg>
+      <div id="trials-box" class="status" aria-live="polite">Press "Run 1000 trials".</div>
+    </section>
+
+    <section class="panel" aria-label="Schwartz-Zippel playground">
+      <h2>Schwartz-Zippel playground</h2>
+      <label for="sz-preset">Preset</label>
+      <select id="sz-preset"></select>
+      <label for="sz-a">Polynomial A</label>
+      <input type="text" id="sz-a" spellcheck="false" autocomplete="off">
+      <label for="sz-b">Polynomial B</label>
+      <input type="text" id="sz-b" spellcheck="false" autocomplete="off">
+      <label for="sz-q">Prime q</label>
+      <input type="number" id="sz-q" min="2" step="1">
+      <div class="row">
+        <button id="sz-once" class="primary">Test at one random point</button>
+        <button id="sz-many">Test at 1000 points</button>
+      </div>
+      <div id="sz-box" class="status" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch-1">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Completeness.</strong> Find the true count #φ for the "3 variables, 3 clauses" preset without the truth toggle, set k to it, choose the honest prover and step to an accept.</div>
+    </div>
+    <div class="challenge" id="ch-2">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>The lie dies at the bottom.</strong> With a false k and any crooked prover, step through a run where every sum check passes and the verifier rejects only at the final evaluation of p<sub>φ</sub>(r₁, …, r<sub>m</sub>).</div>
+    </div>
+    <div class="challenge" id="ch-3">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Make the liar lucky.</strong> On the two-clause preset (k = 3, linear patch), type r values that let the crooked prover be accepted. Which value of r₁ washes the lie out, and why exactly that one?</div>
+    </div>
+    <div class="challenge" id="ch-4">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Measure soundness.</strong> Run 1000 trials of the max-roots cheater on a false claim. Before you press the button, predict the exact acceptance 1 − Π(1 − dᵢ/q); then compare with the bound (Σ dᵢ)/q.</div>
+    </div>
+    <div class="challenge" id="ch-5">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Break the lemma?</strong> In the playground, find A and B with A − B a nonzero polynomial that vanishes at every point of F<sub>q</sub>. Then explain why Schwartz-Zippel is not violated.</div>
+    </div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>One path, not a tree.</strong> The naive protocol checks #φ(a₁…aᵢ) = #φ(a₁…aᵢ0) + #φ(a₁…aᵢ1) at every node of a binary tree with 2<sup>m</sup> leaves. Sum-check asks for that identity once per level, as a polynomial gᵢ(z) of degree at most dᵢ, and then follows a single random branch z = rᵢ. Because p<sub>φ</sub> is a polynomial, the identity holds at every field point, not only at 0 and 1.</p>
+    <p><strong>Why a liar is caught.</strong> If the current claim is false, any gᵢ that passes the sum check differs from the true sᵢ. Two different polynomials of degree at most dᵢ agree on at most dᵢ points, so the false claim survives round i with probability at most dᵢ/q. A union bound over the rounds gives acceptance at most (Σ dᵢ)/q ≤ m·d/q, and the last claim is checked directly against p<sub>φ</sub>(r₁, …, r<sub>m</sub>). The verifier never sees the 2<sup>m</sup> assignments: it does m sum checks, m random draws and one evaluation.</p>
+    <p><strong>Why the field matters.</strong> The root bound needs a field (q prime). It also needs q &gt; 2<sup>m</sup> so that counts are not confused modulo q, and q much larger than m·d so the bound is small. The degree check is essential: without it the prover could send a high-degree polynomial that agrees with the truth on many points.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture: <code>../wiki/lectures/L22 Interactive Proofs and Sharp SAT.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=beyond" target="_blank" rel="noopener">The wider landscape</a>
+  </footer>
+</main>
+
+<script src="engines/sumcheck-protocol.js"></script>
+<script>
+(function () {
+  const E = window.Lab_sumcheckProtocol;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const SUB = ['₀', '₁', '₂', '₃', '₄', '₅'];
+
+  const presetSel = $('preset-sel'), formulaIn = $('formula-in'), qIn = $('q-in'), kIn = $('k-in');
+  const strategySel = $('strategy-sel'), strategyNote = $('strategy-note'), rIn = $('r-in');
+  const statusBox = $('status-box'), arithBox = $('arith-box'), pathSvg = $('path-svg'), roundTable = $('round-table');
+  const truthChk = $('truth-chk'), btnPlay = $('btn-play'), btnStep = $('btn-step');
+  const trialsBox = $('trials-box'), barsSvg = $('bars-svg');
+  const szPreset = $('sz-preset'), szA = $('sz-a'), szB = $('sz-b'), szQ = $('sz-q'), szBox = $('sz-box');
+
+  let run = null, cnf = null, steps = [], stepIdx = 0, timer = null, lastShown = -1;
+  let presetKey = 'slide';
+  const done = {};
+  const rng = E.makeRng((Date.now() >>> 0) ^ 0x5bd1e995);
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function mark(id) {
+    if (done[id]) return;
+    done[id] = true;
+    const c = $(id);
+    if (c) { c.classList.add('done'); c.querySelector('.check').textContent = '✓'; }
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  function stopPlay() { if (timer) { clearInterval(timer); timer = null; btnPlay.textContent = 'Play'; } }
+  function setStatus(text, kind) { statusBox.className = 'status ' + (kind || 'note'); statusBox.textContent = text; }
+  function polyStr(c, q) {
+    const a = E.uToString(c, q), b = E.uToSignedString(c, q);
+    return a === b ? a : a + '  (≡ ' + b + ')';
+  }
+
+  for (const [k, p] of Object.entries(E.PRESETS)) {
+    const o = document.createElement('option'); o.value = k; o.textContent = p.name; presetSel.appendChild(o);
+  }
+  for (const [k, s] of Object.entries(E.STRATEGIES)) {
+    const o = document.createElement('option'); o.value = k; o.textContent = s.name; strategySel.appendChild(o);
+  }
+  for (const [k, p] of Object.entries(E.SZ_PRESETS)) {
+    const o = document.createElement('option'); o.value = k; o.textContent = p.name; szPreset.appendChild(o);
+  }
+
+  function loadPreset(key) {
+    const p = E.PRESETS[key];
+    presetKey = key;
+    formulaIn.value = p.formula; qIn.value = p.q; kIn.value = p.k; strategySel.value = p.strategy; rIn.value = '';
+    strategyNote.textContent = E.STRATEGIES[p.strategy].note;
+  }
+
+  function parseRs() {
+    const t = rIn.value.trim();
+    if (!t) return [];
+    return t.split(/[,\s]+/).filter(Boolean).map((x) => {
+      const v = Number(x);
+      if (!Number.isInteger(v)) throw new Error('r values must be integers.');
+      return v;
+    });
+  }
+
+  function buildSteps(res) {
+    const s = [{ kind: 'setup' }];
+    if (res.rejectRound === 0) { s.push({ kind: 'range' }); return s; }
+    for (const r of res.rounds) {
+      s.push({ kind: 'send', i: r.i });
+      if (r.r !== null) s.push({ kind: 'challenge', i: r.i });
+    }
+    if (res.finalValue !== null) s.push({ kind: 'final' });
+    return s;
+  }
+
+  function newRun() {
+    stopPlay();
+    try {
+      cnf = E.parseCNF(formulaIn.value);
+      const q = Number(qIn.value), k = Number(kIn.value);
+      const rsTyped = parseRs();
+      const rs = [];
+      for (let i = 0; i < cnf.m; i++) rs.push(rsTyped[i] !== undefined ? rsTyped[i] : Math.floor(rng() * q));
+      run = E.runProtocol(cnf, q, k, { strategy: strategySel.value, rs });
+      run.typedRs = rsTyped.length > 0;
+      steps = buildSteps(run);
+      stepIdx = 0; lastShown = -1;
+      renderArith();
+      render();
+    } catch (err) {
+      run = null; steps = []; arithBox.innerHTML = ''; pathSvg.innerHTML = ''; roundTable.innerHTML = '';
+      setStatus(err.message, 'bad');
+    }
+  }
+
+  function renderArith() {
+    const q = run.q, names = [];
+    for (let i = 1; i <= cnf.m; i++) names.push('x' + i);
+    const clauseLines = cnf.clauses.map((c) => E.pToString(E.clausePoly(c, cnf.m, null), names, null));
+    const pZ = E.arithmetize(cnf, null);
+    const truth = truthChk.checked;
+    const sumD = run.degs.reduce((a, b) => a + b, 0);
+    arithBox.innerHTML =
+      '<dt>φ</dt><dd>' + esc(E.cnfToString(cnf)) + '</dd>' +
+      '<dt>clauses</dt><dd>' + clauseLines.map((l) => '(' + esc(l) + ')').join(' · ') + '</dd>' +
+      '<dt>p<sub>φ</sub> over ℤ</dt><dd>' + esc(E.pToString(pZ, names, null)) + '</dd>' +
+      '<dt>field</dt><dd>F<sub>' + q + '</sub>, m = ' + cnf.m + ', 2<sup>m</sup> = ' + (1 << cnf.m) + '</dd>' +
+      '<dt>degree bounds</dt><dd>' + run.degs.map((d, i) => 'd' + SUB[i + 1] + ' = ' + d).join(', ') + ' (occurrences of each variable)</dd>' +
+      '<dt>soundness</dt><dd>Pr[accept a false k] ≤ (Σ dᵢ)/q = ' + sumD + '/' + q + ' ≈ ' + (sumD / q).toFixed(3) + '</dd>' +
+      (truth ? '<dt class="truth">truth</dt><dd class="truth">#φ = ' + run.trueCount + (run.k === run.trueCount ? ' (k is correct)' : ' (k = ' + run.k + ' is a lie)') + '</dd>' : '');
+  }
+
+  function render() {
+    if (!run) return;
+    const truth = truthChk.checked;
+    const st = steps[stepIdx];
+    const q = run.q, m = run.m;
+    // How far are we? roundsSent = rounds whose polynomial has been sent; challenged = rounds with r revealed.
+    let sent = 0, challenged = 0, finalShown = false;
+    for (let j = 0; j <= stepIdx; j++) {
+      const s = steps[j];
+      if (s.kind === 'send') sent = s.i;
+      if (s.kind === 'challenge') challenged = s.i;
+      if (s.kind === 'final') finalShown = true;
+    }
+    drawPath(sent, challenged, finalShown, truth);
+    drawTable(sent, challenged, truth);
+
+    const atEnd = stepIdx === steps.length - 1;
+    let msg = '', kind = 'note';
+    if (st.kind === 'setup') {
+      msg = 'Input ⟨φ, k⟩ with k = ' + run.k + '. The prover claims φ has exactly ' + run.k + ' satisfying assignments. Claim c₀ = ' + E.md(run.k, q) + ' (mod ' + q + ').';
+    } else if (st.kind === 'range') {
+      msg = run.reason; kind = 'bad';
+    } else if (st.kind === 'send') {
+      const r = run.rounds[st.i - 1];
+      msg = 'Round ' + st.i + ': P sends g' + SUB[st.i] + '(z) = ' + polyStr(r.g, q) + '. V checks degree ≤ ' + r.deg + (r.degOk ? ' ✓' : ' ✗') +
+        ' and g(0) + g(1) = ' + r.g0 + ' + ' + r.g1 + ' = ' + r.gSum + ' against the claim ' + r.claim + (r.sumOk ? ' ✓' : ' ✗') + '.';
+      if (!r.sumOk || !r.degOk) { msg += '\n' + run.reason; kind = 'bad'; }
+      else if (truth && r.lying) msg += '\nTruth: the claim ' + r.claim + ' is false (true value ' + r.trueClaim + '), so g differs from the true s' + SUB[st.i] + '(z) = ' + polyStr(r.s, q) + '.';
+    } else if (st.kind === 'challenge') {
+      const r = run.rounds[st.i - 1];
+      msg = 'V sends random r' + SUB[st.i] + ' = ' + r.r + '. New claim c' + SUB[st.i] + ' = g' + SUB[st.i] + '(' + r.r + ') = ' + r.newClaim + ' for #φ(' + run.prefix.slice(0, st.i).join(', ') + ').';
+      if (truth) {
+        if (r.lucky) { msg += '\nTruth: LUCKY. r' + SUB[st.i] + ' is a root of g − s, so the new claim happens to be true. The liar escapes.'; }
+        else if (r.lying) msg += '\nTruth: still a lie (true value ' + r.trueNew + ').';
+        else msg += '\nTruth: the claim is true.';
+      }
+    } else if (st.kind === 'final') {
+      msg = 'Final: V evaluates p_φ(' + run.prefix.join(', ') + ') = ' + run.finalValue + ' itself and compares it with c' + SUB[m] + ' = ' + run.finalClaim + '. ' + (run.accepted ? 'ACCEPT.' : 'REJECT.');
+      kind = run.accepted ? 'ok' : 'bad';
+    }
+    if (atEnd && st.kind !== 'final' && run.rejectRound !== null && kind !== 'bad') kind = 'bad';
+    setStatus('Step ' + (stepIdx + 1) + '/' + steps.length + '\n' + msg, kind);
+    btnStep.disabled = atEnd;
+
+    if (atEnd) checkRunChallenges();
+    lastShown = stepIdx;
+  }
+
+  function checkRunChallenges() {
+    const lie = run.k !== run.trueCount;
+    if (!lie && run.accepted && run.strategy === 'honest' && presetKey === 'three' && formulaIn.value.trim() === E.PRESETS.three.formula && !truthChk.checked) mark('ch-1');
+    if (lie && run.strategy !== 'honest' && run.rejectRound === run.m + 1) mark('ch-2');
+    if (lie && run.accepted && run.typedRs) mark('ch-3');
+  }
+
+  function drawPath(sent, challenged, finalShown, truth) {
+    const q = run.q, m = run.m;
+    const rowH = 92, top = 34;
+    const H = top + rowH * m + 96;
+    pathSvg.setAttribute('viewBox', '0 0 640 ' + H);
+    pathSvg.innerHTML = '';
+    const defs = el('defs');
+    const mk = el('marker', { id: 'sc-arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' });
+    mk.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--muted)' }));
+    defs.appendChild(mk);
+    pathSvg.appendChild(defs);
+    pathSvg.appendChild(el('text', { x: 18, y: 20, class: 'svg-small' }, 'claim nodes (left)  ·  what is sent and checked (right)'));
+
+    const cx = 70;
+    const nodeY = (i) => top + 18 + rowH * i;
+    const claimTrue = (i) => (i === 0 ? run.k === run.trueCount : run.rounds[i - 1].newClaim === run.rounds[i - 1].trueNew);
+    const claimVal = (i) => (i === 0 ? E.md(run.k, q) : run.rounds[i - 1].newClaim);
+
+    for (let i = 0; i <= m; i++) {
+      const visible = i === 0 || i <= challenged;
+      if (!visible) break;
+      const y = nodeY(i);
+      // node
+      let stroke = 'var(--accent)', fill = 'var(--accent-soft)';
+      if (truth) { const ok = claimTrue(i); stroke = ok ? 'var(--accept)' : 'var(--reject)'; fill = ok ? 'var(--accept-soft)' : 'var(--reject-soft)'; }
+      const g = el('g', { class: (i === challenged && stepIdx !== lastShown) || (i === 0 && stepIdx === 0) ? 'fresh' : '' });
+      g.appendChild(el('circle', { cx, cy: y, r: 22, fill, stroke, class: 'path-node' }));
+      g.appendChild(el('text', { x: cx, y: y + 5, 'text-anchor': 'middle', class: 'svg-label' }, 'c' + SUB[i]));
+      const label = i === 0 ? '#φ = k ?' : '#φ(' + run.prefix.slice(0, i).join(',') + ') ?';
+      g.appendChild(el('text', { x: cx + 32, y: y - 4, class: 'svg-label' }, label + '  claim = ' + claimVal(i)));
+      if (truth) g.appendChild(el('text', { x: cx + 32, y: y + 14, class: 'svg-small' }, 'true value ' + (i === 0 ? E.md(run.trueCount, q) : run.rounds[i - 1].trueNew) + (claimTrue(i) ? '  ✓' : '  (lie)')));
+      pathSvg.appendChild(g);
+
+      if (i < m && i + 1 <= sent) {
+        const r = run.rounds[i];
+        const gy = y + 46;
+        const g2 = el('g', { class: (i + 1 === sent && stepIdx !== lastShown && steps[stepIdx].kind === 'send') ? 'fresh' : '' });
+        // the two Boolean children that the sum check adds up
+        g2.appendChild(el('line', { x1: cx - 8, y1: y + 22, x2: cx - 40, y2: gy - 9, class: 'svg-edge' }));
+        g2.appendChild(el('line', { x1: cx + 8, y1: y + 22, x2: cx + 40, y2: gy - 9, class: 'svg-edge' }));
+        g2.appendChild(el('rect', { x: cx - 62, y: gy - 9, width: 40, height: 22, rx: 6, fill: 'var(--panel)', stroke: 'var(--line)' }));
+        g2.appendChild(el('rect', { x: cx + 22, y: gy - 9, width: 40, height: 22, rx: 6, fill: 'var(--panel)', stroke: 'var(--line)' }));
+        g2.appendChild(el('text', { x: cx - 42, y: gy + 7, 'text-anchor': 'middle', class: 'svg-small' }, String(r.g0)));
+        g2.appendChild(el('text', { x: cx + 42, y: gy + 7, 'text-anchor': 'middle', class: 'svg-small' }, String(r.g1)));
+        const tx = 150;
+        g2.appendChild(el('text', { x: tx, y: gy - 6, class: 'svg-label' }, 'P: g' + SUB[i + 1] + '(z) = ' + E.uToString(r.g, q)));
+        const ok = r.sumOk && r.degOk;
+        g2.appendChild(el('text', { x: tx, y: gy + 14, class: 'svg-label ' + (ok ? 'ok-text' : 'bad-text') },
+          'V: ' + r.g0 + ' + ' + r.g1 + ' = ' + r.gSum + (r.sumOk ? ' = ' : ' ≠ ') + 'c' + SUB[i] + ', deg ≤ ' + r.deg + (ok ? '  ✓' : '  ✗ reject')));
+        if (truth && r.lying) g2.appendChild(el('text', { x: tx, y: gy + 32, class: 'svg-small' }, 'true s' + SUB[i + 1] + '(z) = ' + E.uToString(r.s, q)));
+        pathSvg.appendChild(g2);
+        if (i + 1 <= challenged) {
+          const y2 = nodeY(i + 1);
+          pathSvg.appendChild(el('line', { x1: cx, y1: y + 22, x2: cx, y2: y2 - 24, stroke: 'var(--gold)', 'stroke-width': 3, 'marker-end': 'url(#sc-arr)' }));
+          pathSvg.appendChild(el('rect', { x: cx - 30, y: (y + y2) / 2 - 4, width: 60, height: 20, rx: 6, fill: 'var(--gold-soft)', stroke: 'var(--gold)' }));
+          pathSvg.appendChild(el('text', { x: cx, y: (y + y2) / 2 + 11, 'text-anchor': 'middle', class: 'svg-label', style: 'font-size:13px' }, 'r' + SUB[i + 1] + ' = ' + r.r));
+        }
+      }
+    }
+    if (finalShown) {
+      const y = nodeY(m) + 54;
+      const g = el('g', { class: steps[stepIdx].kind === 'final' && stepIdx !== lastShown ? 'fresh' : '' });
+      g.appendChild(el('rect', { x: 20, y: y - 20, width: 600, height: 34, rx: 8, fill: run.accepted ? 'var(--accept-soft)' : 'var(--reject-soft)', stroke: run.accepted ? 'var(--accept)' : 'var(--reject)' }));
+      g.appendChild(el('text', { x: 34, y: y + 2, class: 'svg-label' },
+        'V computes p_φ(' + run.prefix.join(', ') + ') = ' + run.finalValue + (run.accepted ? ' = ' : ' ≠ ') + 'c' + SUB[m] + ' = ' + run.finalClaim + '  →  ' + (run.accepted ? 'ACCEPT' : 'REJECT')));
+      pathSvg.appendChild(g);
+    }
+  }
+
+  function drawTable(sent, challenged, truth) {
+    const q = run.q;
+    let html = '<thead><tr><th>i</th><th>claim c<sub>i−1</sub></th><th>gᵢ(z) sent by P</th><th>gᵢ(0)+gᵢ(1)</th><th>check</th><th>rᵢ</th><th>cᵢ = gᵢ(rᵢ)</th>' +
+      (truth ? '<th class="truth">true sᵢ(z)</th><th class="truth">true #φ(r₁…rᵢ)</th>' : '') + '</tr></thead><tbody>';
+    for (const r of run.rounds) {
+      if (r.i > sent) break;
+      const ok = r.sumOk && r.degOk;
+      const showR = r.i <= challenged;
+      html += '<tr><td>' + r.i + '</td><td' + (truth && r.lying ? ' class="badc"' : '') + '>' + r.claim + '</td><td>' + esc(E.uToString(r.g, q)) + '</td><td>' + r.gSum +
+        '</td><td class="' + (ok ? 'good' : 'badc') + '">' + (ok ? '✓' : '✗') + '</td><td>' + (showR ? r.r : '') + '</td><td' + (truth && showR && r.newClaim !== r.trueNew ? ' class="badc"' : (truth && r.lucky && showR ? ' class="hot"' : '')) + '>' + (showR ? r.newClaim : '') + '</td>' +
+        (truth ? '<td class="truth">' + esc(E.uToString(r.s, q)) + '</td><td class="truth">' + (showR ? r.trueNew : '') + '</td>' : '') + '</tr>';
+    }
+    html += '</tbody>';
+    roundTable.innerHTML = html;
+  }
+
+  function runTrials() {
+    stopPlay();
+    try {
+      const c = E.parseCNF(formulaIn.value);
+      const q = Number(qIn.value), k = Number(kIn.value);
+      const strategy = strategySel.value;
+      const t0 = performance.now();
+      const st = E.runTrials(c, q, k, strategy, 1000, Math.floor(rng() * 1e9));
+      const ms = Math.round(performance.now() - t0);
+      const lie = k !== E.countSat(c);
+      drawBars(st);
+      trialsBox.className = 'status ' + (st.rate <= st.bound + 0.03 || !lie ? 'ok' : 'note');
+      trialsBox.textContent =
+        'Prover: ' + E.STRATEGIES[strategy].name + ', k = ' + k + (lie ? ' (false)' : ' (true)') + '\n' +
+        'Accepted ' + st.accepted + ' / ' + st.n + ' = ' + st.rate.toFixed(3) + '   (' + ms + ' ms)\n' +
+        'Exact acceptance for this prover: ' + st.exact.toFixed(3) + '\n' +
+        (lie ? 'Soundness bound (Σ dᵢ)/q = ' + st.bound.toFixed(3) + ', so catch rate ≥ ' + (1 - st.bound).toFixed(3) + '; observed catch rate ' + (1 - st.rate).toFixed(3) + '.'
+             : 'k is true: the honest prover is accepted with probability 1 (completeness).');
+      if (lie && strategy === 'smart') mark('ch-4');
+    } catch (err) {
+      trialsBox.className = 'status bad'; trialsBox.textContent = err.message;
+    }
+  }
+
+  function drawBars(st) {
+    barsSvg.innerHTML = '';
+    const rows = [['observed acceptance', st.rate, 'var(--accent)'], ['exact for this prover', st.exact, 'var(--violet)'], ['bound (Σ dᵢ)/q', st.bound, 'var(--gold)']];
+    rows.forEach(([name, v, color], i) => {
+      const y = 18 + i * 42;
+      barsSvg.appendChild(el('text', { x: 0, y: y + 4, class: 'bar-label' }, name));
+      barsSvg.appendChild(el('rect', { x: 0, y: y + 10, width: 400, height: 16, rx: 4, fill: 'var(--bg)', stroke: 'var(--line)' }));
+      barsSvg.appendChild(el('rect', { x: 0, y: y + 10, width: Math.max(1, 400 * Math.min(1, v)), height: 16, rx: 4, fill: color }));
+      barsSvg.appendChild(el('text', { x: 406, y: y + 23, class: 'bar-val' }, v.toFixed(3)));
+    });
+  }
+
+  // Schwartz-Zippel playground
+  function loadSz(key) {
+    const p = E.SZ_PRESETS[key];
+    szA.value = p.a; szB.value = p.b; szQ.value = p.q;
+  }
+  function szRun(trials) {
+    try {
+      const q = Number(szQ.value);
+      const res = E.szAnalyze(szA.value, szB.value, q, { trials, seed: Math.floor(rng() * 1e9) });
+      let txt = 'Variables: ' + (res.vars.join(', ') || '(none)') + '\nA − B = ' + res.diff + (res.identical ? '  (the zero polynomial: A and B are identical)' : '  (total degree D = ' + res.totalDegree + ')');
+      if (trials === 1 && res.samples.length) {
+        const s = res.samples[0];
+        txt += '\nRandom point (' + res.vars.map((v, i) => v + ' = ' + s.point[i]).join(', ') + '): A = ' + s.a + ', B = ' + s.b + ' → ' + (s.a === s.b ? 'looks EQUAL' : 'DIFFERENT (certain)');
+      } else if (trials > 1) {
+        txt += '\nOver ' + trials + ' random points, A = B at ' + res.equalCount + ' (' + (res.empirical).toFixed(3) + ').';
+      }
+      if (!res.identical) {
+        if (res.exactFraction !== null) txt += '\nExact: A − B vanishes at ' + res.zeros + ' of ' + res.space + ' points = ' + res.exactFraction.toFixed(4) + '.';
+        txt += '\nSchwartz-Zippel bound D/q = ' + res.totalDegree + '/' + q + ' = ' + (res.totalDegree / q).toFixed(4) + (res.totalDegree >= q ? '  (D ≥ q: the lemma promises nothing)' : '') + '.';
+        if (res.exactFraction === 1) mark('ch-5');
+      }
+      szBox.className = 'status ' + (res.identical ? 'ok' : 'note');
+      szBox.textContent = txt;
+    } catch (err) {
+      szBox.className = 'status bad'; szBox.textContent = err.message;
+    }
+  }
+
+  presetSel.addEventListener('change', () => { loadPreset(presetSel.value); newRun(); });
+  strategySel.addEventListener('change', () => { strategyNote.textContent = E.STRATEGIES[strategySel.value].note; });
+  formulaIn.addEventListener('input', () => { presetKey = 'custom'; });
+  $('btn-run').addEventListener('click', newRun);
+  btnStep.addEventListener('click', () => { if (run && stepIdx < steps.length - 1) { stepIdx++; render(); } });
+  btnPlay.addEventListener('click', () => {
+    if (!run) return;
+    if (timer) { stopPlay(); return; }
+    if (stepIdx >= steps.length - 1) { stepIdx = 0; lastShown = -1; }
+    btnPlay.textContent = 'Pause';
+    render();
+    timer = setInterval(() => {
+      if (stepIdx < steps.length - 1) { stepIdx++; render(); } else stopPlay();
+    }, 1100);
+  });
+  $('btn-reset').addEventListener('click', () => { stopPlay(); if (run) { stepIdx = 0; lastShown = -1; render(); } });
+  $('btn-trials').addEventListener('click', runTrials);
+  truthChk.addEventListener('change', () => { if (run) { renderArith(); lastShown = stepIdx; render(); } });
+  szPreset.addEventListener('change', () => { loadSz(szPreset.value); szRun(0); });
+  $('sz-once').addEventListener('click', () => szRun(1));
+  $('sz-many').addEventListener('click', () => szRun(1000));
+
+  loadPreset('slide');
+  newRun();
+  loadSz('square');
+  szRun(0);
+})();
+</script>
+</body>
+</html>

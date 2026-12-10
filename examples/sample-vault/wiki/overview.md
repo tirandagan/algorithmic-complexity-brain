@@ -30,18 +30,18 @@ Algorithmic Complexity Brain is a learning brain for **Stevens CS 601 Algorithmi
 
 | Layer | Where | What |
 |---|---|---|
-| Lectures | `wiki/lectures/` | 19 story-driven notes, one per lecture, each with infographics, Mermaid diagrams, definitions and theorems with folded proofs, constructions, a lab, worked examples, 5 practice problems, a 6-question self-check, exam traps and sources |
-| Concepts | `wiki/concepts/` | 42 concept cards from DFAs to TQBF, each with intuition, formal statement, picture, example and non-example, proof patterns and common mistakes |
+| Lectures | `wiki/lectures/` | 22 story-driven notes, one per lecture, each with infographics, Mermaid diagrams, definitions and theorems with folded proofs, constructions, a lab, worked examples, 5 practice problems, a 6-question self-check, exam traps and sources |
+| Concepts | `wiki/concepts/` | 49 concept cards from DFAs to the sum-check protocol, each with intuition, formal statement, picture, example and non-example, proof patterns and common mistakes |
 | Coaching | `wiki/problem-sets/` | 24 coaching notes for PS1 to PS6 with folded hint ladders (never solutions, per the Stevens Graduate Student Code of Academic Integrity) |
-| Study hubs | `wiki/study/` | [[Course Map]], [[Complexity Class Zoo]], [[Reduction Atlas]], [[Proof Techniques]], [[Lab Hub]], [[Misconception Catalog]], [[Midterm Review]], [[Final Review]] |
-| Infographics | `_attachments/infographics/` | 41 SVG infographics, about half of them animated |
-| Labs | `labs/` | 13 browser labs with tested engines, plus deep links into the companion app (computation-theory-app) |
+| Study hubs | `wiki/study/` | [[Course Map]], [[Complexity Class Zoo]], [[Reduction Atlas]], [[Proof Techniques]], [[Lab Hub]], [[Misconception Catalog]], [[Midterm Review]], [[Final Review]], [[Act IV Quiz]] |
+| Infographics | `_attachments/infographics/` | 47 SVG infographics, about half of them animated |
+| Labs | `labs/` | 16 browser labs with tested engines, plus deep links into the companion app (computation-theory-app) |
 | Canvas | `wiki/canvases/CS 601 Course Map.canvas` | the course as a visual board |
-| Sources | `references/source-ledger.json`, `references/canon/` | 157 dated sources (121 primary papers and books), 32 distilled canon entries |
+| Sources | `references/source-ledger.json`, `references/canon/` | 193 dated sources (156 primary papers and books), 37 distilled canon entries |
 
 ## How it was built
 
-Six Gemini 4 Neon researchers (Antigravity, in Herdr panes) read the slides and wrote cluster dossiers with primary sources; every DOI was checked against Crossref. Builders then turned the dossiers into notes, infographics and labs, and a fresh-eyes cross-review checked the mathematics. See [[Log]].
+Six Gemini 4 Neon researchers (Antigravity, in Herdr panes) read the slides and wrote cluster dossiers with primary sources; every DOI was checked against Crossref. Builders then turned the dossiers into notes, infographics and labs, and a fresh-eyes cross-review checked the mathematics. The last three lectures (L20 to L22, added 2026-12-10) were built the same way by three Claude Opus builders and checked by three fresh-eyes reviewers. See [[Log]].
 
 ## Buyer
 

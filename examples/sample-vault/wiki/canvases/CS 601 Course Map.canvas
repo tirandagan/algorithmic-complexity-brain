@@ -672,11 +672,124 @@
   {
    "id": "title",
    "type": "text",
-   "text": "# CS 601 Course Map\nStevens \u00b7 Fall 2026 \u00b7 Sipser 3rd ed.\n\nRead top to bottom: Act I builds machines, Act II finds their limits, Act III measures cost. Each lecture card opens its story note; concept cards hang below it.",
+   "text": "# CS 601 Course Map\nStevens \u00b7 Fall 2026 \u00b7 Sipser 3rd ed.\n\nRead top to bottom: Act I builds machines, Act II finds their limits, Act III measures cost, Act IV adds tiny space, coins and provers. Each lecture card opens its story note; concept cards hang below it.",
    "x": -460,
    "y": -260,
    "width": 340,
    "height": 220
+  },
+  {
+   "id": "g19",
+   "type": "group",
+   "label": "Act IV \u00b7 The frontier",
+   "x": -40,
+   "y": 1554,
+   "width": 1180,
+   "height": 458,
+   "color": "3"
+  },
+  {
+   "id": "l19",
+   "type": "file",
+   "file": "wiki/lectures/L20 Sublinear Space and NL.md",
+   "x": 0,
+   "y": 1614,
+   "width": 340,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "c19_0",
+   "type": "file",
+   "file": "wiki/concepts/Log Space and NL.md",
+   "x": 45,
+   "y": 1754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c19_1",
+   "type": "file",
+   "file": "wiki/concepts/Immerman-Szelepcsenyi Theorem.md",
+   "x": 45,
+   "y": 1830,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l20",
+   "type": "file",
+   "file": "wiki/lectures/L21 Hierarchy Theorems, BPP and Interactive Proofs.md",
+   "x": 380,
+   "y": 1614,
+   "width": 340,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "c20_0",
+   "type": "file",
+   "file": "wiki/concepts/Hierarchy Theorems.md",
+   "x": 425,
+   "y": 1754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c20_1",
+   "type": "file",
+   "file": "wiki/concepts/Probabilistic Computation and BPP.md",
+   "x": 425,
+   "y": 1830,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c20_2",
+   "type": "file",
+   "file": "wiki/concepts/Interactive Proofs.md",
+   "x": 425,
+   "y": 1906,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l21",
+   "type": "file",
+   "file": "wiki/lectures/L22 Interactive Proofs and Sharp SAT.md",
+   "x": 760,
+   "y": 1614,
+   "width": 340,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "c21_0",
+   "type": "file",
+   "file": "wiki/concepts/Arithmetization and Sum-Check.md",
+   "x": 805,
+   "y": 1754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c21_1",
+   "type": "file",
+   "file": "wiki/concepts/Schwartz-Zippel Lemma.md",
+   "x": 805,
+   "y": 1830,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "h8",
+   "type": "file",
+   "file": "wiki/study/Act IV Quiz.md",
+   "x": -460,
+   "y": 1040,
+   "width": 340,
+   "height": 100,
+   "color": "5"
   }
  ],
  "edges": [
@@ -1110,6 +1223,79 @@
    "toNode": "l18",
    "toSide": "left",
    "color": "1"
+  },
+  {
+   "id": "ec19_0",
+   "fromNode": "l19",
+   "fromSide": "bottom",
+   "toNode": "c19_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec19_1",
+   "fromNode": "l19",
+   "fromSide": "bottom",
+   "toNode": "c19_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec20_0",
+   "fromNode": "l20",
+   "fromSide": "bottom",
+   "toNode": "c20_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec20_1",
+   "fromNode": "l20",
+   "fromSide": "bottom",
+   "toNode": "c20_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec20_2",
+   "fromNode": "l20",
+   "fromSide": "bottom",
+   "toNode": "c20_2",
+   "toSide": "top"
+  },
+  {
+   "id": "ec21_0",
+   "fromNode": "l21",
+   "fromSide": "bottom",
+   "toNode": "c21_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec21_1",
+   "fromNode": "l21",
+   "fromSide": "bottom",
+   "toNode": "c21_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s19",
+   "fromNode": "l18",
+   "fromSide": "bottom",
+   "toNode": "l19",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "s20",
+   "fromNode": "l19",
+   "fromSide": "right",
+   "toNode": "l20",
+   "toSide": "left",
+   "color": "3"
+  },
+  {
+   "id": "s21",
+   "fromNode": "l20",
+   "fromSide": "right",
+   "toNode": "l21",
+   "toSide": "left",
+   "color": "3"
   }
  ]
 }

@@ -22,7 +22,7 @@ source_urls:
 
 # Lectures Hub
 
-One story-driven note per CS 601 lecture, in course order. Each note follows the same shape: the one big idea, the story behind it, pictures and animations, definitions and theorems with folded proofs, constructions step by step, a lab, worked examples, five practice problems with folded solutions, a six-question self-check, exam traps and connections. See [[Course Map]] for the three-act overview.
+One story-driven note per CS 601 lecture, in course order. Each note follows the same shape: the one big idea, the story behind it, pictures and animations, definitions and theorems with folded proofs, constructions step by step, a lab, worked examples, five practice problems with folded solutions, a six-question self-check, exam traps and connections. See [[Course Map]] for the four-act overview.
 
 ## Parent
 
@@ -55,6 +55,12 @@ One story-driven note per CS 601 lecture, in course order. Each note follows the
 - [[L17 Approximation Algorithms II]]
 - [[L18 Space Complexity]]
 - [[L19 PSPACE-Completeness]]
+
+## Act IV: the frontier
+
+- [[L20 Sublinear Space and NL]]
+- [[L21 Hierarchy Theorems, BPP and Interactive Proofs]]
+- [[L22 Interactive Proofs and Sharp SAT]]
 
 ## How to study a lecture
 

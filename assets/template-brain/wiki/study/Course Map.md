@@ -23,10 +23,10 @@ source_urls:
 
 # Course Map
 
-CS 601 tells one story in three acts. **Act I** asks *what is a machine?* and builds ever stronger ones until it reaches the Turing machine. **Act II** asks *what can no machine do?* and finds that most interesting questions about programs are undecidable. **Act III** asks *what can machines do efficiently?* and meets P, NP, approximation and space. Every lecture below has a story note, at least one infographic, a lab, a practice set and a self-check.
+CS 601 tells one story in four acts. **Act I** asks *what is a machine?* and builds ever stronger ones until it reaches the Turing machine. **Act II** asks *what can no machine do?* and finds that most interesting questions about programs are undecidable. **Act III** asks *what can machines do efficiently?* and meets P, NP, approximation and space. **Act IV** pushes past the P versus NP frame: what a machine can do with only logarithmic memory, why more resources provably buy more power, and what changes when the machine may flip coins or question an all-powerful prover. Every lecture below has a story note, at least one infographic, a lab, a practice set and a self-check.
 
 ![[course-map.svg]]
-*What to notice: each act ends where the next begins. The Turing machine closes Act I and is the subject of Act II; the decidable languages of Act II are the universe Act III measures.*
+*What to notice: each act ends where the next begins. The Turing machine closes Act I and is the subject of Act II; the decidable languages of Act II are the universe Act III measures; Act IV refines Act III's space classes downward (L, NL) and adds randomness (BPP) and interaction (IP = PSPACE).*
 
 Open the visual board: `wiki/canvases/CS 601 Course Map.canvas`.
 
@@ -64,6 +64,14 @@ Open the visual board: `wiki/canvases/CS 601 Course Map.canvas`.
 | 18 | [[L18 Space Complexity]] | Space can be reused, time cannot | Savitch: NSPACE$(f) \subseteq$ SPACE$(f^2)$ | `labs/savitch-visualizer.html` | |
 | 19 | [[L19 PSPACE-Completeness]] | Alternating quantifiers are two-player games | TQBF and generalized geography are PSPACE-complete | `labs/tqbf-geography-game.html` | |
 
+## Act IV: The frontier (Sipser 8.4 to 8.6, 9.1, 10.2, 10.4)
+
+| # | Lecture | The one idea | Headline result | Lab | Problem sets |
+|---|---|---|---|---|---|
+| 20 | [[L20 Sublinear Space and NL]] | Do not charge for the input; a few pointers is all you get | L ⊆ NL ⊆ P; PATH is NL-complete under log-space reductions; NL = coNL | `labs/nl-inductive-counting.html` | |
+| 21 | [[L21 Hierarchy Theorems, BPP and Interactive Proofs]] | More resources buy more power; coins and conversation change what "proof" means | Space and time hierarchy theorems; BPP and amplification; $\overline{ISO} \in$ IP | `labs/bpp-ip-arena.html` | |
+| 22 | [[L22 Interactive Proofs and Sharp SAT]] | Turn logic into polynomials, then check one random point | Schwartz-Zippel; #SAT $\in$ IP, so coNP ⊆ IP (and IP = PSPACE) | `labs/sumcheck-protocol.html` | |
+
 ## The arc in one diagram
 
 ```mermaid
@@ -81,6 +89,12 @@ flowchart LR
     NP --> NPC["NP-complete web"] --> APX["approximation"]
     NP --> PS["PSPACE, Savitch, TQBF"]
   end
+  subgraph IV["Act IV: frontier"]
+    PS --> LNL["L, NL, NL = coNL"]
+    PS --> HIER["hierarchy theorems"]
+    NP --> BPP["BPP, interactive proofs"]
+    BPP --> IP["#SAT in IP, IP = PSPACE"]
+  end
 ```
 
 ## How to use this map
@@ -88,7 +102,7 @@ flowchart LR
 1. **Before a lecture**: read the lecture note's summary and story.
 2. **After a lecture**: run the lab, work the practice problems, take the self-check.
 3. **Problem sets**: open the matching coaching note in [[Lab Hub]] and the problem-set hub, climb the hint ladder one rung at a time.
-4. **Before exams**: [[Midterm Review]] for Acts I and II, [[Final Review]] for the whole course, and the [[Misconception Catalog]].
+4. **Before exams**: [[Midterm Review]] for Acts I and II, [[Final Review]] for the whole course (including Act IV), and the [[Misconception Catalog]].
 
 ## Related
 

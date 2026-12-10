@@ -31,5 +31,6 @@ Related: [[Hot]] | [[Index]] | [[Dashboard]]
 - 2026-12-10 - Lead added study hubs (Course Map and canvas, Complexity Class Zoo, Reduction Atlas, Proof Techniques, Lab Hub, Midterm Review, Final Review, Misconception Catalog) and the 36-case eval suite.
 - 2026-12-10 - Fresh-eyes cross-review of every lecture by a different builder; 98 fixes; the reports are kept with the private research materials, outside the repository.
 - 2026-12-10 - Published publicly. Course slides, problem sets, research dossiers and review reports moved to a private folder outside the repository.
+- 2026-12-10 - L20 to L22 added from the instructor's new decks (kept outside the repository): three Claude Opus builders wrote 3 lecture notes, 7 concept notes, 6 infographics and 3 labs (46 engine checks); three fresh-eyes reviewers checked the mathematics. The lead added Act IV to the Course Map, canvas, Class Zoo, Reduction Atlas, Proof Techniques, Lab Hub and Final Review (mock problems 11 to 16), wrote the 24-question [[Act IV Quiz]], and added 36 sources and 5 canon entries.
 - 2026-05-16 - Ingested source [[sample-source]] from `.raw/sources/sample-source.md`.
-- 2026-05-16 - Synthesized source-cited starter deliverables. Folded 157 source-ledger canon entries.
+- 2026-05-16 - Synthesized source-cited starter deliverables. Folded 193 source-ledger canon entries.

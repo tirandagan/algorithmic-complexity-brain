@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NL and Inductive Counting Lab - CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .part { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .part:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    .tape { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cell { font: 13px/1.2 var(--mono); border: 1.5px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--bg); min-width: 58px; text-align: center; }
+    .cell b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .cell.hot { border-color: var(--gold); background: var(--gold-soft); }
+    .cell.k { border-color: var(--accent); background: var(--accent-soft); }
+    .counts-wrap { overflow-x: auto; margin-top: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid var(--line); }
+    .legend .lg-v::before { border-color: var(--gold); background: var(--gold-soft); }
+    .legend .lg-u::before { border-color: var(--accent); background: var(--accent-soft); }
+    .legend .lg-r::before { border-color: var(--accept); background: var(--accept-soft); }
+    .legend .lg-t::before { border-color: var(--reject); }
+    .quiz label { display: flex; gap: 8px; align-items: flex-start; color: var(--ink); font-size: 14px; margin: 6px 0; }
+    .quiz input { margin-top: 4px; }
+    .inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .inline input[type="number"] { width: 90px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 420px) { .two { grid-template-columns: 1fr; } }
+    #graph-svg { width: 100%; max-width: 560px; }
+    .node { cursor: pointer; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L20 · Sipser 8.4 to 8.6</span>
+    <h1>PATH in NL, and NL = coNL by Inductive Counting</h1>
+  </header>
+  <p class="lab-goal">Guess a path with only two numbers on the work tape, then watch the Immerman-Szelepcsényi machine compute c<sub>0</sub>, c<sub>1</sub>, ..., c<sub>m</sub> and certify that t is <em>unreachable</em>. Play a lying guesser and see the count check catch you.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>Graph</h2>
+      <label for="preset-sel">Preset</label>
+      <select id="preset-sel"></select>
+
+      <div class="two">
+        <div>
+          <label for="rand-n">Random: nodes</label>
+          <input type="number" id="rand-n" min="4" max="9" value="7">
+        </div>
+        <div>
+          <label for="rand-p">Edge probability</label>
+          <input type="number" id="rand-p" min="0.05" max="0.6" step="0.05" value="0.25">
+        </div>
+      </div>
+      <div class="row"><button id="btn-random">New random graph</button></div>
+
+      <div class="two">
+        <div><label for="s-sel">Start s</label><select id="s-sel"></select></div>
+        <div><label for="t-sel">Target t</label><select id="t-sel"></select></div>
+      </div>
+
+      <label for="edges-txt">Edges (u&gt;v, by label; edit and apply)</label>
+      <textarea id="edges-txt" spellcheck="false"></textarea>
+      <div class="row"><button id="btn-apply">Apply edges</button></div>
+      <div id="graph-status" class="status note" role="status" aria-live="polite"></div>
+
+      <h3>True layers (what the machine never stores)</h3>
+      <label class="inline" style="color:var(--ink)"><input type="checkbox" id="god-view"> Shade R<sub>d</sub> for the current d</label>
+      <div class="mono muted" style="font-size:13px" id="truth-line"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization">
+      <svg id="graph-svg" viewBox="0 0 540 300" role="img" aria-label="Directed graph"></svg>
+      <div class="legend"><span class="lg-v">v (candidate) / current</span><span class="lg-u">u (being verified)</span><span class="lg-r">in R_d (god view) / guessed path</span><span class="lg-t">t</span></div>
+
+      <div class="part">
+        <h2>Part 1 · PATH ∈ NL: guess the next node</h2>
+        <p class="muted" style="margin:0 0 6px;font-size:14px">Click a node (or pick it below) to guess the next vertex. The machine only checks that the edge is on the input tape. It remembers the current node and a step counter, nothing else.</p>
+        <div class="inline">
+          <label for="guess-sel" style="margin:0">Next node</label>
+          <select id="guess-sel" style="width:auto"></select>
+          <button id="btn-guess">Guess</button>
+          <button id="btn-lucky">Lucky branch</button>
+          <button id="btn-path-reset">Reset branch</button>
+        </div>
+        <div class="tape" id="path-tape"></div>
+        <div id="path-status" class="status note" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="part">
+        <h2>Part 2 · Complement of PATH ∈ NL: inductive counting</h2>
+        <div class="two">
+          <div>
+            <label for="lie-kind">Guesser</label>
+            <select id="lie-kind">
+              <option value="none">Honest guesser</option>
+              <option value="skip">Liar: skip a node that IS reachable</option>
+              <option value="claim">Liar: claim an unreachable node</option>
+            </select>
+          </div>
+          <div class="two">
+            <div><label for="lie-stage">Where</label><select id="lie-stage"></select></div>
+            <div><label for="lie-node">Node</label><select id="lie-node"></select></div>
+          </div>
+        </div>
+        <div class="row">
+          <button id="btn-step" class="primary">Step</button>
+          <button id="btn-play">Play</button>
+          <button id="btn-layer">Next layer</button>
+          <button id="btn-end">Jump end</button>
+          <button id="btn-reset">Reset</button>
+        </div>
+        <div class="tape" id="ic-tape"></div>
+        <div class="counts-wrap"><table class="grid-table" id="counts-table"></table></div>
+        <div id="ic-status" class="status note" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch-1">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Predict c<sub>2</sub>.</strong> On the current graph, how many nodes are reachable from s by a path of length at most 2? Answer before stepping.
+        <div class="inline" style="margin-top:6px"><input type="number" id="pred-c2" min="1" max="9" aria-label="Your prediction for c_2"><button id="btn-pred">Check</button><span id="pred-msg" class="muted"></span></div>
+      </div>
+    </div>
+    <div class="challenge" id="ch-2">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Early stabilization.</strong> Build a graph (random or edited) with at least 6 nodes, <em>all</em> reachable from s, whose counts stop growing by d = 2 (c<sub>2</sub> = c<sub>3</sub> = ... = c<sub>m</sub>). Why must the machine still run all the way to c<sub>m</sub>?</div>
+    </div>
+    <div class="challenge" id="ch-3">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Get caught lying.</strong> Choose "skip a node that IS reachable", pick a stage and node where the lie matters, and step until the branch rejects with <code>k ≠ c_d</code>. (Tip: on "Reachable t", skip t in the final stage and try to fake a NO.)</div>
+    </div>
+    <div class="challenge" id="ch-4">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Explain why the guesser cannot fake a NO.</strong>
+        <div class="quiz" role="radiogroup" aria-label="Why the guesser cannot fake a NO">
+          <label><input type="radio" name="why" value="a"><span>The machine stores the whole set R<sub>m</sub> and looks t up in it.</span></label>
+          <label><input type="radio" name="why" value="b"><span>To answer NO it must exhibit exactly c<sub>m</sub> distinct nodes, each with a real guessed path; hiding t leaves k = c<sub>m</sub> - 1, and a path to an unreachable node cannot be guessed. The count c<sub>m</sub> itself was certified the same way, layer by layer.</span></label>
+          <label><input type="radio" name="why" value="c"><span>Nondeterministic machines always guess correctly, so no branch can lie.</span></label>
+        </div>
+        <span id="why-msg" class="muted"></span>
+      </div>
+    </div>
+    <div class="challenge" id="ch-5">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Be the lucky branch yourself.</strong> In Part 1, reach t by your own guesses in exactly dist(s, t) steps, on a graph where dist(s, t) ≥ 3.</div>
+    </div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>Only numbers live on the work tape.</strong> Every register (d, c<sub>d</sub>, c<sub>d+1</sub>, v, u, k, and the current node and step counter of a path guess) holds a value between 0 and m, so it needs ⌈log₂(m + 1)⌉ bits. That is O(log n) space even though the sets R<sub>d</sub> could hold n nodes.</p>
+    <p><strong>Counting turns "no" into "yes".</strong> A nondeterministic machine can prove that something exists by guessing it. To prove that t does <em>not</em> exist in R, it proves that c<sub>m</sub> other nodes exist and that there are only c<sub>m</sub> in total. Each c<sub>d+1</sub> is certified from c<sub>d</sub>: for each candidate v, either an in-edge from a verified node of R<sub>d</sub> is found, or all c<sub>d</sub> nodes of R<sub>d</sub> are re-found (k = c<sub>d</sub>) and none points to v. Any branch that skips a needed node fails the check; any branch that invents a node fails its path guess. So every branch that survives has the exact counts, and at least one branch (the honest one) survives. This is Sipser Theorem 8.27, and the same argument on configuration graphs gives NSPACE(s(n)) = coNSPACE(s(n)) for s(n) ≥ log n.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture: <code>../wiki/lectures/L20 Sublinear Space and NL.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=l-nl" target="_blank" rel="noopener">L, NL, and NL = coNL</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=space-complexity" target="_blank" rel="noopener">Space complexity</a>
+  </footer>
+</main>
+
+<script src="engines/nl-inductive-counting.js"></script>
+<script>
+(function () {
+  const E = window.Lab_nlInductiveCounting;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+
+  let g = null;           // current graph
+  let isPreset = true;
+  let seed = 1;
+  let mode = 'count';     // which part drives the highlighting: 'path' or 'count'
+  let pathState = null;
+  let ic = null;          // inductive counting result
+  let idx = 0;            // current event index
+  let timer = null;
+  const done = {};
+
+  function mark(id) {
+    if (done[id]) return;
+    done[id] = true;
+    const c = $(id);
+    if (c) { c.classList.add('done'); c.querySelector('.check').textContent = '✓'; }
+  }
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function lab(u) { return E.label(g, u); }
+
+  function fillSelect(sel, items, value) {
+    sel.innerHTML = '';
+    for (const [v, text] of items) {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = text;
+      if (String(v) === String(value)) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+
+  // ---------- graph loading ----------
+
+  for (const [k, p] of Object.entries(E.PRESETS)) {
+    const o = document.createElement('option'); o.value = k; o.textContent = p.name; $('preset-sel').appendChild(o);
+  }
+  const oc = document.createElement('option'); oc.value = '__custom'; oc.textContent = 'Random or edited graph'; $('preset-sel').appendChild(oc);
+
+  function loadGraph(newG, preset) {
+    g = newG;
+    isPreset = preset;
+    if (!preset) $('preset-sel').value = '__custom';
+    const nodes = []; for (let u = 0; u < g.n; u++) nodes.push([u, lab(u)]);
+    fillSelect($('s-sel'), nodes, g.s);
+    fillSelect($('t-sel'), nodes, g.t);
+    fillSelect($('guess-sel'), nodes, 0);
+    fillSelect($('lie-node'), nodes, g.t);
+    const stages = [['final', 'final stage']];
+    for (let d = 0; d < g.n; d++) stages.push([d, 'computing c_' + (d + 1) + ' (layer d = ' + d + ')']);
+    fillSelect($('lie-stage'), stages, 'final');
+    $('edges-txt').value = g.edges.map(([u, v]) => lab(u) + '>' + lab(v)).join(' ');
+    $('graph-status').className = 'status note';
+    $('graph-status').textContent = g.n + ' nodes, ' + g.edges.length + ' edges. m = ' + g.n + '; each register needs ' + E.bitsPerRegister(g.n) + ' bits.';
+    $('pred-msg').textContent = '';
+    resetAll();
+    checkStabilization();
+  }
+
+  function resetAll() {
+    stopPlay();
+    pathState = E.pathGuessInit(g, g.s, g.t);
+    buildTrace();
+    renderAll();
+  }
+
+  function currentLies() {
+    const kind = $('lie-kind').value;
+    if (kind === 'none') return [];
+    const st = $('lie-stage').value;
+    return [{ kind, stage: st === 'final' ? 'final' : Number(st), node: Number($('lie-node').value) }];
+  }
+
+  function buildTrace() {
+    stopPlay();
+    ic = E.inductiveCount(g, g.s, g.t, { lies: currentLies() });
+    idx = 0;
+  }
+
+  // ---------- drawing ----------
+
+  function drawGraph() {
+    const svg = $('graph-svg');
+    svg.innerHTML = '';
+    const defs = el('defs', {});
+    for (const [id, color] of [['ar-m', 'var(--muted)'], ['ar-g', 'var(--accept)'], ['ar-a', 'var(--accent)']]) {
+      const mk = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' });
+      mk.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: color }));
+      defs.appendChild(mk);
+    }
+    svg.appendChild(defs);
+
+    const ev = ic.events[idx];
+    const hotEdges = new Set();
+    let pathList = null;
+    if (mode === 'path') pathList = pathState.history;
+    else if (ev && ev.path) pathList = ev.path;
+    if (pathList) for (let i = 0; i + 1 < pathList.length; i++) hotEdges.add(pathList[i] + '>' + pathList[i + 1]);
+    const testEdge = (mode === 'count' && ev && ev.type === 'edge-found') ? ev.u + '>' + ev.v : null;
+
+    const P = g.positions;
+    for (const [u, v] of g.edges) {
+      const a = P[u], b = P[v];
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const both = E.hasEdge(g, v, u);
+      const bend = both ? 16 : 0;
+      const x1 = a.x + dx / len * 20 + nx * bend * 0.4, y1 = a.y + dy / len * 20 + ny * bend * 0.4;
+      const x2 = b.x - dx / len * 22 + nx * bend * 0.4, y2 = b.y - dy / len * 22 + ny * bend * 0.4;
+      const mx = (a.x + b.x) / 2 + nx * bend, my = (a.y + b.y) / 2 + ny * bend;
+      const key = u + '>' + v;
+      const isHot = hotEdges.has(key), isTest = key === testEdge;
+      svg.appendChild(el('path', {
+        d: 'M ' + x1 + ' ' + y1 + ' Q ' + mx + ' ' + my + ' ' + x2 + ' ' + y2,
+        fill: 'none',
+        stroke: isTest ? 'var(--accent)' : isHot ? 'var(--accept)' : 'var(--muted)',
+        'stroke-width': isTest || isHot ? 3.5 : 1.6,
+        'marker-end': 'url(#' + (isTest ? 'ar-a' : isHot ? 'ar-g' : 'ar-m') + ')'
+      }));
+    }
+
+    const L = E.layers(g, g.s);
+    const dNow = ev ? Math.min(ev.d, g.n) : 0;
+    const god = $('god-view').checked && mode === 'count';
+    for (let u = 0; u < g.n; u++) {
+      const p = P[u];
+      let fill = 'var(--panel)', stroke = 'var(--ink)', sw = 2;
+      if (god && L.dist[u] <= dNow) { fill = 'var(--accept-soft)'; stroke = 'var(--accept)'; }
+      if (mode === 'path') {
+        if (pathState.history.indexOf(u) >= 0) { fill = 'var(--accept-soft)'; stroke = 'var(--accept)'; }
+        if (u === pathState.current) { fill = 'var(--gold-soft)'; stroke = 'var(--gold)'; sw = 3.5; }
+      } else if (ev) {
+        if (u === ev.v) { fill = 'var(--gold-soft)'; stroke = 'var(--gold)'; sw = 3.5; }
+        if (u === ev.u) { fill = 'var(--accent-soft)'; stroke = 'var(--accent)'; sw = 3.5; }
+      }
+      const grp = el('g', { class: 'node', tabindex: -1 });
+      if (u === g.t) grp.appendChild(el('circle', { cx: p.x, cy: p.y, r: 23, fill: 'none', stroke: 'var(--reject)', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+      grp.appendChild(el('circle', { cx: p.x, cy: p.y, r: 18, fill, stroke, 'stroke-width': sw }));
+      grp.appendChild(el('text', { x: p.x, y: p.y + 5, 'text-anchor': 'middle', class: 'svg-label' }, lab(u)));
+      grp.addEventListener('click', () => guess(u));
+      svg.appendChild(grp);
+    }
+  }
+
+  function cell(name, value, cls) {
+    return '<div class="cell ' + (cls || '') + '"><b>' + name + '</b>' + value + '</div>';
+  }
+
+  function renderPath() {
+    const b = E.bitsPerRegister(g.n);
+    $('path-tape').innerHTML =
+      cell('current', lab(pathState.current), 'hot') +
+      cell('steps', pathState.steps + ' / ' + pathState.budget) +
+      cell('space', '2 × ' + b + ' = ' + (2 * b) + ' bits');
+    const s = $('path-status');
+    s.className = 'status ' + (pathState.status === 'accept' ? 'ok' : pathState.status === 'reject' ? 'bad' : 'note');
+    s.textContent = pathState.message;
+  }
+
+  function renderCount() {
+    const ev = ic.events[idx];
+    const wt = E.workTape(g, ev);
+    $('ic-tape').innerHTML = wt.registers.map((r) => cell(r.name, r.value, r.name === 'k' ? 'k' : (r.name === 'v' ? 'hot' : ''))).join('') +
+      cell('space', '8 × ' + wt.bitsEach + ' = ' + wt.totalBits + ' bits');
+    const m = g.n;
+    let head = '<tr><th>d</th>', row = '<tr><th>c_d</th>';
+    for (let d = 0; d <= m; d++) {
+      head += '<th>' + d + '</th>';
+      const known = ev.counts[d];
+      const cls = known === undefined ? '' : (d === ev.d ? 'hot' : 'good');
+      row += '<td class="' + cls + '">' + (known === undefined ? '?' : known) + '</td>';
+    }
+    $('counts-table').innerHTML = head + '</tr>' + row + '</tr>';
+    const s = $('ic-status');
+    const atEnd = idx === ic.events.length - 1;
+    s.className = 'status ' + (atEnd ? (ic.verdict === 'accept' ? 'ok' : 'bad') : (ev.lying ? 'bad' : 'note'));
+    s.textContent = 'Event ' + (idx + 1) + '/' + ic.events.length + '. ' + ev.message +
+      (atEnd && ic.lieUsed && ic.verdict === 'accept' ? '\nYour lie never changed a count, so this branch still reports the truth.' : '');
+    $('btn-step').disabled = atEnd;
+    if (atEnd && ev.reason === 'count-mismatch' && currentLies().some((l) => l.kind === 'skip')) mark('ch-3');
+  }
+
+  function renderAll() {
+    const L = E.layers(g, g.s);
+    $('truth-line').textContent = 'BFS truth: c = [' + L.c.join(', ') + ']; R = {' + L.reachable.map(lab).join(', ') + '}; t ' + (L.dist[g.t] === Infinity ? 'unreachable' : 'reachable at distance ' + L.dist[g.t]) + '.';
+    drawGraph();
+    renderPath();
+    renderCount();
+  }
+
+  // ---------- Part 1 ----------
+
+  function guess(u) {
+    mode = 'path';
+    stopPlay();
+    const before = pathState.status;
+    pathState = E.pathGuessStep(g, pathState, g.t, u);
+    if (before === 'running' && pathState.status === 'accept') {
+      const dist = E.layers(g, g.s).dist[g.t];
+      if (dist >= 3 && pathState.steps === dist) mark('ch-5');
+    }
+    renderAll();
+  }
+
+  $('btn-guess').addEventListener('click', () => guess(Number($('guess-sel').value)));
+  $('btn-lucky').addEventListener('click', () => {
+    mode = 'path';
+    const lb = E.luckyBranch(g, g.s, g.t);
+    pathState = lb.states[lb.states.length - 1];
+    if (!lb.path) {
+      pathState = Object.assign({}, pathState, { message: 'No branch can reach t: every sequence of guesses eventually fails an edge check or runs out of steps. Rejecting needs Part 2.' });
+    }
+    renderAll();
+  });
+  $('btn-path-reset').addEventListener('click', () => { mode = 'path'; pathState = E.pathGuessInit(g, g.s, g.t); renderAll(); });
+
+  // ---------- Part 2 ----------
+
+  function stopPlay() { if (timer) { clearInterval(timer); timer = null; $('btn-play').textContent = 'Play'; } }
+  function stepOnce() { if (idx < ic.events.length - 1) { idx++; mode = 'count'; renderAll(); return true; } return false; }
+
+  $('btn-step').addEventListener('click', () => { stopPlay(); stepOnce(); });
+  $('btn-play').addEventListener('click', () => {
+    if (timer) { stopPlay(); return; }
+    if (idx >= ic.events.length - 1) idx = 0;
+    $('btn-play').textContent = 'Pause';
+    timer = setInterval(() => { if (!stepOnce()) stopPlay(); }, 450);
+  });
+  $('btn-layer').addEventListener('click', () => {
+    stopPlay(); mode = 'count';
+    while (idx < ic.events.length - 1) {
+      idx++;
+      const t = ic.events[idx].type;
+      if (t === 'layer-done' || t === 'final-start' || t === 'accept' || t === 'reject') break;
+    }
+    renderAll();
+  });
+  $('btn-end').addEventListener('click', () => { stopPlay(); mode = 'count'; idx = ic.events.length - 1; renderAll(); });
+  $('btn-reset').addEventListener('click', () => { mode = 'count'; buildTrace(); renderAll(); });
+  for (const id of ['lie-kind', 'lie-stage', 'lie-node']) $(id).addEventListener('change', () => { mode = 'count'; buildTrace(); renderAll(); });
+  $('god-view').addEventListener('change', renderAll);
+
+  // ---------- graph controls ----------
+
+  $('preset-sel').addEventListener('change', () => {
+    const k = $('preset-sel').value;
+    if (k === '__custom') { loadGraph(E.randomGraph(Number($('rand-n').value) || 7, Number($('rand-p').value) || 0.25, seed++), false); return; }
+    loadGraph(E.preset(k), true);
+  });
+  $('btn-random').addEventListener('click', () => {
+    const n = Math.max(4, Math.min(9, Number($('rand-n').value) || 7));
+    const p = Math.max(0.05, Math.min(0.6, Number($('rand-p').value) || 0.25));
+    $('rand-n').value = n; $('rand-p').value = p;
+    loadGraph(E.randomGraph(n, p, seed++), false);
+  });
+  $('btn-apply').addEventListener('click', () => {
+    const res = E.parseEdges($('edges-txt').value, g.labels);
+    const ng = { name: 'Edited', n: g.n, labels: g.labels.slice(), edges: res.edges, s: g.s, t: g.t, positions: g.positions };
+    loadGraph(ng, false);
+    if (res.errors.length) { $('graph-status').className = 'status bad'; $('graph-status').textContent = res.errors.join('; '); }
+  });
+  $('s-sel').addEventListener('change', () => { g.s = Number($('s-sel').value); resetAll(); checkStabilization(); });
+  $('t-sel').addEventListener('change', () => { g.t = Number($('t-sel').value); resetAll(); });
+
+  // ---------- challenges ----------
+
+  function checkStabilization() {
+    const L = E.layers(g, g.s);
+    if (g.n >= 6 && L.reachable.length === g.n && L.stableAt <= 2) mark('ch-2');
+  }
+  $('btn-pred').addEventListener('click', () => {
+    const c2 = E.layers(g, g.s).c[2];
+    const guessVal = Number($('pred-c2').value);
+    if (guessVal === c2) { $('pred-msg').textContent = 'Correct: c_2 = ' + c2 + '.'; mark('ch-1'); }
+    else $('pred-msg').textContent = 'Not quite. Count s, its out-neighbours, and their out-neighbours (no double counting).';
+  });
+  for (const r of document.querySelectorAll('input[name="why"]')) {
+    r.addEventListener('change', () => {
+      if (r.value === 'b') { $('why-msg').textContent = 'Right: the certificate of NO is a certified count.'; mark('ch-4'); }
+      else if (r.value === 'a') $('why-msg').textContent = 'No: storing R_m could take n bits, far more than O(log n). Only counts are stored.';
+      else $('why-msg').textContent = 'No: an NTM accepts if SOME branch accepts; the danger is a lucky liar branch, which the count check rules out.';
+    });
+  }
+
+  loadGraph(E.preset('anim7'), true);
+})();
+</script>
+</body>
+</html>

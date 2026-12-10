@@ -22,7 +22,7 @@ source_urls: []
 
 # Concepts Hub
 
-42 concept cards for CS 601, one idea each: intuition, the formal statement with its Sipser number, a picture, an example and a non-example, how the idea is used in proofs, common mistakes, and the lectures where it appears. Read a card when a lecture note sends you to it, or when one idea is blocking you. For the course as a story, start at [[Course Map]].
+49 concept cards for CS 601, one idea each: intuition, the formal statement with its Sipser number, a picture, an example and a non-example, how the idea is used in proofs, common mistakes, and the lectures where it appears. Read a card when a lecture note sends you to it, or when one idea is blocking you. For the course as a story, start at [[Course Map]].
 
 ## Concept cards by act
 
@@ -76,6 +76,16 @@ source_urls: []
 - [[Savitch's Theorem]]
 - [[PSPACE-Completeness and TQBF]]
 - [[Formula Games and Generalized Geography]]
+
+### Act IV: the frontier
+
+- [[Log Space and NL]]
+- [[Immerman-Szelepcsenyi Theorem]]
+- [[Hierarchy Theorems]]
+- [[Probabilistic Computation and BPP]]
+- [[Interactive Proofs]]
+- [[Arithmetization and Sum-Check]]
+- [[Schwartz-Zippel Lemma]]
 
 ## About this hub
 

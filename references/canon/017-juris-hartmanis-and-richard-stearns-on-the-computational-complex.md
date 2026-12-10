@@ -12,7 +12,7 @@ tags:
 
 # 017. Juris Hartmanis and Richard Stearns - On the Computational Complexity of Algorit
 
-Ledger: 017 | confidence: evidence-based | fold: [[Big-O and Time Complexity]], [[The Class P]] | lectures: L13 | status: distilled.
+Ledger: 017 | confidence: evidence-based | fold: [[Big-O and Time Complexity]], [[The Class P]], [[Hierarchy Theorems]] | lectures: L13, L21 | status: distilled.
 
 ## What It Established
 
@@ -36,5 +36,6 @@ L13's TIME(t(n)) classes and the multitape-to-single-tape O(t(n)^2) simulation.
 
 - Folded concept: [[Big-O and Time Complexity]]
 - Folded concept: [[The Class P]]
+- Folded concept: [[Hierarchy Theorems]]
 - Verification path: [[Claim Verification Flow]]
 - Source intake path: [[Source Intake Workflow]]

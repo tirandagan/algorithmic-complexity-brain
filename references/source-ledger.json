@@ -1272,7 +1272,8 @@
       ],
       "used_by": [
         "R3",
-        "R5"
+        "R5",
+        "L21"
       ]
     },
     {
@@ -1551,7 +1552,8 @@
         "Formulated the two classic LBA problems: whether DLBA = NLBA (still open) and whether NLBA is closed under complement (later resolved affirmatively by Immerman and Szelepcsenyi)."
       ],
       "used_by": [
-        "R4"
+        "R4",
+        "L20"
       ]
     },
     {
@@ -1601,7 +1603,8 @@
       ],
       "used_by": [
         "R4",
-        "R6"
+        "R6",
+        "L20"
       ]
     },
     {
@@ -1619,7 +1622,8 @@
       ],
       "used_by": [
         "R4",
-        "R6"
+        "R6",
+        "L20"
       ]
     },
     {
@@ -1965,7 +1969,8 @@
         "Presented the first unconditional deterministic polynomial-time algorithm for primality testing, proving PRIMES is in P (and hence COMPOSITES is in P)."
       ],
       "used_by": [
-        "R5"
+        "R5",
+        "L21"
       ]
     },
     {
@@ -2464,7 +2469,8 @@
         "Proves Savitch's Theorem: NSPACE(f(n)) is contained in SPACE(f^2(n)) for space-constructible f(n) >= log n, implying PSPACE = NPSPACE."
       ],
       "used_by": [
-        "R6"
+        "R6",
+        "L20"
       ]
     },
     {
@@ -2563,7 +2569,8 @@
       ],
       "used_by": [
         "lead",
-        "L18"
+        "L18",
+        "L20"
       ]
     },
     {
@@ -2630,6 +2637,585 @@
       ],
       "used_by": [
         "lead"
+      ]
+    },
+    {
+      "id": "jones-1975-logspace-reducibility",
+      "title": "Jones, N. D. (1975). Space-bounded reducibility among combinatorial problems. Journal of Computer and System Sciences 11(1), 68-85.",
+      "url": "https://doi.org/10.1016/S0022-0000(75)80050-X",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced log-space reducibility",
+        "Directed graph reachability is complete for nondeterministic log space"
+      ],
+      "used_by": [
+        "L20"
+      ]
+    },
+    {
+      "id": "jones-lien-laaser-1976",
+      "title": "Jones, N. D., Lien, Y. E. and Laaser, W. T. (1976). New problems complete for nondeterministic log space. Mathematical Systems Theory 10(1), 1-17.",
+      "url": "https://doi.org/10.1007/BF01683259",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Many further NL-complete problems, including 2-CNF unsatisfiability"
+      ],
+      "used_by": [
+        "L20"
+      ]
+    },
+    {
+      "id": "aleliunas-et-al-1979",
+      "title": "Aleliunas, R., Karp, R. M., Lipton, R. J., Lovasz, L. and Rackoff, C. (1979). Random walks, universal traversal sequences, and the complexity of maze problems. FOCS 1979, 218-223.",
+      "url": "https://doi.org/10.1109/SFCS.1979.34",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Undirected s-t connectivity is in randomized log space via polynomial-length random walks"
+      ],
+      "used_by": [
+        "L20"
+      ]
+    },
+    {
+      "id": "lewis-papadimitriou-1982",
+      "title": "Lewis, H. R. and Papadimitriou, C. H. (1982). Symmetric space-bounded computation. Theoretical Computer Science 19(2), 161-187.",
+      "url": "https://doi.org/10.1016/0304-3975(82)90058-5",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Defined symmetric log space (SL), the class for undirected reachability"
+      ],
+      "used_by": [
+        "L20"
+      ]
+    },
+    {
+      "id": "reingold-2008",
+      "title": "Reingold, O. (2008). Undirected connectivity in log-space. Journal of the ACM 55(4), 1-24.",
+      "url": "https://doi.org/10.1145/1391289.1391291",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Undirected s-t connectivity is in deterministic log space (SL = L)"
+      ],
+      "used_by": [
+        "L20"
+      ]
+    },
+    {
+      "id": "meyer-stockmeyer-1972-squaring",
+      "title": "Meyer, A. R. and Stockmeyer, L. J. (1972). The equivalence problem for regular expressions with squaring requires exponential space. 13th Annual Symposium on Switching and Automata Theory (SWAT).",
+      "url": "https://doi.org/10.1109/SWAT.1972.29",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Equivalence of regular expressions with squaring is EXPSPACE-complete, hence provably intractable"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "solovay-strassen-1977-primality",
+      "title": "Solovay, R. and Strassen, V. (1977). A fast Monte-Carlo test for primality. SIAM Journal on Computing 6(1).",
+      "url": "https://doi.org/10.1137/0206006",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Randomized primality test with one-sided error"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "rabin-1980-primality",
+      "title": "Rabin, M. O. (1980). Probabilistic algorithm for testing primality. Journal of Number Theory 12(1).",
+      "url": "https://doi.org/10.1016/0022-314X(80)90084-0",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Miller-Rabin randomized primality test; COMPOSITES in RP"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "gill-1977-ptm",
+      "title": "Gill, J. (1977). Computational complexity of probabilistic Turing machines. SIAM Journal on Computing 6(4).",
+      "url": "https://doi.org/10.1137/0206049",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Defines probabilistic Turing machines and the classes BPP and RP"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "lautemann-1983-bpp-ph",
+      "title": "Lautemann, C. (1983). BPP and the polynomial hierarchy. Information Processing Letters 17(4).",
+      "url": "https://doi.org/10.1016/0020-0190(83)90044-3",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "BPP is contained in Sigma2 intersect Pi2"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "impagliazzo-wigderson-1997-pbpp",
+      "title": "Impagliazzo, R. and Wigderson, A. (1997). P = BPP if E requires exponential circuits: derandomizing the XOR lemma. STOC 1997.",
+      "url": "https://doi.org/10.1145/258533.258590",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "P = BPP follows from a circuit lower bound for E"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "chernoff-1952-measure",
+      "title": "Chernoff, H. (1952). A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations. Annals of Mathematical Statistics 23(4).",
+      "url": "https://doi.org/10.1214/aoms/1177729330",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Exponential tail bounds for sums of independent trials, used for amplification"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "goldwasser-micali-rackoff-1989-knowledge",
+      "title": "Goldwasser, S., Micali, S. and Rackoff, C. (1989). The knowledge complexity of interactive proof systems. SIAM Journal on Computing 18(1).",
+      "url": "https://doi.org/10.1137/0218012",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Defines interactive proof systems and zero knowledge (conference version STOC 1985)"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "babai-1985-arthur-merlin",
+      "title": "Babai, L. (1985). Trading group theory for randomness. STOC 1985.",
+      "url": "https://doi.org/10.1145/22145.22192",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces Arthur-Merlin (public-coin) interactive proofs"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "babai-moran-1988-am",
+      "title": "Babai, L. and Moran, S. (1988). Arthur-Merlin games: a randomized proof system, and a hierarchy of complexity classes. Journal of Computer and System Sciences 36(2).",
+      "url": "https://doi.org/10.1016/0022-0000(88)90028-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Journal treatment of Arthur-Merlin games with public coins"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "goldwasser-sipser-1986-coins",
+      "title": "Goldwasser, S. and Sipser, M. (1986). Private coins versus public coins in interactive proof systems. STOC 1986.",
+      "url": "https://doi.org/10.1145/12130.12137",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Private coins add no power to interactive proofs; public-coin protocol for graph non-isomorphism"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "goldreich-micali-wigderson-1991-zk",
+      "title": "Goldreich, O., Micali, S. and Wigderson, A. (1991). Proofs that yield nothing but their validity or all languages in NP have zero-knowledge proof systems. Journal of the ACM 38(3).",
+      "url": "https://doi.org/10.1145/116825.116852",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Interactive proof for graph non-isomorphism; zero-knowledge proofs for all of NP under cryptographic assumptions"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "lund-fortnow-karloff-nisan-1992-algebraic",
+      "title": "Lund, C., Fortnow, L., Karloff, H. and Nisan, N. (1992). Algebraic methods for interactive proof systems. Journal of the ACM 39(4).",
+      "url": "https://doi.org/10.1145/146585.146605",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "coNP (indeed #P) has interactive proofs via arithmetization"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "boppana-hastad-zachos-1987-conp",
+      "title": "Boppana, R. B., Hastad, J. and Zachos, S. (1987). Does co-NP have short interactive proofs? Information Processing Letters 25(2).",
+      "url": "https://doi.org/10.1016/0020-0190(87)90232-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "If coNP has constant-round interactive proofs the polynomial hierarchy collapses, so ISO is not NP-complete unless PH collapses"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "babai-2016-gi-quasipoly",
+      "title": "Babai, L. (2016). Graph isomorphism in quasipolynomial time. STOC 2016.",
+      "url": "https://doi.org/10.1145/2897518.2897542",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Graph isomorphism is decidable in quasipolynomial time; membership in P remains open"
+      ],
+      "used_by": [
+        "L21"
+      ]
+    },
+    {
+      "id": "shen-1992-ip-pspace-simplified",
+      "title": "Shen, A. (1992). IP = PSPACE: simplified proof. Journal of the ACM 39(4).",
+      "url": "https://doi.org/10.1145/146585.146613",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Linearization operators simplify Shamir's proof and keep prover polynomials low degree"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "fortnow-sipser-1988-conp-interactive",
+      "title": "Fortnow, L. and Sipser, M. (1988). Are there interactive protocols for co-NP languages? Information Processing Letters 28(5).",
+      "url": "https://doi.org/10.1016/0020-0190(88)90199-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "There is an oracle relative to which coNP is not contained in IP, so IP = PSPACE does not relativize"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "babai-1990-email-interaction",
+      "title": "Babai, L. (1990). E-mail and the unexpected power of interaction. Proceedings of the 5th Structure in Complexity Theory Conference, 30-44.",
+      "url": "https://doi.org/10.1109/SCT.1990.113952",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Account of the late-1989 e-mail race leading from LFKN to IP = PSPACE"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "babai-fortnow-lund-1991-mip-nexp",
+      "title": "Babai, L., Fortnow, L. and Lund, C. (1991). Non-deterministic exponential time has two-prover interactive protocols. Computational Complexity 1(1).",
+      "url": "https://doi.org/10.1007/BF01200056",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Two-prover interactive proofs capture NEXP"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "schwartz-1980-polynomial-identities",
+      "title": "Schwartz, J. T. (1980). Fast probabilistic algorithms for verification of polynomial identities. Journal of the ACM 27(4).",
+      "url": "https://doi.org/10.1145/322217.322225",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "A nonzero polynomial of total degree D vanishes at a random point of S^m with probability at most D/|S|"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "zippel-1979-sparse-polynomials",
+      "title": "Zippel, R. (1979). Probabilistic algorithms for sparse polynomials. EUROSAM 1979, LNCS 72.",
+      "url": "https://doi.org/10.1007/3-540-09519-5_73",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independent formulation of the random-evaluation zero test for polynomials"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "demillo-lipton-1978-algebraic-program-testing",
+      "title": "DeMillo, R. A. and Lipton, R. J. (1978). A probabilistic remark on algebraic program testing. Information Processing Letters 7(4).",
+      "url": "https://doi.org/10.1016/0020-0190(78)90067-4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Earliest of the three independent versions of the Schwartz-Zippel bound"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "valiant-1979-enumeration-reliability",
+      "title": "Valiant, L. G. (1979). The complexity of enumeration and reliability problems. SIAM Journal on Computing 8(3).",
+      "url": "https://doi.org/10.1137/0208032",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Counting versions of NP-complete problems such as #SAT are #P-complete"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "arora-safra-1998-probabilistic-checking",
+      "title": "Arora, S. and Safra, S. (1998). Probabilistic checking of proofs: a new characterization of NP. Journal of the ACM 45(1).",
+      "url": "https://doi.org/10.1145/273865.273901",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "A characterization of NP by probabilistically checkable proofs, a step to the PCP theorem"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "goldwasser-kalai-rothblum-2015-delegating",
+      "title": "Goldwasser, S., Kalai, Y. T. and Rothblum, G. N. (2015). Delegating computation: interactive proofs for muggles. Journal of the ACM 62(4).",
+      "url": "https://doi.org/10.1145/2699436",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Sum-check-based interactive proofs let a weak verifier check delegated computation"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "thaler-2022-proofs-arguments-zk",
+      "title": "Thaler, J. (2022). Proofs, Arguments, and Zero-Knowledge. Foundations and Trends in Privacy and Security.",
+      "url": "https://doi.org/10.1561/3300000030",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Sum-check is a core building block of modern succinct proof systems"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "tutte-1947-factorization-linear-graphs",
+      "title": "Tutte, W. T. (1947). The factorization of linear graphs. Journal of the London Mathematical Society 22(2).",
+      "url": "https://doi.org/10.1112/jlms/s1-22.2.107",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "A graph has a perfect matching iff the determinant of its Tutte matrix is a nonzero polynomial"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "edmonds-1967-distinct-representatives",
+      "title": "Edmonds, J. (1967). Systems of distinct representatives and linear algebra. Journal of Research of the National Bureau of Standards 71B.",
+      "url": "https://doi.org/10.6028/jres.071B.033",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Bipartite perfect matching via the symbolic (Edmonds) matrix determinant"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "mulmuley-vazirani-vazirani-1987-matching",
+      "title": "Mulmuley, K., Vazirani, U. V. and Vazirani, V. V. (1987). Matching is as easy as matrix inversion. Combinatorica 7(1).",
+      "url": "https://doi.org/10.1007/BF02579206",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Randomized parallel perfect matching via determinants and the isolation lemma"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "kabanets-impagliazzo-2004-derandomizing-pit",
+      "title": "Kabanets, V. and Impagliazzo, R. (2004). Derandomizing polynomial identity tests means proving circuit lower bounds. Computational Complexity 13.",
+      "url": "https://doi.org/10.1007/s00037-004-0182-6",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Deterministic polynomial identity testing would imply circuit lower bounds; PIT derandomization is open"
+      ],
+      "used_by": [
+        "L22"
+      ]
+    },
+    {
+      "id": "shamir-1992-ip-pspace",
+      "title": "Shamir, A. (1992). IP = PSPACE. Journal of the ACM 39(4), 869-877.",
+      "url": "https://doi.org/10.1145/146585.146609",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "IP = PSPACE, by extending arithmetization from counting to quantified Boolean formulas"
+      ],
+      "used_by": [
+        "L19",
+        "L21",
+        "L22"
       ]
     }
   ],

@@ -43,6 +43,9 @@ Every hands-on lab for CS 601 in one place. Two families work together. **Brain 
 | L16-L17 | [Approximation Ratio Laboratory](../../labs/approximation-lab.html) | Compare vertex cover, greedy set cover and double-tree TSP against brute-force optima | Measured ratio versus proven bound |
 | L18 | [Savitch Visualizer](../../labs/savitch-visualizer.html) | Watch CANYIELD recurse on midpoints with a stack of depth $\log t$ | NSPACE$(f) \subseteq$ SPACE$(f^2)$; space is reused |
 | L19 | [TQBF and Generalized Geography Game](../../labs/tqbf-geography-game.html) | Evaluate a quantified formula as a game tree; play geography against an optimal opponent | PSPACE = winning two-player games |
+| L20 | [NL Inductive Counting](../../labs/nl-inductive-counting.html) | Guess a path holding only $O(\log n)$ bits; count reachable layers $c_0, c_1, \dots$ and certify that $t$ is **un**reachable | PATH $\in$ NL and NL = coNL (Immerman-Szelepcsényi) |
+| L21 | [BPP and Interactive Proof Arena](../../labs/bpp-ip-arena.html) | Amplify a coin-flipping algorithm by majority vote; play prover in the graph non-isomorphism protocol | Error falls exponentially; a cheating prover survives $r$ rounds with probability $2^{-r}$ |
+| L22 | [Sum-Check Protocol](../../labs/sumcheck-protocol.html) | Arithmetize a small formula, then run the #SAT protocol against an honest or a lying prover over $\mathbb{F}_q$ | Schwartz-Zippel catches the lie; coNP $\subseteq$ IP |
 
 ## App labs (computation-theory-app)
 
@@ -63,10 +66,13 @@ Every hands-on lab for CS 601 in one place. Two families work together. **Brain 
 | L12 | PCP puzzle | [pcp-lab](https://computation-theory-app.vercel.app/learn?topic=pcp-lab) |
 | L14 | SAT and the P vs NP gap | [np-lab](https://computation-theory-app.vercel.app/learn?topic=np-lab) |
 | L15 | Reduction map (3SAT → CLIQUE) | [redmap-lab](https://computation-theory-app.vercel.app/learn?topic=redmap-lab) |
+| L20 | L, NL, and NL = coNL (reading) | [l-nl](https://computation-theory-app.vercel.app/learn?topic=l-nl) |
+| L21 | The hierarchy theorems (reading) | [hierarchy-thm](https://computation-theory-app.vercel.app/learn?topic=hierarchy-thm) |
+| L21 to L22 | The wider landscape (reading) | [beyond](https://computation-theory-app.vercel.app/learn?topic=beyond) |
 
 ## Gaps the brain labs fill
 
-The app already covers running automata, grammars and Turing machines. The brain labs add what CS 601 asks beyond Sipser's simulators: proving non-membership (the two adversary games), the DFA → RE direction of Kleene's theorem, CNF conversion, simulation costs, the recursion theorem, computation histories, the Cook-Levin tableau, multi-target NP reductions, approximation ratios, Savitch's recursion and PSPACE games. Natural candidates to port back into the app are the Cook-Levin tableau, the approximation lab and the geography game.
+The app already covers running automata, grammars and Turing machines. The brain labs add what CS 601 asks beyond Sipser's simulators: proving non-membership (the two adversary games), the DFA → RE direction of Kleene's theorem, CNF conversion, simulation costs, the recursion theorem, computation histories, the Cook-Levin tableau, multi-target NP reductions, approximation ratios, Savitch's recursion, PSPACE games, inductive counting, amplification and interactive protocols (the app covers Act IV as reading only). Natural candidates to port back into the app are the Cook-Levin tableau, the approximation lab and the geography game.
 
 ## Correctness
 

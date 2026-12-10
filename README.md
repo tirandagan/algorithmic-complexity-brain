@@ -1,7 +1,7 @@
 # Algorithmic Complexity Brain
 
 <p align="center">
-  <img src="assets/template-brain/_attachments/infographics/course-map.svg" alt="CS 601 in three acts: 19 lectures, one story" width="100%"/>
+  <img src="assets/template-brain/_attachments/infographics/course-map.svg" alt="CS 601 in four acts: 22 lectures, one story" width="100%"/>
 </p>
 
 **A study partner for Stevens CS 601 Algorithmic Complexity, for you and your
@@ -11,39 +11,44 @@ and get answers grounded in the same notes: explanations, quizzes, proof
 checks, and problem-set hints that stop short of the answer.
 
 It follows the Fall 2026 course (Prof. Sandeep Bhatt) lecture by lecture, from
-finite automata to PSPACE-completeness, and Michael Sipser's *Introduction to
+finite automata to interactive proofs, and Michael Sipser's *Introduction to
 the Theory of Computation* (3rd edition), the course textbook.
 
-> **Status:** maturity `market-ready`. The Brainstein audit scores it 99
-> (SSS+), and its 157 dated sources were verified fresh on 2026-12-10. It
+> **Status:** maturity `market-ready`. The Brainstein audit scores it SSS+,
+> and its 193 dated sources were verified fresh on 2026-12-10. All 22 lectures
+> are in, including L20 to L22 (log space, NL = coNL, hierarchy theorems, BPP
+> and interactive proofs), added on 2026-12-10. It
 > coaches, it never solves: graded problem sets get hint ladders only, under
 > the Stevens Graduate Student Code of Academic Integrity.
 
 ## What it does
 
-- **Teaches every lecture as a story.** 19 lecture notes tell who asked the
+- **Teaches every lecture as a story.** 22 lecture notes tell who asked the
   question, why it mattered, and how the original paper answered it, from
-  McCulloch and Pitts (1943) and Turing (1936) to Cook (1971), Karp (1972) and
-  Savitch (1970), then give the definitions and theorems with Sipser's numbers
+  McCulloch and Pitts (1943) and Turing (1936) to Cook (1971), Karp (1972),
+  Savitch (1970), Immerman and Szelepcsényi (1988) and Shamir (1992), then give the definitions and theorems with Sipser's numbers
   and proofs folded until you want them.
-- **Shows it.** 41 infographics, about half of them animated (an NFA's clones
+- **Shows it.** 47 infographics, about half of them animated (an NFA's clones
   spawning and dying, a single tape simulating two, a Cook-Levin window
-  sliding across a tableau), plus 95 diagrams and a visual course map.
-- **Lets you run it.** 13 browser labs: pumping-lemma games against an
+  sliding across a tableau, a prover caught lying by one random number), plus
+  109 diagrams and a visual course map.
+- **Lets you run it.** 16 browser labs: pumping-lemma games against an
   adversary, GNFA state elimination, CNF conversion with CYK, dovetailing, a
   quine builder, computation-history dominoes, the Cook-Levin tableau, NP
-  reduction gadgets, approximation ratios, Savitch's recursion, and a TQBF and
-  geography arena. Each lecture also links straight into the matching lab of
+  reduction gadgets, approximation ratios, Savitch's recursion, a TQBF and
+  geography arena, NL inductive counting, BPP amplification with a graph
+  non-isomorphism protocol, and the sum-check protocol. Each lecture also links straight into the matching lab of
   [computation-theory-app](https://computation-theory-app.vercel.app).
-- **Checks you.** 95 practice problems and 114 self-check questions with folded
-  answers, 125 exam traps in a Misconception Catalog, and two mock exams.
+- **Checks you.** 110 practice problems and 132 self-check questions with folded
+  answers, 150 exam traps in a Misconception Catalog, two mock exams, and a
+  24-question quiz on the last three lectures.
 - **Coaches the problem sets without solving them.** One note per problem
   (PS1 to PS6, 24 problems): what it exercises, a ladder of hints you open one
   at a time, a parallel worked example, and a checklist of what a complete
   answer must contain.
 - **Keeps the big picture.** A Complexity Class Zoo (what is proved and what is
   open), a Reduction Atlas (every reduction in the course, with the direction
-  rule), and twelve Proof Technique cards.
+  rule), and fifteen Proof Technique cards.
 
 ## Quick start
 
@@ -86,7 +91,7 @@ Think of the vault as your course binder, with one rhythm per lecture.
 | Writing a proof | [Proof Techniques](assets/template-brain/wiki/study/Proof%20Techniques.md) and the [Reduction Atlas](assets/template-brain/wiki/study/Reduction%20Atlas.md) | Pick the template; check the direction of every reduction. |
 | Problem-set week | The coaching note in [Problem Sets](assets/template-brain/wiki/problem-sets/_index.md) | Try first. Open Hint 1 only when stuck, then try again before Hint 2. |
 | Before the midterm | [Midterm Review](assets/template-brain/wiki/study/Midterm%20Review.md) | Ten-day plan and a mock exam on Acts I and II. |
-| Before the final | [Final Review](assets/template-brain/wiki/study/Final%20Review.md) and the [Misconception Catalog](assets/template-brain/wiki/study/Misconception%20Catalog.md) | Classification drill, mock final, then drill every trap you miss. |
+| Before the final | [Final Review](assets/template-brain/wiki/study/Final%20Review.md), the [Act IV Quiz](assets/template-brain/wiki/study/Act%20IV%20Quiz.md) and the [Misconception Catalog](assets/template-brain/wiki/study/Misconception%20Catalog.md) | Classification drill, mock final, the quiz on L20 to L22, then drill every trap you miss. |
 
 A few things that make the vault pleasant to use:
 
@@ -95,8 +100,8 @@ A few things that make the vault pleasant to use:
 - **Moving pictures.** Infographics ending in `-anim` play inside the note.
 - **Labs open in your browser.** Click a lab link in **Run it** or go to the
   [Lab Hub](assets/template-brain/wiki/study/Lab%20Hub.md).
-- **The canvas.** `wiki/canvases/CS 601 Course Map.canvas` lays out all 19
-  lectures in three acts with their concepts hanging below.
+- **The canvas.** `wiki/canvases/CS 601 Course Map.canvas` lays out all 22
+  lectures in four acts with their concepts hanging below.
 - **Graph view.** Lecture, concept, coaching and hub notes each have their own
   color; search `tag:#type/lecture` to see just the lectures.
 
@@ -188,6 +193,11 @@ Has P versus NP been solved? Cite your sources.
 ```
 
 ```text
+Walk me through the sum-check protocol for #SAT on a two-variable formula over
+F_13, then let me play the verifier against a lying prover.
+```
+
+```text
 Using the Course Map, explain how the computation-history method in L12 sets
 up the Cook-Levin tableau in L14.
 ```
@@ -222,19 +232,19 @@ examples, Practice problems, Self-check, Exam traps, Connections, Sources.
 
 | Component | Count | What it holds |
 |---|---:|---|
-| [Lecture notes](assets/template-brain/wiki/lectures/_index.md) | 19 | One per lecture, L01 to L19, about 98,000 words |
-| [Concept cards](assets/template-brain/wiki/concepts/_index.md) | 42 | From finite automata to TQBF, about 49,000 words |
+| [Lecture notes](assets/template-brain/wiki/lectures/_index.md) | 22 | One per lecture, L01 to L22, about 118,000 words |
+| [Concept cards](assets/template-brain/wiki/concepts/_index.md) | 49 | From finite automata to the sum-check protocol, about 57,000 words |
 | [Problem-set coaching](assets/template-brain/wiki/problem-sets/_index.md) | 24 | Hint ladders for PS1 to PS6 |
-| [Study hubs](assets/template-brain/wiki/study/_index.md) | 8 | [Course Map](assets/template-brain/wiki/study/Course%20Map.md), [Complexity Class Zoo](assets/template-brain/wiki/study/Complexity%20Class%20Zoo.md), [Reduction Atlas](assets/template-brain/wiki/study/Reduction%20Atlas.md), [Proof Techniques](assets/template-brain/wiki/study/Proof%20Techniques.md), [Lab Hub](assets/template-brain/wiki/study/Lab%20Hub.md), [Misconception Catalog](assets/template-brain/wiki/study/Misconception%20Catalog.md), [Midterm Review](assets/template-brain/wiki/study/Midterm%20Review.md), [Final Review](assets/template-brain/wiki/study/Final%20Review.md) |
-| [Labs](assets/template-brain/labs/) | 13 | Browser labs, each with a tested engine |
-| [Infographics](assets/template-brain/_attachments/infographics/) | 41 | Two per lecture plus three course-wide maps |
-| [Canon](references/canon/_index.md) | 32 | The works the course stands on, distilled: what each proved, what it did not, and why it matters for CS 601 |
+| [Study hubs](assets/template-brain/wiki/study/_index.md) | 9 | [Course Map](assets/template-brain/wiki/study/Course%20Map.md), [Complexity Class Zoo](assets/template-brain/wiki/study/Complexity%20Class%20Zoo.md), [Reduction Atlas](assets/template-brain/wiki/study/Reduction%20Atlas.md), [Proof Techniques](assets/template-brain/wiki/study/Proof%20Techniques.md), [Lab Hub](assets/template-brain/wiki/study/Lab%20Hub.md), [Misconception Catalog](assets/template-brain/wiki/study/Misconception%20Catalog.md), [Midterm Review](assets/template-brain/wiki/study/Midterm%20Review.md), [Final Review](assets/template-brain/wiki/study/Final%20Review.md), [Act IV Quiz](assets/template-brain/wiki/study/Act%20IV%20Quiz.md) |
+| [Labs](assets/template-brain/labs/) | 16 | Browser labs, each with a tested engine |
+| [Infographics](assets/template-brain/_attachments/infographics/) | 47 | Two per lecture plus three course-wide maps |
+| [Canon](references/canon/_index.md) | 37 | The works the course stands on, distilled: what each proved, what it did not, and why it matters for CS 601 |
 | [Research pack](assets/template-brain/wiki/sources/research-pack-cs601.md) | 1 | Every source, grouped by lecture cluster, with the claim it supports |
-| [Source ledger](references/source-ledger.json) | 157 | The master record of every source, with dates and claims |
+| [Source ledger](references/source-ledger.json) | 193 | The master record of every source, with dates and claims |
 | [Course requirements](references/current-requirements.md) | 1 | The course's grading, textbook, integrity policy and open-problem status, dated |
 | [Study-resource landscape](references/market-research.md) | 1 | How this brain compares with Sipser, MIT 18.404J, JFLAP, Automata Tutor and the companion app |
 | [Agents](agents/) | 12 | A grounded secretary plus topic curators |
-| [Evals](tests/eval_suite.json) | 36 | Questions the brain must answer correctly, 33 written for this course |
+| [Evals](tests/eval_suite.json) | 46 | Questions the brain must answer correctly, 43 written for this course |
 | [Confidence tags](references/CONFIDENCE_TAGS.md) | 4 | What `evidence-based`, `practitioner`, `contested` and `folklore` mean |
 | [Safety gates](references/safety-gates.md) | 1 | What the brain refuses to do, and why |
 
@@ -242,11 +252,11 @@ examples, Practice problems, Self-check, Exam traps, Connections, Sources.
 
 Mathematics comes from Sipser and the lectures; every definition and theorem
 cites a Sipser number or section. History and attribution come from the
-[source ledger](references/source-ledger.json): 157 entries, each with the
+[source ledger](references/source-ledger.json): 193 entries, each with the
 authors, year and venue, a canonical link (a DOI for most papers), the date it
 was retrieved, its type, a confidence level, and the specific claims it
-supports. The [canon](references/canon/_index.md) turns the 32 most important
-entries, from Turing 1936 to Fortnow 2009, into short notes you can read, and
+supports. The [canon](references/canon/_index.md) turns the 37 most important
+entries, from Turing 1936 to Reingold 2008 and Fortnow 2009, into short notes you can read, and
 the [research pack](assets/template-brain/wiki/sources/research-pack-cs601.md)
 lists them all by lecture.
 
@@ -254,17 +264,18 @@ lists them all by lecture.
 
 The brain was built from 2026-12-09 to 2026-12-10, about 11 hours from the
 first spec to the final audit, including about 5 hours paused overnight when
-the Gemini quota ran out.
+the Gemini quota ran out. Lectures L20 to L22 were added later on 2026-12-10,
+within a few hours of the instructor posting them.
 
 **Content**
 
-- **19 lectures**, **42 concepts**, **24 coaching notes**, **8 hubs**: about
-  181,000 words joined by about 4,200 links.
-- **95 practice problems** with worked solutions, **114 self-check questions**,
-  **125 exam traps**, and **20 mock-exam problems**.
-- **41 infographics** (about half animated), **95 diagrams**, **13 labs**
-  backed by 125 automated checks.
-- **157 sources**: 121 primary papers and books, 149 primary, official or
+- **22 lectures**, **49 concepts**, **24 coaching notes**, **9 hubs**: about
+  215,000 words joined by about 4,600 links.
+- **110 practice problems** with worked solutions, **132 self-check questions**,
+  **150 exam traps**, **26 mock-exam problems**, and a **24-question quiz**.
+- **47 infographics** (about half animated), **109 diagrams**, **16 labs**
+  backed by 165 automated checks.
+- **193 sources**: 156 primary papers and books, 184 primary, official or
   authority sources in all.
 
 **Tokens used to build it**
@@ -282,7 +293,9 @@ About 97% of those tokens (459 million) were cache reads: agents re-reading
 context they had already loaded, which costs far less than new input. New
 input came to about 11.4 million tokens and output to about 2.6 million. The
 counts come from the local Claude Code and Antigravity session logs at the time
-of writing.
+of writing, and cover the 1.0.0 build. The L20 to L22 update (1.1.0) used six
+more Claude Opus 5.5 agents, three builders and three reviewers, and is not in
+the table.
 
 ## How it stays honest
 
@@ -293,7 +306,9 @@ of writing.
 - **Fresh-eyes review.** Every lecture, concept card and coaching note was
   checked by a different builder than the one who wrote it, recomputing
   examples by hand. The review fixed 98 errors and flagged 17 items for a
-  final decision.
+  final decision; the same review of L20 to L22 made 26 more fixes, including a
+  parser bug in the sum-check lab and two slips in the slides, which the notes
+  now flag as traps.
 - **Academic integrity built in.** CS 601 is a 600-level course, so the brain
   follows the Stevens Graduate Student Code of Academic Integrity. Coaching
   notes give hints, never graded solutions; two practice problems and three

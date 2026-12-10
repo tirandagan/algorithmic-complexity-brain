@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 - 2026-12-10
+
+- New lectures from the instructor's L20 to L22 decks (kept outside the repository): L20 Sublinear Space and NL, L21 Hierarchy Theorems, BPP and Interactive Proofs, L22 Interactive Proofs and Sharp SAT.
+- 7 new concept notes: Log Space and NL, Immerman-Szelepcsenyi Theorem, Hierarchy Theorems, Probabilistic Computation and BPP, Interactive Proofs, Arithmetization and Sum-Check, Schwartz-Zippel Lemma.
+- 6 new infographics (3 animated) and 3 new labs with tested engines: NL inductive counting, BPP and IP arena, sum-check protocol (165 engine checks in all).
+- Study layer: Act IV added to the Course Map, its infographic and the canvas; Complexity Class Zoo gains L, NL, coNL, BPP and IP (and its infographic BPP and IP); Reduction Atlas Part 4 (log-space reductions, #SAT); three new Proof Technique cards; Final Review gains an Act IV must-know list, drill rows and mock problems 11 to 16; new 24-question Act IV Quiz; Misconception Catalog regenerated (150 traps).
+- Sources: 36 new ledger entries (193 in all; DOIs checked against Crossref), 5 new canon entries (37 in all), and an L20 to L22 section in the research pack.
+- Quality: a fresh-eyes review of each new lecture by a different agent (26 fixes); 10 new eval cases (46 in all); 109 Mermaid diagrams validated.
+
 ## 1.0.0 - 2026-12-10
 
 - Research: six Gemini 4 Neon researchers (Antigravity, orchestrated in Herdr panes) wrote cluster dossiers for L1 to L19 and PS1 to PS6; 157 dated sources in `references/source-ledger.json` (Crossref-verified DOIs, four corrected); 32 distilled canon entries folded into concept notes.

@@ -26,7 +26,7 @@ source_urls:
 
 # Proof Techniques
 
-CS 601 uses about a dozen proof patterns over and over. Exams reward recognizing which one a problem wants and then executing its template without skipping a step. Each card below gives the **trigger** (what in the problem tells you to use it), the **template**, the **classic example**, and the **step students forget**.
+CS 601 uses about fifteen proof patterns over and over. Exams reward recognizing which one a problem wants and then executing its template without skipping a step. Each card below gives the **trigger** (what in the problem tells you to use it), the **template**, the **classic example**, and the **step students forget**.
 
 ```mermaid
 flowchart TD
@@ -41,6 +41,9 @@ flowchart TD
   Q -->|"L is in P / NP / PSPACE"| ALG["Algorithm + resource count<br/>(certificate + verifier for NP)"]
   Q -->|"L is NP-complete"| NPC["in NP + known NPC ≤p L"]
   Q -->|"algorithm is a ρ-approximation"| APX["Lower-bound OPT, upper-bound ALG"]
+  Q -->|"class C is complemented"| IC["Inductive counting<br/>(count, then re-find all)"]
+  Q -->|"more resources give more power"| HD["Hierarchy by diagonalization"]
+  Q -->|"randomized algorithm or protocol is correct"| PR["Error bound + amplification<br/>(Schwartz-Zippel, majority vote)"]
 ```
 
 ## 1. Construction
@@ -152,6 +155,33 @@ flowchart TD
 > Recurse on a midpoint: "can $c_1$ reach $c_2$ in $t$ steps?" iff some $m$ with both halves in $t/2$ steps. Reuse the same space for the two recursive calls; depth $\log t$, each level stores one configuration.
 
 - **Classic:** [[Savitch's Theorem]]; TQBF is PSPACE-complete, where a $\forall$ quantifier lets one subformula stand for both halves ([[PSPACE-Completeness and TQBF]]).
+
+## 13. Inductive counting (NL = coNL)
+
+> [!definition] Template
+> To certify that something is **absent** with a nondeterministic machine, first certify **how many** things are present, then re-find exactly that many, each with its own guessed witness, and check the target is not among them. Compute the count layer by layer: $c_0 = 1$, and $c_{d+1}$ from $c_d$ by re-enumerating $R_d$ for every candidate node.
+
+- **Trigger:** "show coNL $\subseteq$ NL", "show $\overline{PATH} \in$ NL", "NSPACE$(s)$ is closed under complement".
+- **Classic:** [[Immerman-Szelepcsenyi Theorem]] ([[L20 Sublinear Space and NL]], [[L21 Hierarchy Theorems, BPP and Interactive Proofs]]).
+- **Forgotten step:** the check $k = c_d$. Without it a branch that skips a reachable node could wrongly conclude "not reachable"; with it, every surviving branch has seen all of $R_d$.
+
+## 14. Hierarchy by diagonalization
+
+> [!definition] Template
+> Build a machine $D$ that runs within the larger budget $f(n)$ and, on input $\langle M \rangle 10^k$, simulates $M$ on its own description and does the opposite. Fix the three leaks: pad with $10^k$ so each $M$ gets infinitely many long inputs (beats large constants); cut the simulation off after $2^{f(n)}$ steps (so $D$ always halts); require $f$ space constructible (so $D$ can mark off its budget).
+
+- **Trigger:** "show SPACE$(n) \subsetneq$ SPACE$(n^2)$", "show L $\neq$ PSPACE", "show P $\neq$ EXPTIME".
+- **Classic:** [[Hierarchy Theorems]]; the same idea as the halting-problem diagonal in [[Diagonalization and the Halting Problem]].
+- **Forgotten step:** the time version loses a $\log f(n)$ factor for the simulation overhead, so it separates TIME$(o(f/\log f))$ from TIME$(f)$, not $o(f)$ from $f$.
+
+## 15. Probabilistic bounds and interactive protocols
+
+> [!definition] Template
+> For a randomized algorithm or protocol, bound the error on **every** input separately for yes-instances (completeness: the honest prover or correct run is accepted with probability $\ge 2/3$) and no-instances (soundness: **every** prover, or every run, is accepted with probability $\le 1/3$). Then amplify: independent repetition with a majority vote (BPP) or repeated rounds (IP) drives the error down exponentially. For polynomial checks, the error comes from [[Schwartz-Zippel Lemma]]: a nonzero polynomial of degree $d$ vanishes at a random field point with probability at most $d/q$.
+
+- **Trigger:** "show $A \in$ BPP", "show $A \in$ IP", "the verifier accepts a wrong claim with probability at most ...".
+- **Classic:** $\overline{ISO} \in$ IP ([[Interactive Proofs]]); #SAT $\in$ IP by sum-check ([[Arithmetization and Sum-Check]]); amplification ([[Probabilistic Computation and BPP]]).
+- **Forgotten step:** soundness must hold against a **cheating** prover with unlimited power, not just against the honest one; and a union bound over the $m$ rounds is needed for sum-check ($\le m \cdot d / q$).
 
 ## Related
 

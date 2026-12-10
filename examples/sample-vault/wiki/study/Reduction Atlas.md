@@ -124,6 +124,29 @@ flowchart LR
 | TQBF $=$ FORMULA-GAME | $\exists$ player picks values for $\exists$ variables, $\forall$ player for $\forall$ variables | [[L19 PSPACE-Completeness]] |
 | FORMULA-GAME $\le_p$ GG | a diamond per variable (left = true), clause nodes chosen by the $\forall$ player, literal nodes picked by the $\exists$ player | [[L19 PSPACE-Completeness]] |
 
+## Part 4: log space and interaction (L20 to L22)
+
+Inside P, polynomial-time reductions are useless: any nontrivial $A \in P$ reduces to any other nontrivial $B$ (the reduction just solves $A$ and writes a fixed yes or no instance of $B$). So NL-completeness uses **log-space reductions** $\le_L$: the function is computed by a transducer with a read-only input, an $O(\log n)$ work tape and a write-only output ([[Log Space and NL]]).
+
+```mermaid
+flowchart LR
+  NLA["every A in NL"] -->|"configuration graph, written out in log space"| PATH
+  PATH -->|"Immerman-Szelepcsenyi: inductive counting"| coPATH["complement of PATH in NL"]
+  coSAT["complement of SAT"] -->|"phi maps to (phi, 0)"| SHARP["#SAT"]
+  SHARP -->|"arithmetize, sum-check"| IP["IP"]
+```
+
+| Reduction | Idea | Lecture |
+|---|---|---|
+| every NL language $\le_L$ PATH | nodes = configurations of the log-space NTM on $w$ ($O(\log n)$ bits each), edges = legal single steps; list every node, then every legal pair, then $c_{start}$ and $c_{accept}$, all with $O(\log n)$ work space | [[L20 Sublinear Space and NL]] |
+| $\le_L$ is transitive | compose transducers without storing the middle string: recompute the $i$-th symbol of $f(w)$ from scratch whenever the second machine reads it | [[L20 Sublinear Space and NL]] |
+| if an NL-complete $B \in$ L then L = NL | compose the log-space reduction with the log-space decider for $B$, recomputing on demand | [[L20 Sublinear Space and NL]] |
+| $\overline{SAT} \le_p$ #SAT | $\phi \mapsto \langle \phi, 0 \rangle$: $\phi$ is unsatisfiable iff it has exactly 0 satisfying assignments; so #SAT is coNP-hard | [[L22 Interactive Proofs and Sharp SAT]] |
+| IP is closed under $\le_p$ | if $A \le_p B$ and $B \in$ IP, the verifier for $A$ computes $f(w)$ and runs $B$'s protocol; so #SAT $\in$ IP gives coNP $\subseteq$ IP | [[L22 Interactive Proofs and Sharp SAT]] |
+
+> [!trap] "PATH is NL-complete under polynomial-time reductions, and that is what makes it interesting"
+> Under $\le_p$ every nontrivial language in P is complete for NL (and for P), so the statement says nothing. The content is that the reduction runs in **log space**, so PATH $\in$ L would give L = NL.
+
 ## Self-check
 
 > [!question]- You want to show LONGEST-PATH is NP-hard. Which direction?
@@ -135,6 +158,9 @@ flowchart LR
 > [!question]- Does $A \le_p B$ and $A \in P$ imply $B \in P$?
 > No. The implication only flows from $B$ to $A$.
 
+> [!question]- To show a language $B$ is NL-complete, which reduction and which direction?
+> Show $B \in$ NL, then PATH $\le_L B$ with a **log-space** computable function (PATH on the left, because it is the known-hard problem).
+
 ## Related
 
 - [[Reducibility]]
@@ -143,6 +169,8 @@ flowchart LR
 - [[NP-Complete Problems]]
 - [[Cook-Levin Theorem]]
 - [[PSPACE-Completeness and TQBF]]
+- [[Log Space and NL]]
+- [[Arithmetization and Sum-Check]]
 - [[Computation History Method]]
 - [[Complexity Class Zoo]]
 - [[Proof Techniques]]

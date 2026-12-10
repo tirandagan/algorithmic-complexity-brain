@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
   <rect x="0" y="0" width="960" height="600" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
   <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">The CS 601 Class Zoo</text>
-  <text x="480" y="64" text-anchor="middle" font-size="14" fill="#5f6368">Left: what a machine can recognize at all. Right: how much time or space a decider needs.</text>
+  <text x="480" y="64" text-anchor="middle" font-size="14" fill="#5f6368">Left: what a machine can recognize at all. Right: what time, space, coins or a prover buy a decider.</text>
 
   <!-- LEFT: computability, nested regions -->
   <text x="236" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1d1f">Computability (all strict)</text>
@@ -32,8 +32,10 @@
   <g font-size="15" font-weight="700" text-anchor="middle">
     <rect x="644" y="112" width="136" height="40" rx="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
     <text x="712" y="138" fill="#1d1d1f">EXPTIME</text>
-    <rect x="612" y="196" width="200" height="40" rx="10" fill="#7b1fa2" fill-opacity="0.10" stroke="#7b1fa2" stroke-width="1.8"/>
-    <text x="712" y="222" fill="#7b1fa2">PSPACE = NPSPACE</text>
+    <rect x="586" y="196" width="252" height="40" rx="10" fill="#7b1fa2" fill-opacity="0.10" stroke="#7b1fa2" stroke-width="1.8"/>
+    <text x="712" y="222" fill="#7b1fa2">PSPACE = NPSPACE = IP</text>
+    <rect x="672" y="280" width="80" height="40" rx="10" fill="#b06000" fill-opacity="0.10" stroke="#b06000" stroke-width="1.8"/>
+    <text x="712" y="306" fill="#b06000">BPP</text>
     <rect x="548" y="280" width="104" height="40" rx="10" fill="#d93025" fill-opacity="0.08" stroke="#d93025" stroke-width="1.8"/>
     <text x="600" y="306" fill="#d93025">NP</text>
     <rect x="772" y="280" width="104" height="40" rx="10" fill="#d93025" fill-opacity="0.08" stroke="#d93025" stroke-width="1.8"/>
@@ -54,15 +56,17 @@
     <line x1="600" y1="280" x2="676" y2="236"/>
     <line x1="824" y1="280" x2="748" y2="236"/>
     <line x1="712" y1="196" x2="712" y2="152"/>
+    <line x1="712" y1="364" x2="712" y2="320"/>
+    <line x1="712" y1="280" x2="712" y2="236"/>
   </g>
   <!-- proved strict separations -->
   <path d="M 892 384 C 940 300 940 180 784 132" fill="none" stroke="#188038" stroke-width="2.4"/>
   <text x="906" y="250" font-size="12" fill="#188038" transform="rotate(90 906 250)" text-anchor="middle">P ⊊ EXPTIME (proved)</text>
-  <path d="M 540 552 C 470 470 470 290 608 222" fill="none" stroke="#188038" stroke-width="2.4"/>
+  <path d="M 540 552 C 470 470 470 290 584 222" fill="none" stroke="#188038" stroke-width="2.4"/>
   <text x="488" y="390" font-size="12" fill="#188038" transform="rotate(-90 488 390)" text-anchor="middle">L ⊊ PSPACE (proved)</text>
   <!-- complete problems -->
   <g font-size="12" fill="#1d1d1f" font-family="ui-monospace, Menlo, monospace">
-    <text x="820" y="222">TQBF, GG</text>
+    <text x="846" y="222">TQBF</text>
     <text x="522" y="270" text-anchor="middle">SAT, CLIQUE</text>
     <text x="900" y="300" text-anchor="end"></text>
     <text x="776" y="474">PATH</text>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="tg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b06000"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="944" height="624" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L22: Sum-Check Replaces a Tree of 2^m Checks by One Random Path</text>
+  <text x="480" y="68" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#5f6368">(1) #φ(a1..ai) = #φ(a1..ai 0) + #φ(a1..ai 1)   ·   (2) #φ(a1..am) = φ(a1..am)</text>
+
+  <!-- LEFT PANEL: the exponential first attempt -->
+  <rect x="24" y="86" width="450" height="440" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="249" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#d93025">1st attempt: check every node (m = 3)</text>
+
+  <g stroke="#9aa0a6" stroke-width="1.8" fill="none">
+    <line x1="249" y1="150" x2="137" y2="196"/>
+    <line x1="249" y1="150" x2="361" y2="196"/>
+    <line x1="137" y1="222" x2="81" y2="270"/>
+    <line x1="137" y1="222" x2="193" y2="270"/>
+    <line x1="361" y1="222" x2="305" y2="270"/>
+    <line x1="361" y1="222" x2="417" y2="270"/>
+    <line x1="81" y1="296" x2="53" y2="344"/>
+    <line x1="81" y1="296" x2="109" y2="344"/>
+    <line x1="193" y1="296" x2="165" y2="344"/>
+    <line x1="193" y1="296" x2="221" y2="344"/>
+    <line x1="305" y1="296" x2="277" y2="344"/>
+    <line x1="305" y1="296" x2="333" y2="344"/>
+    <line x1="417" y1="296" x2="389" y2="344"/>
+    <line x1="417" y1="296" x2="445" y2="344"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f" text-anchor="middle">
+    <rect x="199" y="126" width="100" height="26" rx="8" fill="#fad2cf" stroke="#d93025"/>
+    <text x="249" y="144">#φ = k ?</text>
+    <rect x="97" y="196" width="80" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="137" y="214">#φ(0)</text>
+    <rect x="321" y="196" width="80" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="361" y="214">#φ(1)</text>
+    <rect x="45" y="270" width="72" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="81" y="288">#φ(00)</text>
+    <rect x="157" y="270" width="72" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="193" y="288">#φ(01)</text>
+    <rect x="269" y="270" width="72" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="305" y="288">#φ(10)</text>
+    <rect x="381" y="270" width="72" height="26" rx="8" fill="#f7f6f2" stroke="#5f6368"/>
+    <text x="417" y="288">#φ(11)</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f" text-anchor="middle">
+    <rect x="35" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="53" y="361">000</text>
+    <rect x="91" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="109" y="361">001</text>
+    <rect x="147" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="165" y="361">010</text>
+    <rect x="203" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="221" y="361">011</text>
+    <rect x="259" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="277" y="361">100</text>
+    <rect x="315" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="333" y="361">101</text>
+    <rect x="371" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="389" y="361">110</text>
+    <rect x="427" y="344" width="36" height="24" rx="6" fill="#ffffff" stroke="#9aa0a6"/><text x="445" y="361">111</text>
+  </g>
+  <text x="249" y="390" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">leaves #φ(a1a2a3): V compares each with φ(a1a2a3), by (2)</text>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#1d1d1f">
+    <text x="44" y="424">P sends every count: 1 + 2 + 4 + 8 = 15 numbers.</text>
+    <text x="44" y="448">V checks each node = sum of its children, by (1).</text>
+    <text x="44" y="472">Sound (a lie must break some check), but for</text>
+    <text x="44" y="496">m variables V reads <tspan font-family="ui-monospace, Menlo, monospace" fill="#d93025">2^(m+1) - 1</tspan> numbers: exponential.</text>
+  </g>
+
+  <!-- RIGHT PANEL: sum-check, one random path -->
+  <rect x="490" y="86" width="446" height="440" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="713" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#188038">Sum-check: follow one random branch</text>
+
+  <!-- claim boxes -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" text-anchor="middle">
+    <rect x="504" y="124" width="196" height="40" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="602" y="141" fill="#1d1d1f">c0 = k</text>
+    <text x="602" y="158" fill="#5f6368">claim: #φ</text>
+    <rect x="504" y="214" width="196" height="40" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="602" y="231" fill="#1d1d1f">c1 = g1(r1)</text>
+    <text x="602" y="248" fill="#5f6368">claim: #φ(r1)</text>
+    <rect x="504" y="304" width="196" height="40" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="602" y="321" fill="#1d1d1f">c2 = g2(r2)</text>
+    <text x="602" y="338" fill="#5f6368">claim: #φ(r1 r2)</text>
+    <rect x="504" y="394" width="196" height="40" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="602" y="411" fill="#1d1d1f">c3 = g3(r3)</text>
+    <text x="602" y="428" fill="#5f6368">claim: #φ(r1 r2 r3)</text>
+  </g>
+  <!-- random edges -->
+  <g stroke="#b06000" stroke-width="3" fill="none" marker-end="url(#tg)">
+    <line x1="602" y1="164" x2="602" y2="210"/>
+    <line x1="602" y1="254" x2="602" y2="300"/>
+    <line x1="602" y1="344" x2="602" y2="390"/>
+    <line x1="602" y1="434" x2="602" y2="458"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#b06000" text-anchor="end">
+    <text x="594" y="192">r1</text>
+    <text x="594" y="282">r2</text>
+    <text x="594" y="372">r3</text>
+  </g>
+  <!-- round texts -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">
+    <text x="712" y="178">P: g1(z) = #φ(z)</text>
+    <text x="712" y="198" fill="#188038">V: g1(0)+g1(1) = c0 ?</text>
+    <text x="712" y="268">P: g2(z) = #φ(r1 z)</text>
+    <text x="712" y="288" fill="#188038">V: g2(0)+g2(1) = c1 ?</text>
+    <text x="712" y="358">P: g3(z) = #φ(r1 r2 z)</text>
+    <text x="712" y="378" fill="#188038">V: g3(0)+g3(1) = c2 ?</text>
+  </g>
+  <rect x="504" y="460" width="418" height="54" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="713" y="482" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">V computes p_φ(r1, r2, r3) itself.</text>
+  <text x="713" y="502" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">= c3: accept   ·   ≠ c3: reject</text>
+
+  <!-- bottom comparison -->
+  <rect x="24" y="538" width="912" height="58" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="40" y="562" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#1d1d1f">Each gi has degree at most d and is sent as d + 1 coefficients; each ri is uniform in F_q (q prime, q &gt; 2^m).</text>
+  <text x="40" y="584" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#1d1d1f">Total: m polynomials, m random field elements, one evaluation of p_φ. Polynomial, not exponential.</text>
+
+  <text x="480" y="620" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#7b1fa2">A false claim survives a round only if ri is a root of gi - si: Pr[accept a false k] &lt;= m d / q.</text>
+</svg>

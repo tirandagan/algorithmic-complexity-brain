@@ -9,7 +9,7 @@ Tiran Dagan, a PhD candidate at Stevens Institute of Technology taking the manda
 ## Demand Questions
 
 - **Who uses it?** One PhD student first; the vault is shareable with classmates for concepts, labs and reviews (coaching notes stay hints only).
-- **What raw materials exist?** The instructor's 19 lecture decks and 6 problem sets, Sipser 3rd ed., and the student's own computation-theory-app.
+- **What raw materials exist?** The instructor's 22 lecture decks and 6 problem sets, Sipser 3rd ed., and the student's own computation-theory-app.
 - **What output saves time?** One place per lecture that explains, shows, lets you run, and tests you; a reduction atlas and class zoo for proofs; review packs with mock exams.
 - **What brings the student back?** Each lecture, each problem set, and the two exams.
 
@@ -26,7 +26,7 @@ Tiran Dagan, a PhD candidate at Stevens Institute of Technology taking the manda
 
 ## Gap This Brain Fills
 
-1. **Alignment** to the Stevens slides, lecture by lecture, including the approximation-algorithm lectures (L16-L17) that Sipser covers only briefly.
+1. **Alignment** to the Stevens slides, lecture by lecture, including the approximation-algorithm lectures (L16-L17) that Sipser covers only briefly, and the closing lectures on log space, randomness and interactive proofs (L20-L22), which the companion app covers only as reading.
 2. **Proof labs** beyond simulators: pumping-lemma adversary games, GNFA elimination, CNF conversion, Cook-Levin tableau, reduction gadgets, approximation ratios, Savitch and PSPACE games.
 3. **Coaching within the Graduate Student Code of Academic Integrity**: hint ladders and parallel examples instead of solutions.
 4. **Story and sources**: each lecture told through the original papers, with every DOI verified.

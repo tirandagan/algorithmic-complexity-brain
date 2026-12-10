@@ -28,14 +28,15 @@ Cross-cutting study tools for CS 601. Start with the [[Course Map]], keep the [[
 
 ## Hubs
 
-- [[Course Map]]: the 19 lectures as a three-act story, with labs and problem sets per lecture
+- [[Course Map]]: the 22 lectures as a four-act story, with labs and problem sets per lecture
 - [[Complexity Class Zoo]]: every class, what is complete for it, proved versus open
 - [[Reduction Atlas]]: every reduction in the course, with gadgets and the direction rule
-- [[Proof Techniques]]: the twelve proof templates and when to use each
+- [[Proof Techniques]]: the fifteen proof templates and when to use each
 - [[Lab Hub]]: brain labs and companion-app labs in course order
 - [[Misconception Catalog]]: the exam traps from every lecture in one place
 - [[Midterm Review]]: Acts I and II
-- [[Final Review]]: the whole course
+- [[Final Review]]: the whole course, through Act IV
+- [[Act IV Quiz]]: 24 quick questions on log space, NL = coNL, hierarchies, BPP and interactive proofs
 
 ## Visual board
 

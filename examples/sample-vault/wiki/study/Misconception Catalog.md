@@ -22,10 +22,10 @@ source_urls:
 
 # Misconception Catalog
 
-Every exam trap from the 19 lecture notes in one place: 125 wrong beliefs that cost points on CS 601 problem sets and exams, each with its correction folded underneath. Read the title, decide what is wrong before you open it, then check. Generated from the `[!trap]` callouts in each lecture's **Exam traps** section, so fixing a trap in a lecture note and regenerating keeps this page in sync.
+Every exam trap from the 22 lecture notes in one place: 150 wrong beliefs that cost points on CS 601 problem sets and exams, each with its correction folded underneath. Read the title, decide what is wrong before you open it, then check. Generated from the `[!trap]` callouts in each lecture's **Exam traps** section, so fixing a trap in a lecture note and regenerating keeps this page in sync.
 
 > [!tip] How to use it
-> Before the midterm, drill Acts I and II; before the final, all three. Any trap you get wrong: open the linked lecture, redo its practice problems, and add the trap to your own short list.
+> Before the midterm, drill Acts I and II; before the final, all four. Any trap you get wrong: open the linked lecture, redo its practice problems, and add the trap to your own short list.
 
 ## The five most expensive traps
 
@@ -455,6 +455,90 @@ Every exam trap from the 19 lecture notes in one place: 125 wrong beliefs that c
 
 > [!trap]- "TQBF is PSPACE-complete, so it is not in NP."
 > That is the open question $\text{NP} \stackrel{?}{=} \text{PSPACE}$. Nobody has proved TQBF $\notin$ NP, or even TQBF $\notin$ P.
+
+
+## Act IV: the frontier
+
+### [[L20 Sublinear Space and NL#Exam traps|L20 Sublinear Space and NL]]
+
+> [!trap]- "A log-space machine cannot read its whole input."
+> It can read every symbol, many times. What it cannot do is *remember* much: at any moment it holds $O(1)$ positions and counters.
+
+> [!trap]- "$\mathrm{NL} \subseteq \mathrm{P}$ follows from Savitch."
+> Savitch gives $\log^2 n$ space, hence only $n^{O(\log n)}$ time. The polynomial bound comes from the polynomial-size configuration graph and BFS (or from $\mathrm{PATH}$ being $\mathrm{NL}$-complete and in $\mathrm{P}$).
+
+> [!trap]- "For $\mathrm{NL}$-hardness, a polynomial-time reduction from PATH is enough."
+> Inside $\mathrm{P}$, polynomial-time reductions make every nontrivial language complete. $\mathrm{NL}$-hardness needs $\le_L$. And the direction is $\mathrm{PATH} \le_L X$ (the known-hard problem on the left), not $X \le_L \mathrm{PATH}$, which only shows $X \in \mathrm{NL}$.
+
+> [!trap]- "To compose two log-space reductions, write the intermediate string to the work tape."
+> It can be polynomially long. Recompute each symbol on demand.
+
+> [!trap]- "$\overline{\mathrm{PATH}} \in \mathrm{NL}$ because the machine guesses a 'non-path'."
+> There is no such certificate. The machine certifies the **number** of reachable nodes, layer by layer, then exhibits that many reachable nodes none of which is $t$.
+
+> [!trap]- "The inductive-counting machine stores the layers $R_d$."
+> That would take up to $m$ bits. It stores only $c_d$, which is why it must re-guess every path, cubically many times.
+
+> [!trap]- "When computing $c_{d+1}$, a candidate $v$ that is already in $R_d$ needs a separate test $u = v$."
+> Not for $v \ne s$: such a $v$ has a path of length $\le d$ from $s$, and its predecessor on that path lies in $R_{d-1} \subseteq R_d$ with an edge to $v$, so the edge test finds it. Only $s$ itself (path of length 0) needs special handling, which is why $c_{d+1}$ starts at 1 and the loop skips $v = s$. Forgetting this on the slide's $\mathit{path}_{d+1}$ procedure gives the wrong answer exactly when $t = s$.
+
+> [!trap]- "A random walk shows undirected reachability is in L."
+> A random walk gives randomized log space with one-sided error (1979). Deterministic log space is Reingold's theorem (2008). For **directed** graphs, membership in $\mathrm{L}$ is equivalent to $\mathrm{L} = \mathrm{NL}$ and is open.
+
+> [!trap]- "Immerman-Szelepcsényi shows $\mathrm{L} = \mathrm{NL}$" (or "$\mathrm{NP} = \mathrm{coNP}$").
+> It shows only that nondeterministic space classes are closed under complement. Determinism versus nondeterminism for log space, and $\mathrm{NP}$ versus $\mathrm{coNP}$, remain open.
+
+### [[L21 Hierarchy Theorems, BPP and Interactive Proofs#Exam traps|L21 Hierarchy Theorems, BPP and Interactive Proofs]]
+
+> [!trap]- "In inductive counting, $v \in R_{d+1}$ iff some $u \in R_d$ has an edge to $v$."
+> Also $v = u$ itself counts: $R_d \subseteq R_{d+1}$ because paths have length *at most* $d+1$. The slide's step "if $u$ has an edge to $t$" silently assumes this; write "$u = v$ or $(u,v) \in E$" (Sipser's version) unless every node has a self-loop.
+
+> [!trap]- "The space hierarchy shows $\mathrm{SPACE}(n) \subsetneq \mathrm{SPACE}(2n)$."
+> $\mathrm{SPACE}(f)$ already means $O(f)$ space, so $\mathrm{SPACE}(n) = \mathrm{SPACE}(2n)$. The theorem needs $f = o(g)$.
+
+> [!trap]- "The time hierarchy separates $\mathrm{TIME}(f)$ from $\mathrm{TIME}(g)$ whenever $f = o(g)$."
+> Sipser's theorem needs $f = o(g/\log g)$ and $g$ time constructible. Without the log gap the theorem is silent (it does not say the classes are equal).
+
+> [!trap]- "The hierarchy theorems can separate P from NP, or L from P."
+> They compare the same kind of resource (deterministic space with deterministic space, deterministic time with deterministic time). $\mathrm{P} \subsetneq \mathrm{EXPTIME}$ and $\mathrm{NL} \subsetneq \mathrm{PSPACE}$ are what they give; P vs NP and L vs P remain open.
+
+> [!trap]- "Amplification gives one machine whose error is below $2^{-p(n)}$ for every polynomial $p$."
+> The quantifiers go the other way: for each fixed polynomial $p$ there is a polynomial-time $M_2$ (with $O(p(n))$ runs) whose error is at most $2^{-p(n)}$. The slide's shorthand "$\epsilon_2 < 2^{-\mathrm{poly}(n)}$" means exactly this. Error 0 is never reached this way.
+
+> [!trap]- "BPP machines guess like NP machines, so $\mathrm{NP} \subseteq \mathrm{BPP}$."
+> NP needs only one accepting branch among exponentially many; BPP needs a $2/3$ majority. $\mathrm{NP} \subseteq \mathrm{BPP}$ is open and widely believed false. What is known is $\mathrm{RP} \subseteq \mathrm{NP}$.
+
+> [!trap]- "$\overline{ISO} \in \mathrm{IP}$, so $\overline{ISO} \in \mathrm{NP}$."
+> An interactive proof is not a certificate: it relies on the verifier's secret randomness and on interaction. Whether $\overline{ISO} \in \mathrm{NP}$ is open.
+
+> [!trap]- "IP allows an all-powerful prover, so IP contains undecidable languages."
+> $\mathrm{IP} = \mathrm{PSPACE}$. The verifier's polynomial-time checks limit what any prover can certify.
+
+### [[L22 Interactive Proofs and Sharp SAT#Exam traps|L22 Interactive Proofs and Sharp SAT]]
+
+> [!trap]- "If $p \ne q$ have degree $d$, then $\Pr[w(r) = 0] = d/n$ for $w = p - q$ and random $r \in \mathbb{Z}_n$."
+> The slide's "$=$" should be "$\le$": $w$ has *at most* $d$ roots, possibly fewer (for example $w = x^2 + 1$ over $\mathbb{F}_7$ has none). Likewise the success probability after $k$ independent repetitions is **at least** $1 - (d/n)^k$, not equal to it. And $n$ must be prime for $\mathbb{Z}_n$ to be a field.
+
+> [!trap]- "Schwartz-Zippel holds over $\mathbb{Z}_n$ for any $n$."
+> The slide states it for $\mathbb{Z}_n$; it needs a field (or at least an integral domain). Over $\mathbb{Z}_8$, $4x$ vanishes on half the points. State it as: over a field $\mathbb{F}$, sample set $S$, each variable of degree $\le d$ gives $md/|S|$; total degree $D$ gives $D/|S|$.
+
+> [!trap]- "A nonzero polynomial in $m$ variables of degree $d$ in each variable vanishes with probability at most $d/q$."
+> That is the one-variable bound. With $m$ variables the per-variable form gives $md/q$ (and $xy$ over $\mathbb{F}_q$ really does vanish with probability $(2q-1)/q^2 > 1/q$).
+
+> [!trap]- "The verifier catches a lie at the first round where it is told something false."
+> A crooked prover never fails a sum check if it is careful; it sends a patched $g_i$ that adds up correctly. The lie moves down the path and is caught only by the final evaluation, unless it is washed out by a lucky $r_i$.
+
+> [!trap]- "Checking the degree of $g_i$ is a formality."
+> Without it, a prover can interpolate a degree-$(q-1)$ polynomial that agrees with the truth everywhere except at 0, and is rejected only if every $r_i$ is 0 (Problem 22.2).
+
+> [!trap]- "Any modulus $q > 2^m$ will do."
+> It must be prime (a field) and it must exceed both $2^m$ and $k$ (Problem 22.3). It must also be large compared with $\sum_i d_i \le |\phi|$, or the soundness bound is useless. The slide's estimate $m|\phi|/2^m \le 1/m$ quietly assumes $|\phi|$ is small compared with $2^m$; a prime $q > \max(2^m, 3|\phi|)$ is safe in general.
+
+> [!trap]- "#SAT $\in$ IP shows that coNP $=$ NP" or "IP $\subseteq$ NP because the prover could write down the conversation."
+> A transcript is convincing only because the verifier's coins were chosen *after* the prover committed to each $g_i$. A written transcript lets the prover pick the $r_i$ too, so it is not a certificate. In fact IP $=$ PSPACE, which is believed much larger than NP.
+
+> [!trap]- "#SAT is NP-complete."
+> #SAT is coNP-hard and in PSPACE. It is not known to be in NP; the counting *function* #φ is #P-complete (Valiant 1979), a different notion from NP-completeness of a language.
 
 
 ## Related

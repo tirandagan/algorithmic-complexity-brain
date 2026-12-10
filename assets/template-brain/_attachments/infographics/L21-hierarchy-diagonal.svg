@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" width="960" height="690">
+<rect x="8" y="8" width="944" height="674" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+<text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L21: The Hierarchy Theorems by Diagonalization</text>
+<text x="480" y="66" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">D does the opposite of every o(f(n))-space machine M on the padded inputs &lt;M&gt;10^k, so A = L(D) needs f(n) space</text>
+<rect x="26" y="84" width="500" height="262" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="276" y="108" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">The diagonalizer D on input w = &lt;M&gt;10^k</text>
+<text x="44" y="140" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">input</text>
+<rect x="96" y="122" width="150" height="28" rx="4" fill="#ceead6" stroke="#188038" stroke-width="2"/>
+<text x="171" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">&lt;M&gt;</text>
+<rect x="246" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="261.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">1</text>
+<rect x="276" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="291.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">0</text>
+<rect x="306" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="321.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">0</text>
+<rect x="336" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="351.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">0</text>
+<rect x="366" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="381.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">...</text>
+<rect x="396" y="122" width="30" height="28" rx="0" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.2"/>
+<text x="411.0" y="141" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">0</text>
+<path d="M 96 158 L 96 164 L 426 164 L 426 158" fill="none" stroke="#5f6368" stroke-width="1.5"/>
+<text x="261.0" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">n = |w|, padding 0^k makes n as large as needed</text>
+<text x="44" y="219" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">work</text>
+<rect x="96" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="126" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="156" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="186" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="216" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="246" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="276" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="306" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="336" y="200" width="30" height="28" rx="0" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+<rect x="366" y="200" width="30" height="28" rx="0" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+<text x="381.0" y="219" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">#</text>
+<rect x="396" y="200" width="30" height="28" rx="0" fill="#fad2cf" stroke="#d93025" stroke-width="1.2"/>
+<rect x="426" y="200" width="30" height="28" rx="0" fill="#fad2cf" stroke="#d93025" stroke-width="1.2"/>
+<text x="464" y="219" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">reject</text>
+<path d="M 96 236 L 96 242 L 366 242 L 366 236" fill="none" stroke="#1a73e8" stroke-width="1.5"/>
+<text x="231" y="258" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">f(n) cells marked off; M runs here</text>
+<text x="44" y="290" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#7b1fa2">step counter: counts to 2^f(n) using f(n) bits</text>
+<text x="44" y="316" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">M rejects: D accepts.  M accepts or times out: D rejects.</text>
+<text x="44" y="336" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">D uses O(f(n)) space on every input.</text>
+<rect x="542" y="84" width="392" height="262" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="738" y="108" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#7b1fa2">Three issues, three fixes</text>
+<rect x="556" y="120" width="364" height="70" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.5"/>
+<text x="568" y="141" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">1. M uses c g(n) space, big constant c</text>
+<text x="568" y="162" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Fix: run M on infinitely many inputs</text>
+<text x="568" y="180" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">&lt;M&gt;10^k; for large n, c g(n) &lt; f(n)</text>
+<rect x="556" y="196" width="364" height="70" rx="8" fill="#fad2cf" stroke="#d93025" stroke-width="1.5"/>
+<text x="568" y="217" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">2. M might loop, but D must halt</text>
+<text x="568" y="238" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Fix: stop after 2^f(n) steps; a decider</text>
+<text x="568" y="256" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">in space g = o(f) halts sooner, large n</text>
+<rect x="556" y="272" width="364" height="70" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+<text x="568" y="293" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">3. D must know f(n) to mark the tape</text>
+<text x="568" y="314" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Fix: f space constructible: 1^n to f(n)</text>
+<text x="568" y="332" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">in O(f(n)) space (log n, n, n^2, 2^n)</text>
+<rect x="26" y="360" width="440" height="262" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="246" y="384" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Why L(D) differs from every L(M)</text>
+<text x="140.0" y="416" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">&lt;M1&gt;10^k</text>
+<text x="228.0" y="416" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">&lt;M2&gt;10^k</text>
+<text x="316.0" y="416" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">&lt;M3&gt;10^k</text>
+<text x="404.0" y="416" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">&lt;M4&gt;10^k</text>
+<text x="44" y="446" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">M1</text>
+<rect x="98" y="428" width="84" height="26" rx="4" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+<text x="140.0" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">acc</text>
+<rect x="186" y="428" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="228.0" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<rect x="274" y="428" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="316.0" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<rect x="362" y="428" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="404.0" y="446" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<text x="44" y="476" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">M2</text>
+<rect x="98" y="458" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="140.0" y="476" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<rect x="186" y="458" width="84" height="26" rx="4" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+<text x="228.0" y="476" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">rej</text>
+<rect x="274" y="458" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="316.0" y="476" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<rect x="362" y="458" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="404.0" y="476" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<text x="44" y="506" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">M3</text>
+<rect x="98" y="488" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="140.0" y="506" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<rect x="186" y="488" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="228.0" y="506" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<rect x="274" y="488" width="84" height="26" rx="4" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+<text x="316.0" y="506" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">acc</text>
+<rect x="362" y="488" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="404.0" y="506" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<text x="44" y="536" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">M4</text>
+<rect x="98" y="518" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="140.0" y="536" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<rect x="186" y="518" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="228.0" y="536" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">acc</text>
+<rect x="274" y="518" width="84" height="26" rx="4" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1"/>
+<text x="316.0" y="536" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">rej</text>
+<rect x="362" y="518" width="84" height="26" rx="4" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+<text x="404.0" y="536" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">rej</text>
+<text x="44" y="572" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">D</text>
+<rect x="98" y="554" width="84" height="26" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+<text x="140.0" y="572" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">rej</text>
+<rect x="186" y="554" width="84" height="26" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+<text x="228.0" y="572" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">acc</text>
+<rect x="274" y="554" width="84" height="26" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+<text x="316.0" y="572" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">rej</text>
+<rect x="362" y="554" width="84" height="26" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+<text x="404.0" y="572" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">acc</text>
+<text x="246" y="608" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">D answers the opposite on the diagonal</text>
+<rect x="482" y="360" width="452" height="262" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="708" y="384" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#188038">The strict ladders that result</text>
+<text x="498" y="412" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Space (Thm 9.3, f = o(g), g space constr.)</text>
+<text x="498" y="436" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">SPACE(log n) ⊊ SPACE(n) ⊊ SPACE(n^2)</text>
+<text x="498" y="470" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Time (Thm 9.10, f = o(g / log g), g time constr.)</text>
+<text x="498" y="494" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">TIME(n) ⊊ TIME(n^2) ⊊ TIME(n^3) ⊊ TIME(2^n)</text>
+<text x="498" y="528" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Consequences (unconditional)</text>
+<text x="498" y="552" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">NL ⊊ PSPACE ⊊ EXPSPACE,  so L ≠ PSPACE</text>
+<text x="498" y="576" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">P ⊊ EXPTIME</text>
+<text x="498" y="604" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">Open: L vs P, P vs NP, NP vs PSPACE</text>
+<text x="480" y="660" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#5f6368">Takeaway: asymptotically more space, or more time by more than a log factor, decides strictly more languages.</text>
+</svg>
