@@ -37,7 +37,7 @@ Algorithmic Complexity Brain is a learning brain for **Stevens CS 601 Algorithmi
 | Infographics | `_attachments/infographics/` | 47 SVG infographics, about half of them animated |
 | Labs | `labs/` | 16 browser labs with tested engines, plus deep links into the companion app (computation-theory-app) |
 | Canvas | `wiki/canvases/CS 601 Course Map.canvas` | the course as a visual board |
-| Sources | `references/source-ledger.json`, `references/canon/` | 193 dated sources (156 primary papers and books), 37 distilled canon entries |
+| Sources | `references/source-ledger.json`, `references/canon/` | 193 dated sources (156 primary papers and books), 37 distilled canon entries; read them by lecture in the [[research-pack-cs601|Research Pack]] |
 
 ## How it was built
 
