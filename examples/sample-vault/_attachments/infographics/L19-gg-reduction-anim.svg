@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <style>
+    .p1 { animation: m1 14s infinite; }
+    .p2 { animation: m2 14s infinite; }
+    .p3 { animation: m3 14s infinite; }
+    .p4 { animation: m4 14s infinite; }
+    .p5 { animation: m5 14s infinite; }
+    .t1 { animation: tx1 14s infinite; }
+    .t2 { animation: tx2 14s infinite; }
+    .t3 { animation: tx3 14s infinite; }
+    .t4 { animation: tx4 14s infinite; }
+    .t5 { animation: tx5 14s infinite; }
+    @keyframes m1 { 0%,10%{opacity:0} 14%,100%{opacity:1} }
+    @keyframes m2 { 0%,28%{opacity:0} 32%,100%{opacity:1} }
+    @keyframes m3 { 0%,46%{opacity:0} 50%,100%{opacity:1} }
+    @keyframes m4 { 0%,64%{opacity:0} 68%,100%{opacity:1} }
+    @keyframes m5 { 0%,78%{opacity:0} 82%,100%{opacity:1} }
+    @keyframes tx1 { 0%,26%{opacity:1} 28%,100%{opacity:0} }
+    @keyframes tx2 { 0%,26%{opacity:0} 28%,44%{opacity:1} 46%,100%{opacity:0} }
+    @keyframes tx3 { 0%,44%{opacity:0} 46%,62%{opacity:1} 64%,100%{opacity:0} }
+    @keyframes tx4 { 0%,62%{opacity:0} 64%,76%{opacity:1} 78%,100%{opacity:0} }
+    @keyframes tx5 { 0%,76%{opacity:0} 78%,100%{opacity:1} }
+  </style>
+  <rect x="8" y="8" width="944" height="544" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L19 Animated: TQBF &lt;=p Generalized Geography (The Visited-Node Trap)</text>
+  <text x="480" y="63" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">phi = E x1 A x2 E x3 [ (x1 v !x2) ^ (!x1 v x3) ]   -   Player I = Exists (blue), Player II = ForAll (gold)</text>
+
+  <defs>
+    <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="gb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="gv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/>
+    </marker>
+    <marker id="gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/>
+    </marker>
+  </defs>
+
+  <!-- Main Stage -->
+  <rect x="24" y="78" width="912" height="354" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+
+  <!-- Left column: 3 Diamonds (x1, x2, x3) -->
+  <text x="115" y="104" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">TRUE</text>
+  <text x="245" y="104" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">FALSE</text>
+
+  <!-- Base diamond edges -->
+  <g stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#ga)">
+    <!-- x1 diamond: t1(180,104) L1(125,138) R1(235,138) b1(180,172) -->
+    <line x1="168" y1="114" x2="137" y2="132"/>
+    <line x1="192" y1="114" x2="223" y2="132"/>
+    <line x1="137" y1="146" x2="168" y2="166"/>
+    <line x1="223" y1="146" x2="192" y2="166"/>
+    <line x1="180" y1="184" x2="180" y2="202"/>
+    <!-- x2 diamond: t2(180,214) L2(125,248) R2(235,248) b2(180,282) -->
+    <line x1="168" y1="224" x2="137" y2="242"/>
+    <line x1="192" y1="224" x2="223" y2="242"/>
+    <line x1="137" y1="256" x2="168" y2="276"/>
+    <line x1="223" y1="256" x2="192" y2="276"/>
+    <line x1="180" y1="294" x2="180" y2="312"/>
+    <!-- x3 diamond: t3(180,324) L3(125,358) R3(235,358) b3(180,392) -->
+    <line x1="168" y1="334" x2="137" y2="352"/>
+    <line x1="192" y1="334" x2="223" y2="352"/>
+    <line x1="137" y1="366" x2="168" y2="386"/>
+    <line x1="223" y1="366" x2="192" y2="386"/>
+    <!-- b3 to hub c(490,152) -->
+    <path d="M 194,392 C 330,392 340,152 472,152"/>
+  </g>
+
+  <!-- Endgame edges: c(490,152) -> c1(420,236), c2(580,236) -> literals -->
+  <g stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#ga)">
+    <line x1="478" y1="166" x2="429" y2="222"/>
+    <line x1="502" y1="166" x2="571" y2="222"/>
+    <line x1="412" y1="250" x2="386" y2="306"/>
+    <line x1="428" y1="250" x2="454" y2="306"/>
+    <line x1="572" y1="250" x2="544" y2="306"/>
+    <line x1="588" y1="250" x2="616" y2="306"/>
+  </g>
+
+  <!-- Literal back-edges (Sipser's construction): literal x_i -> TRUE node L_i, literal !x_i -> FALSE node R_i -->
+  <g stroke="#7b1fa2" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#gv)">
+    <!-- x1 literal (380,320) -> L1 (125,138) -->
+    <path d="M 368,308 C 320,230 250,150 141,140"/>
+    <!-- !x2 literal (460,320) -> R2 (235,248) -->
+    <path d="M 446,311 C 400,290 300,250 251,248"/>
+    <!-- !x1 literal (538,320) -> R1 (235,138) -->
+    <path d="M 526,308 C 360,260 360,138 251,138"/>
+    <!-- x3 literal (622,320) -> L3 (125,358) -->
+    <path d="M 622,336 C 622,424 125,424 125,376"/>
+  </g>
+
+  <!-- Active path animations -->
+  <!-- Phase 1: P1 picks x1=T (t1->L1->b1->t2) -->
+  <g class="p1" stroke="#1a73e8" stroke-width="4.5" fill="none">
+    <line x1="180" y1="104" x2="125" y2="138"/>
+    <line x1="125" y1="138" x2="180" y2="172"/>
+    <line x1="180" y1="172" x2="180" y2="214"/>
+  </g>
+  <!-- Phase 2: P2 picks x2=T (t2->L2->b2->t3) -->
+  <g class="p2" stroke="#b06000" stroke-width="4.5" fill="none">
+    <line x1="180" y1="214" x2="125" y2="248"/>
+    <line x1="125" y1="248" x2="180" y2="282"/>
+    <line x1="180" y1="282" x2="180" y2="324"/>
+  </g>
+  <!-- Phase 3: P1 picks x3=T (t3->L3->b3->c) -->
+  <g class="p3" stroke="#1a73e8" stroke-width="4.5" fill="none">
+    <line x1="180" y1="324" x2="125" y2="358"/>
+    <line x1="125" y1="358" x2="180" y2="392"/>
+    <path d="M 180,392 C 330,392 340,152 476,152"/>
+  </g>
+  <!-- Phase 4: P2 picks c2, P1 picks literal x3 -->
+  <g class="p4" fill="none">
+    <line x1="490" y1="152" x2="580" y2="236" stroke="#b06000" stroke-width="4.5"/>
+    <line x1="580" y1="236" x2="622" y2="320" stroke="#1a73e8" stroke-width="4.5"/>
+  </g>
+  <!-- Phase 5: Red trap! L3 is ALREADY VISITED! -->
+  <g class="p5">
+    <path d="M 622,334 C 622,424 125,424 125,374" fill="none" stroke="#d93025" stroke-width="4.5" marker-end="url(#gr)"/>
+    <rect x="664" y="138" width="254" height="196" rx="10" fill="#ceead6" stroke="#188038" stroke-width="2.5"/>
+    <text x="791" y="168" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#188038">ENDGAME TRAP SPRUNG!</text>
+    <text x="791" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">P1 plays c2 -&gt; lit(x3).</text>
+    <text x="791" y="224" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Edge points to L3 (x3=T).</text>
+    <text x="791" y="254" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">L3 WAS ALREADY VISITED!</text>
+    <text x="791" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">Player II has 0 moves</text>
+    <text x="791" y="310" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">=&gt; PLAYER I WINS!</text>
+  </g>
+
+  <!-- Nodes -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <!-- x1 -->
+    <text x="64" y="144" fill="#1a73e8">E x1</text>
+    <circle cx="180" cy="104" r="12" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+    <circle cx="125" cy="138" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="125" cy="138" r="12" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5" class="p1"/>
+    <circle cx="235" cy="138" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="180" cy="172" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <!-- x2 -->
+    <text x="64" y="254" fill="#b06000">A x2</text>
+    <circle cx="180" cy="214" r="12" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+    <circle cx="125" cy="248" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="125" cy="248" r="12" fill="#feefc3" stroke="#b06000" stroke-width="2.5" class="p2"/>
+    <circle cx="235" cy="248" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="180" cy="282" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <!-- x3 -->
+    <text x="64" y="364" fill="#1a73e8">E x3</text>
+    <circle cx="180" cy="324" r="12" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+    <circle cx="125" cy="358" r="14" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="125" cy="358" r="14" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5" class="p3"/>
+    <circle cx="125" cy="358" r="14" fill="#fad2cf" stroke="#d93025" stroke-width="3.5" class="p5"/>
+    <text x="125" y="363" fill="#1d1d1f">L3</text>
+    <circle cx="235" cy="358" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+    <circle cx="180" cy="392" r="12" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/>
+
+    <!-- Endgame nodes -->
+    <circle cx="490" cy="152" r="16" fill="#feefc3" stroke="#b06000" stroke-width="2.5"/><text x="490" y="157" fill="#b06000">c</text>
+    <circle cx="420" cy="236" r="16" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/><text x="420" y="241" fill="#1a73e8">c1</text>
+    <circle cx="580" cy="236" r="16" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/><text x="580" y="241" fill="#1a73e8">c2</text>
+
+    <circle cx="380" cy="320" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="380" y="325" fill="#1d1d1f">x1</text>
+    <circle cx="460" cy="320" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="460" y="325" fill="#1d1d1f">!x2</text>
+    <circle cx="538" cy="320" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="538" y="325" fill="#1d1d1f">!x1</text>
+    <circle cx="622" cy="320" r="16" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/><text x="622" y="325" fill="#1a73e8">x3</text>
+  </g>
+
+  <text x="790" y="422" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#7b1fa2">Dashed: literal → its T/F node</text>
+
+  <!-- Synced Caption Bar -->
+  <rect x="24" y="444" width="912" height="44" rx="10" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="480" y="472" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8" class="t1">Move 1-3: Player I sets x1 = TRUE (visits L1). Odd diamond length (3) hands x2 to Player II!</text>
+  <text x="480" y="472" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000" class="t2">Move 4-6: Player II sets x2 = TRUE (visits L2), handing x3 back to Player I.</text>
+  <text x="480" y="472" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8" class="t3">Move 7-9: Player I responds x3 = TRUE (visits L3), entering hub c on Player II's turn.</text>
+  <text x="480" y="472" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" class="t4">Move 10-11: Player II challenges clause c2 = (!x1 v x3); Player I picks satisfied literal x3.</text>
+  <text x="480" y="472" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038" class="t5">Checkmate: Literal x3's back-edge targets already-visited L3 -&gt; Player II is stuck &amp; loses!</text>
+
+  <text x="480" y="526" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#5f6368">Takeaway: "no repeated vertices" is a memory register: a true literal traps Player II, a lie traps Player I.</text>
+</svg>

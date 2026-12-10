@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b06000"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque light background for light/dark Obsidian themes -->
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L08 · The Turing Completeness Cliff &amp; Multitape Packing</text>
+  <text x="32" y="66" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">From finite memory to random-access tape - and why k tapes collapse onto one tape</text>
+
+  <!-- TOP HALF: Memory Hierarchy -->
+  <rect x="28" y="82" width="904" height="202" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">1. Machine Memory Hierarchy</text>
+
+  <!-- Col 1: DFA -->
+  <rect x="44" y="120" width="175" height="148" rx="10" fill="#f7f6f2" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="131" y="143" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">DFA / NFA</text>
+  <rect x="64" y="154" width="135" height="28" rx="5" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="131" y="173" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">a | b | b | a →</text>
+  <text x="131" y="204" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">1-way read-only</text>
+  <text x="131" y="224" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">O(1) memory</text>
+  <rect x="62" y="236" width="138" height="24" rx="12" fill="#d3e3fd"/>
+  <text x="131" y="253" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">Regular</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="222" y1="194" x2="246" y2="194" stroke="#5f6368" stroke-width="2" marker-end="url(#arr-muted)"/>
+
+  <!-- Col 2: PDA -->
+  <rect x="250" y="120" width="175" height="148" rx="10" fill="#f7f6f2" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="337" y="143" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">1-Stack PDA</text>
+  <rect x="270" y="154" width="135" height="28" rx="5" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="337" y="173" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">input + [LIFO]</text>
+  <text x="337" y="204" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Unbounded stack</text>
+  <text x="337" y="224" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Top-only access</text>
+  <rect x="272" y="236" width="130" height="24" rx="12" fill="#f3e5f5"/>
+  <text x="337" y="253" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">Context-Free</text>
+
+  <!-- TURING COMPLETENESS CLIFF -->
+  <line x1="448" y1="112" x2="448" y2="274" stroke="#b06000" stroke-width="3" stroke-dasharray="7 5"/>
+  <rect x="434" y="88" width="236" height="22" rx="6" fill="#feefc3" stroke="#b06000" stroke-width="1"/>
+  <text x="552" y="104" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Turing-Completeness Threshold</text>
+
+  <!-- Col 3: 2-Stack / FIFO -->
+  <rect x="470" y="120" width="205" height="148" rx="10" fill="#f1f8f3" stroke="#188038" stroke-width="1.8"/>
+  <text x="572" y="143" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">2-PDA / 1-FIFO Queue</text>
+  <rect x="486" y="154" width="173" height="28" rx="5" fill="#ffffff" stroke="#188038" stroke-width="1.2"/>
+  <text x="572" y="173" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">[S1][S2] or [FIFO]</text>
+  <text x="572" y="204" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Minsky (1961) / Post (1943)</text>
+  <text x="572" y="224" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Simulates full tape!</text>
+  <rect x="488" y="236" width="168" height="24" rx="12" fill="#ceead6"/>
+  <text x="572" y="253" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">TM-Recognizable</text>
+
+  <!-- Equivalence symbol -->
+  <text x="692" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#188038">≡</text>
+
+  <!-- Col 4: 1-Tape / k-Tape / NTM -->
+  <rect x="708" y="120" width="208" height="148" rx="10" fill="#f1f8f3" stroke="#188038" stroke-width="1.8"/>
+  <text x="812" y="143" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">1-TM ≡ k-TM ≡ NTM</text>
+  <rect x="724" y="154" width="176" height="28" rx="5" fill="#ffffff" stroke="#188038" stroke-width="1.2"/>
+  <text x="812" y="173" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">← a | b | ␣ | ␣ →</text>
+  <text x="812" y="204" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Sipser Thms 3.13, 3.16</text>
+  <text x="812" y="224" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Plateau: speed only</text>
+  <rect x="728" y="236" width="168" height="24" rx="12" fill="#ceead6"/>
+  <text x="812" y="253" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">TM-Recognizable</text>
+
+  <!-- BOTTOM LEFT: Multitape Packing -->
+  <rect x="28" y="300" width="548" height="222" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="44" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">2. Simulating a k-Tape TM on 1 Tape (Sipser Theorem 3.13)</text>
+
+  <!-- 2-tape original -->
+  <text x="44" y="352" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">Tape 1:</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <rect x="112" y="334" width="32" height="28" fill="#fbfaf7" stroke="#5f6368"/><text x="128" y="353" fill="#1d1d1f">0</text>
+    <rect x="144" y="334" width="32" height="28" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/><text x="160" y="353" fill="#1a73e8" font-weight="700">1</text>
+    <rect x="176" y="334" width="32" height="28" fill="#fbfaf7" stroke="#5f6368"/><text x="192" y="353" fill="#1d1d1f">0</text>
+    <rect x="208" y="334" width="32" height="28" fill="#fbfaf7" stroke="#5f6368"/><text x="224" y="353" fill="#1d1d1f">1</text>
+  </g>
+  <text x="282" y="352" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">Tape 2:</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <rect x="350" y="334" width="32" height="28" fill="#fbfaf7" stroke="#5f6368"/><text x="366" y="353" fill="#1d1d1f">a</text>
+    <rect x="382" y="334" width="32" height="28" fill="#fbfaf7" stroke="#5f6368"/><text x="398" y="353" fill="#1d1d1f">a</text>
+    <rect x="414" y="334" width="32" height="28" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/><text x="430" y="353" fill="#7b1fa2" font-weight="700">b</text>
+  </g>
+
+  <!-- Down arrows to packed tape -->
+  <line x1="176" y1="366" x2="176" y2="398" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="398" y1="366" x2="352" y2="398" stroke="#7b1fa2" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="476" y="388" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#b06000" font-weight="700">O(t(n)²) steps</text>
+
+  <!-- Packed 1-tape -->
+  <text x="44" y="424" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">1-Tape S:</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <rect x="124" y="404" width="34" height="32" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/><text x="141" y="426" fill="#b06000" font-weight="700">#</text>
+    <rect x="158" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="175" y="426" fill="#1d1d1f">0</text>
+    <rect x="192" y="404" width="34" height="32" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/><text x="209" y="426" fill="#1a73e8" font-weight="700">1̇</text>
+    <rect x="226" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="243" y="426" fill="#1d1d1f">0</text>
+    <rect x="260" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="277" y="426" fill="#1d1d1f">1</text>
+    <rect x="294" y="404" width="34" height="32" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/><text x="311" y="426" fill="#b06000" font-weight="700">#</text>
+    <rect x="328" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="345" y="426" fill="#1d1d1f">a</text>
+    <rect x="362" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="379" y="426" fill="#1d1d1f">a</text>
+    <rect x="396" y="404" width="34" height="32" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/><text x="413" y="426" fill="#7b1fa2" font-weight="700">ḃ</text>
+    <rect x="430" y="404" width="34" height="32" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/><text x="447" y="426" fill="#b06000" font-weight="700">#</text>
+    <rect x="464" y="404" width="34" height="32" fill="#fbfaf7" stroke="#5f6368"/><text x="481" y="426" fill="#5f6368">␣</text>
+  </g>
+  <text x="44" y="462" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Per simulated step: (1) sweep R to read all dotted symbols,</text>
+  <text x="44" y="484" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">(2) sweep L to write &amp; move dots, (3) shift right if a dot hits #.</text>
+  <text x="44" y="508" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">Active tape length ≤ O(n + t) → t sweeps = O(t(n)²)</text>
+
+  <!-- BOTTOM RIGHT: 2x3 Locality Window Preview -->
+  <rect x="592" y="300" width="340" height="222" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="608" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">3. Local 2×3 Windows (L8 → L12, L14)</text>
+  <text x="608" y="346" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">δ(q₁, b) = (q₂, c, L)</text>
+
+  <!-- Legal window -->
+  <text x="614" y="374" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Legal window ✓</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <rect x="614" y="384" width="38" height="32" fill="#fbfaf7" stroke="#188038" stroke-width="1.8"/><text x="633" y="405" fill="#1d1d1f">a</text>
+    <rect x="652" y="384" width="38" height="32" fill="#d3e3fd" stroke="#188038" stroke-width="1.8"/><text x="671" y="405" fill="#1a73e8" font-weight="700">q₁</text>
+    <rect x="690" y="384" width="38" height="32" fill="#fbfaf7" stroke="#188038" stroke-width="1.8"/><text x="709" y="405" fill="#1d1d1f">b</text>
+    <rect x="614" y="416" width="38" height="32" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><text x="633" y="437" fill="#188038" font-weight="700">q₂</text>
+    <rect x="652" y="416" width="38" height="32" fill="#fbfaf7" stroke="#188038" stroke-width="1.8"/><text x="671" y="437" fill="#1d1d1f">a</text>
+    <rect x="690" y="416" width="38" height="32" fill="#feefc3" stroke="#188038" stroke-width="1.8"/><text x="709" y="437" fill="#b06000" font-weight="700">c</text>
+  </g>
+
+  <!-- Illegal window -->
+  <text x="780" y="374" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Illegal window ✗</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <rect x="780" y="384" width="38" height="32" fill="#fbfaf7" stroke="#d93025" stroke-width="1.8"/><text x="799" y="405" fill="#1d1d1f">a</text>
+    <rect x="818" y="384" width="38" height="32" fill="#fbfaf7" stroke="#d93025" stroke-width="1.8"/><text x="837" y="405" fill="#1d1d1f">b</text>
+    <rect x="856" y="384" width="38" height="32" fill="#fbfaf7" stroke="#d93025" stroke-width="1.8"/><text x="875" y="405" fill="#1d1d1f">a</text>
+    <rect x="780" y="416" width="38" height="32" fill="#fbfaf7" stroke="#d93025" stroke-width="1.8"/><text x="799" y="437" fill="#1d1d1f">a</text>
+    <rect x="818" y="416" width="38" height="32" fill="#fad2cf" stroke="#d93025" stroke-width="1.8"/><text x="837" y="437" fill="#d93025" font-weight="700">a</text>
+    <rect x="856" y="416" width="38" height="32" fill="#fbfaf7" stroke="#d93025" stroke-width="1.8"/><text x="875" y="437" fill="#1d1d1f">a</text>
+  </g>
+
+  <text x="608" y="476" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">C₁ yields C₂ iff every 2×3 window is legal.</text>
+  <text x="608" y="498" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Only a constant O(1) table of legal windows</text>
+  <text x="608" y="514" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">exists for any fixed Turing machine.</text>
+
+  <!-- Footer takeaway -->
+  <rect x="28" y="534" width="904" height="54" rx="8" fill="#d3e3fd"/>
+  <text x="480" y="556" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Takeaway: 2 stacks, 1 FIFO queue, or a read/write tape already reach full Turing power.</text>
+  <text x="480" y="577" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Adding tapes or nondeterminism changes speed, never the class of recognizable languages.</text>
+</svg>

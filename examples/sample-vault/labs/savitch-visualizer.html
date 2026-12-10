@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savitch CANYIELD Visualizer — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .stack-slot {
+      border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px;
+      margin-bottom: 6px; font-family: var(--mono); font-size: 13px; background: var(--bg);
+    }
+    .stack-slot.active { background: var(--accent-soft); border-color: var(--accent); }
+    .stack-slot.reused { background: var(--accept-soft); border-color: var(--accept); }
+    .stack-slot.empty { border-style: dashed; color: var(--muted); }
+    .dual-stage { display: grid; grid-template-columns: 1fr 270px; gap: 12px; }
+    @media (max-width: 760px) { .dual-stage { grid-template-columns: 1fr; } }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L18 · Sipser Theorem 8.5</span>
+    <h1>Savitch's Theorem &amp; Stack-Reuse Visualizer</h1>
+  </header>
+  <p class="lab-goal">Step through <code>CANYIELD(c1, c2, t)</code> on a directed configuration graph and watch how left and right recursive halves overwrite the same ⌈log₂ t⌉ + 1 stack slots to achieve O(f(n)²) space.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>Configuration Graph &amp; Query</h2>
+      <label for="preset-sel">Preset graph</label>
+      <select id="preset-sel"></select>
+
+      <div class="row" style="gap:8px;">
+        <div style="flex:1; min-width:80px;">
+          <label for="start-sel">Start c₁</label>
+          <select id="start-sel"></select>
+        </div>
+        <div style="flex:1; min-width:80px;">
+          <label for="end-sel">Target c₂</label>
+          <select id="end-sel"></select>
+        </div>
+        <div style="flex:1; min-width:80px;">
+          <label for="t-input">Step bound t</label>
+          <input type="number" id="t-input" min="1" max="16" value="4">
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btn-run" class="primary">Trace</button>
+        <button id="btn-step">Step</button>
+        <button id="btn-play">Play</button>
+        <button id="btn-end">Jump End</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+
+      <div class="stat-row" id="stats-bar"></div>
+      <div id="status-box" class="status note" role="status" aria-live="polite"></div>
+
+      <h3>Space Formula</h3>
+      <div class="mono muted" style="font-size:13px;" id="space-formula"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization">
+      <div class="dual-stage">
+        <div>
+          <h2>Configuration Graph &amp; Call Tree</h2>
+          <svg id="graph-svg" viewBox="0 0 540 220" width="540" height="220" role="img" aria-label="Configuration graph"></svg>
+          <h3>Recent Recursion Calls (Order Executed)</h3>
+          <div id="tree-box" class="mono" style="font-size:12px; max-height:170px; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px;"></div>
+        </div>
+        <div>
+          <h2>Reusable Stack (Depth ≤ ⌈log₂ t⌉ + 1)</h2>
+          <div id="stack-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (Auto-Checked)</h2>
+    <div class="challenge" id="ch-1">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Observe exact slot reuse:</strong> Step or play through a reachable query until you hit a green <code>[REUSE Slot k]</code> event where the right half overwrites the vacated left half's memory.</div>
+    </div>
+    <div class="challenge" id="ch-2">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Test the tight step threshold:</strong> On the 5-Node Chain, run <code>CANYIELD(c0, c4, 3)</code> (must reject) and <code>CANYIELD(c0, c4, 4)</code> (must accept).</div>
+    </div>
+    <div class="challenge" id="ch-3">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Verify logarithmic stack depth on t = 8:</strong> Run the 8-Node Path preset with <code>t = 8</code> and confirm peak stack depth is only 4 even though dozens of calls execute!</div>
+    </div>
+    <div class="challenge" id="ch-4">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Beat an NTM infinite loop:</strong> Run the 6-Node Nondeterministic NTM Graph (which has a cycle c1 ↔ c3) and confirm Savitch still halts and accepts c0 → c5.</div>
+    </div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>Time explodes, space stays tiny:</strong> Look at <em>Total Calls Executed</em> vs. <em>Peak Stack Depth</em>. For an f(n)-space NTM, there are t = 2<sup>O(f(n))</sup> configurations, so the recursion depth is log₂ t = O(f(n)). Each stack slot stores one midpoint configuration of width O(f(n)) plus the binary step bound, giving O(f(n)) × O(f(n)) = O(f(n)²) total deterministic space—proving NSPACE(f(n)) ⊆ SPACE(f²(n)) and PSPACE = NPSPACE.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture: <code>../wiki/lectures/L18 Space Complexity.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=savitch" target="_blank" rel="noopener">Savitch's Theorem</a>
+  </footer>
+</main>
+
+<script src="engines/savitch-visualizer.js"></script>
+<script>
+(function () {
+  const E = window.Lab_savitchVisualizer;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  let presetKey = 'path5';
+  let result = null;
+  let stepIdx = 0;
+  let timer = null;
+  let sawPath3Reject = false, sawPath4Accept = false;
+  const done = {};
+
+  const presetSel = document.getElementById('preset-sel');
+  const startSel = document.getElementById('start-sel');
+  const endSel = document.getElementById('end-sel');
+  const tInput = document.getElementById('t-input');
+  const graphSvg = document.getElementById('graph-svg');
+  const stackBox = document.getElementById('stack-box');
+  const treeBox = document.getElementById('tree-box');
+  const statsBar = document.getElementById('stats-bar');
+  const statusBox = document.getElementById('status-box');
+  const spaceFormula = document.getElementById('space-formula');
+  const btnPlay = document.getElementById('btn-play');
+  const btnStep = document.getElementById('btn-step');
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function mark(id) {
+    if (done[id]) return;
+    done[id] = true;
+    const c = document.getElementById(id);
+    if (c) { c.classList.add('done'); c.querySelector('.check').textContent = '✓'; }
+  }
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; btnPlay.textContent = 'Play'; }
+  }
+
+  for (const [k, p] of Object.entries(E.PRESETS)) {
+    const o = document.createElement('option');
+    o.value = k; o.textContent = p.name;
+    presetSel.appendChild(o);
+  }
+
+  function populateNodeSelects() {
+    const g = E.PRESETS[presetKey];
+    startSel.innerHTML = ''; endSel.innerHTML = '';
+    for (const u of g.nodes) {
+      const o1 = document.createElement('option'); o1.value = u; o1.textContent = u;
+      if (u === g.defaultStart) o1.selected = true;
+      startSel.appendChild(o1);
+      const o2 = document.createElement('option'); o2.value = u; o2.textContent = u;
+      if (u === g.defaultEnd) o2.selected = true;
+      endSel.appendChild(o2);
+    }
+    tInput.value = g.defaultT;
+  }
+
+  function runTrace() {
+    stopPlay();
+    const g = E.PRESETS[presetKey];
+    const c1 = startSel.value;
+    const c2 = endSel.value;
+    const t = Math.max(1, Math.min(16, Number(tInput.value) || 4));
+    tInput.value = t;
+    result = E.traceCanYield(g, c1, c2, t, { maxEvents: 1500 });
+    stepIdx = 0;
+
+    if (presetKey === 'path5' && c1 === 'c0' && c2 === 'c4') {
+      if (t === 3 && !result.result) sawPath3Reject = true;
+      if (t === 4 && result.result) sawPath4Accept = true;
+      if (sawPath3Reject && sawPath4Accept) mark('ch-2');
+    }
+    if (presetKey === 'chain8' && t === 8 && result.result && result.maxDepth <= 4) mark('ch-3');
+    if (presetKey === 'ntmBranch6' && c1 === 'c0' && c2 === 'c5' && result.result) mark('ch-4');
+
+    render();
+  }
+
+  function render() {
+    const g = E.PRESETS[presetKey];
+    const ev = result.trace[stepIdx] || result.trace[result.trace.length - 1];
+    const topFrame = ev.stack.length ? ev.stack[ev.stack.length - 1] : null;
+    if (ev.type === 'push' && ev.side === 'right') mark('ch-1');
+    if (ev.type === 'left_ok') mark('ch-1');
+
+    // Draw graph
+    graphSvg.innerHTML = '';
+    const defs = el('defs');
+    const mk = el('marker', { id: 'sv-arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' });
+    mk.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--muted)' }));
+    defs.appendChild(mk);
+    graphSvg.appendChild(defs);
+
+    const witnessEdges = new Set();
+    if (stepIdx === result.trace.length - 1 && result.witnessPath) {
+      for (let i = 0; i < result.witnessPath.length - 1; i++) {
+        witnessEdges.add(result.witnessPath[i] + '->' + result.witnessPath[i + 1]);
+      }
+    }
+
+    for (const [u, v] of g.edges) {
+      const pu = g.positions[u], pv = g.positions[v];
+      const dx = pv.x - pu.x, dy = pv.y - pu.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const x1 = pu.x + (dx / len) * 20, y1 = pu.y + (dy / len) * 20;
+      const x2 = pv.x - (dx / len) * 22, y2 = pv.y - (dy / len) * 22;
+      const isW = witnessEdges.has(u + '->' + v);
+      graphSvg.appendChild(el('line', {
+        x1, y1, x2, y2,
+        stroke: isW ? 'var(--accept)' : 'var(--muted)',
+        'stroke-width': isW ? 4 : 2,
+        'marker-end': 'url(#sv-arr)'
+      }));
+    }
+
+    for (const u of g.nodes) {
+      const p = g.positions[u];
+      let fill = 'var(--panel)', stroke = 'var(--ink)', sw = 2;
+      if (topFrame && u === topFrame.mid) { fill = 'var(--gold-soft)'; stroke = 'var(--gold)'; sw = 3.5; }
+      else if (topFrame && (u === topFrame.c1 || u === topFrame.c2)) { fill = 'var(--accent-soft)'; stroke = 'var(--accent)'; sw = 3; }
+      graphSvg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 19, fill, stroke, 'stroke-width': sw }));
+      graphSvg.appendChild(el('text', { x: p.x, y: p.y + 5, 'text-anchor': 'middle', class: 'svg-label' }, u));
+    }
+
+    // Draw fixed-height reusable stack slots
+    const slots = Math.max(result.theoreticalDepthBound, result.maxDepth);
+    stackBox.innerHTML = '';
+    for (let d = 1; d <= slots; d++) {
+      const frame = ev.stack[d - 1];
+      const div = document.createElement('div');
+      if (frame) {
+        div.className = 'stack-slot ' + (frame.reused ? 'reused' : 'active');
+        div.innerHTML = '<strong>Slot ' + d + (frame.reused ? ' (REUSED!)' : '') + '</strong><br>' +
+          'CANYIELD(' + frame.c1 + ', ' + frame.c2 + ', t=' + frame.t + ')' +
+          (frame.mid ? '<br>c_mid = ' + frame.mid : '');
+      } else {
+        div.className = 'stack-slot empty';
+        div.textContent = 'Slot ' + d + ': [free / available for reuse]';
+      }
+      stackBox.appendChild(div);
+    }
+
+    // Show recent calls log up to stepIdx
+    const startLog = Math.max(0, stepIdx - 12);
+    const lines = [];
+    for (let i = startLog; i <= stepIdx; i++) {
+      const item = result.trace[i];
+      const indent = '  '.repeat(Math.max(0, item.depth - 1));
+      lines.push((i === stepIdx ? '▶ ' : '  ') + '#' + i + ' ' + indent + item.message);
+    }
+    treeBox.textContent = lines.join('\n');
+
+    statsBar.innerHTML =
+      '<span class="pill">Step ' + (stepIdx + 1) + '/' + result.trace.length + '</span>' +
+      '<span class="pill">Active Depth: ' + ev.depth + '</span>' +
+      '<span class="pill">Peak Depth: ' + result.maxDepth + ' ≤ ' + result.theoreticalDepthBound + '</span>' +
+      '<span class="pill">Calls So Far: ' + ev.totalCalls + ' / ' + result.totalCalls + '</span>';
+
+    const atEnd = stepIdx === result.trace.length - 1;
+    statusBox.className = atEnd ? (result.result ? 'status ok' : 'status bad') : 'status note';
+    statusBox.textContent = ev.message + (atEnd ? '\nFinal Verdict: ' + (result.result ? 'ACCEPT (path: ' + result.witnessPath.join(' → ') + ')' : 'REJECT (no path of length ≤ ' + tInput.value + ')') : '');
+
+    spaceFormula.textContent =
+      'Peak depth = ' + result.maxDepth + ' (bound ⌈log₂(' + tInput.value + ')⌉ + 1 = ' + result.theoreticalDepthBound + '). ' +
+      'For NTM space f(n), log₂ t = O(f(n)) ⇒ depth O(f(n)) × frame O(f(n)) = O(f(n)²).';
+
+    btnStep.disabled = atEnd;
+  }
+
+  presetSel.addEventListener('change', () => { presetKey = presetSel.value; populateNodeSelects(); runTrace(); });
+  document.getElementById('btn-run').addEventListener('click', runTrace);
+  btnStep.addEventListener('click', () => { if (stepIdx < result.trace.length - 1) { stepIdx++; render(); } });
+  btnPlay.addEventListener('click', () => {
+    if (timer) { stopPlay(); return; }
+    if (stepIdx >= result.trace.length - 1) stepIdx = 0;
+    btnPlay.textContent = 'Pause';
+    timer = setInterval(() => {
+      if (stepIdx < result.trace.length - 1) { stepIdx++; render(); }
+      else stopPlay();
+    }, 550);
+  });
+  document.getElementById('btn-end').addEventListener('click', () => { stopPlay(); stepIdx = result.trace.length - 1; render(); });
+  document.getElementById('btn-reset').addEventListener('click', () => { stopPlay(); stepIdx = 0; render(); });
+
+  populateNodeSelects();
+  runTrace();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "chomsky-1956-three-models",
+    "title": "Noam Chomsky (1956). Three models for the description of language. IRE Transactions on Information Theory, 2(3), 113-124.",
+    "url": "https://doi.org/10.1109/TIT.1956.1056813",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that finite-state grammars cannot model unbounded nested dependencies in natural languages such as English.",
+      "Introduced phrase-structure grammars as a strictly more expressive formalism than finite-state models."
+    ]
+  },
+  {
+    "id": "chomsky-1959-formal-properties",
+    "title": "Noam Chomsky (1959). On certain formal properties of grammars. Information and Control, 2(2), 137-167.",
+    "url": "https://doi.org/10.1016/S0019-9958(59)90362-6",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Codified the four-level Chomsky hierarchy of Type 0, Type 1, Type 2 (context-free), and Type 3 (regular) grammars.",
+      "Proved that every epsilon-free context-free grammar can be transformed into Chomsky Normal Form."
+    ]
+  },
+  {
+    "id": "naur-1960-algol60",
+    "title": "Peter Naur, Ed. (1960). Report on the Algorithmic Language ALGOL 60. Communications of the ACM, 3(5), 299-314.",
+    "url": "https://doi.org/10.1145/367236.367262",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Defined the syntax of ALGOL 60 using Peter Naur's refinement of John Backus's formal metalanguage (Backus-Naur Form).",
+      "Popularized formal context-free grammar specifications in programming language design and compiler construction."
+    ]
+  },
+  {
+    "id": "naur-1963-revised-algol60",
+    "title": "Peter Naur, Ed. (1963). Revised Report on the Algorithmic Language ALGOL 60. Communications of the ACM, 6(1), 1-17.",
+    "url": "https://doi.org/10.1145/366193.366201",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Issued the definitive revised formal specification of ALGOL 60 following the 1962 Rome committee meeting.",
+      "Resolved early syntactic ambiguities in the original 1960 ALGOL 60 BNF report, including the dangling-else issue."
+    ]
+  },
+  {
+    "id": "knuth-1964-bnf",
+    "title": "Donald E. Knuth (1964). Backus Normal Form vs. Backus Naur Form. Communications of the ACM, 7(12), 735-736.",
+    "url": "https://doi.org/10.1145/355588.365140",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proposed renaming BNF from 'Backus Normal Form' to 'Backus-Naur Form' to credit Peter Naur's refinements for ALGOL 60.",
+      "Pointed out that BNF is a general syntax metalanguage rather than a canonical mathematical normal form like CNF."
+    ]
+  },
+  {
+    "id": "bar-hillel-perles-shamir-1961",
+    "title": "Yehoshua Bar-Hillel, Micha Perles, and Eli Shamir (1961). On formal properties of simple phrase structure grammars. Zeitschrift fur Phonetik, Sprachwissenschaft und Kommunikationsforschung, 14, 143-172.",
+    "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced the Bar-Hillel Lemma (the Pumping Lemma for context-free languages) and proved non-context-freeness of languages such as {a^n b^n c^n}.",
+      "Proved closure of CFLs under union, concatenation, Kleene star, and intersection with regular languages, as well as non-closure under intersection and complement.",
+      "Established decidability of emptiness and finiteness for CFGs alongside undecidability of CFG disjointness and equivalence."
+    ]
+  },
+  {
+    "id": "oettinger-1961-pushdown",
+    "title": "Anthony G. Oettinger (1961). Automatic syntactic analysis and the pushdown store. In R. Jakobson (Ed.), Structure of Language and its Mathematical Aspects (Proceedings of Symposia in Applied Mathematics, Vol. 12, pp. 104-129). American Mathematical Society.",
+    "url": "https://doi.org/10.1090/psapm/012",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced the pushdown store (LIFO stack) automaton model for automatic syntactic parsing of nested grammatical structures.",
+      "Connected pushdown-store computation to parenthesis-free Polish notation and automated syntactic analysis."
+    ]
+  },
+  {
+    "id": "schutzenberger-1963-pda",
+    "title": "M. P. Schutzenberger (1963). On context-free languages and push-down automata. Information and Control, 6(3), 246-264.",
+    "url": "https://doi.org/10.1016/S0019-9958(63)90306-1",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Formally established the equivalence between context-free languages and languages recognized by nondeterministic pushdown automata.",
+      "Developed an algebraic treatment of pushdown automata and context-free languages."
+    ]
+  },
+  {
+    "id": "evey-1963-pushdown",
+    "title": "R. James Evey (1963). Application of pushdown-store machines. Proceedings of the November 12-14, 1963, Fall Joint Computer Conference (AFIPS '63 Fall), 215-227.",
+    "url": "https://doi.org/10.1145/1463822.1463848",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proved the equivalence between context-free grammars and pushdown-store automata.",
+      "Demonstrated practical applications of pushdown-store machines to syntactic analysis."
+    ]
+  },
+  {
+    "id": "chomsky-schutzenberger-1963",
+    "title": "Noam Chomsky and M. P. Schutzenberger (1963). The algebraic theory of context-free languages. In Computer Programming and Formal Systems (Studies in Logic and the Foundations of Mathematics, Vol. 35, pp. 118-161). North-Holland.",
+    "url": "https://doi.org/10.1016/S0049-237X(08)72023-8",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved the Chomsky-Schutzenberger representation theorem expressing every context-free language as a homomorphic image of the intersection of a Dyck language with a regular language.",
+      "Connected context-free grammars to formal power series and algebraic equations."
+    ]
+  },
+  {
+    "id": "cantor-1962-ambiguity",
+    "title": "David G. Cantor (1962). On the ambiguity problem of Backus systems. Journal of the ACM, 9(4), 477-479.",
+    "url": "https://doi.org/10.1145/321138.321145",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the ambiguity problem for context-free grammars (Backus systems) is undecidable via reduction from the Post Correspondence Problem."
+    ]
+  },
+  {
+    "id": "floyd-1962-ambiguity",
+    "title": "Robert W. Floyd (1962). On ambiguity in phrase structure languages. Communications of the ACM, 5(10), 526-534.",
+    "url": "https://doi.org/10.1145/368959.368993",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proved that deciding whether an arbitrary context-free grammar is ambiguous is undecidable."
+    ]
+  },
+  {
+    "id": "parikh-1966-cfl",
+    "title": "Rohit J. Parikh (1966). On context-free languages. Journal of the ACM, 13(4), 570-581.",
+    "url": "https://doi.org/10.1145/321356.321364",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved the existence of inherently ambiguous context-free languages, such as {a^i b^j c^k : i = j or j = k}.",
+      "Proved Parikh's Theorem: the letter-count image (Parikh image) of every context-free language is a semilinear set, matching some regular language."
+    ]
+  },
+  {
+    "id": "ogden-1968-lemma",
+    "title": "William Ogden (1968). A helpful result for proving inherent ambiguity. Mathematical Systems Theory, 2(3), 191-194.",
+    "url": "https://doi.org/10.1007/BF01694004",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced Ogden's Lemma, generalizing the CFL Pumping Lemma to user-selected distinguished positions in a string.",
+      "Provided a strictly stronger tool for proving non-context-freeness and inherent ambiguity of context-free languages."
+    ]
+  },
+  {
+    "id": "kasami-1965-cyk",
+    "title": "Tadao Kasami (1965/1966). An efficient recognition and syntax-analysis algorithm for context-free languages. Air Force Cambridge Research Laboratories Report AFCRL-65-758 / UIUC Coordinated Science Laboratory Report R-257.",
+    "url": "https://hdl.handle.net/2142/74304",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently discovered the O(n^3) bottom-up dynamic programming algorithm (CYK) for recognizing and parsing context-free languages in Chomsky Normal Form."
+    ]
+  },
+  {
+    "id": "younger-1967-cyk",
+    "title": "Daniel H. Younger (1967). Recognition and parsing of context-free languages in time n^3. Information and Control, 10(2), 189-208.",
+    "url": "https://doi.org/10.1016/S0019-9958(67)80007-X",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently formulated and proved correctness and O(n^3) worst-case time complexity of the CYK tabular recognition and parsing algorithm for CNF grammars."
+    ]
+  },
+  {
+    "id": "kasami-torii-1969",
+    "title": "Tadao Kasami and Koji Torii (1969). A syntax-analysis procedure for unambiguous context-free grammars. Journal of the ACM, 16(3), 423-431.",
+    "url": "https://doi.org/10.1145/321526.321531",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Improved CYK-style parsing to O(n^2) time for unambiguous context-free grammars."
+    ]
+  },
+  {
+    "id": "valiant-1975-cfg",
+    "title": "Leslie G. Valiant (1975). General context-free recognition in less than cubic time. Journal of Computer and System Sciences, 10(2), 308-315.",
+    "url": "https://doi.org/10.1016/S0022-0000(75)80046-8",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Reduced general context-free language recognition to Boolean matrix multiplication, breaking the O(n^3) CYK barrier to O(n^omega)."
+    ]
+  },
+  {
+    "id": "greibach-1965-gnf",
+    "title": "Sheila A. Greibach (1965). A new normal-form theorem for context-free phrase structure grammars. Journal of the ACM, 12(1), 42-52.",
+    "url": "https://doi.org/10.1145/321250.321254",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that every epsilon-free context-free language is generated by a grammar in Greibach Normal Form (A -> a B_1 ... B_k).",
+      "Showed that Greibach Normal Form yields real-time single-state pushdown automata without epsilon-input transitions."
+    ]
+  },
+  {
+    "id": "ginsburg-rice-1962",
+    "title": "Seymour Ginsburg and H. Gordon Rice (1962). Two families of languages related to ALGOL. Journal of the ACM, 9(3), 350-371.",
+    "url": "https://doi.org/10.1145/321127.321132",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved the mathematical equivalence between ALGOL-like BNF syntax definitions and Chomsky's context-free languages."
+    ]
+  },
+  {
+    "id": "ginsburg-spanier-1964",
+    "title": "Seymour Ginsburg and Edwin H. Spanier (1964). Bounded ALGOL-like languages. Transactions of the American Mathematical Society, 113(2), 333-368.",
+    "url": "https://doi.org/10.2307/1994067",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Characterized bounded context-free languages and developed algebraic closure and decision results for CFLs."
+    ]
+  },
+  {
+    "id": "ginsburg-greibach-1966",
+    "title": "Seymour Ginsburg and Sheila A. Greibach (1966). Deterministic context free languages. Information and Control, 9(6), 620-648.",
+    "url": "https://doi.org/10.1016/S0019-9958(66)80019-0",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Established the foundational theory of deterministic pushdown automata (DPDAs) and deterministic context-free languages (DCFLs).",
+      "Proved that every DCFL is unambiguous, that DCFLs are closed under complement and intersection with regular languages, and that DCFL is a proper subset of CFL."
+    ]
+  },
+  {
+    "id": "ginsburg-1966-book",
+    "title": "Seymour Ginsburg (1966). The Mathematical Theory of Context-Free Languages. New York: McGraw-Hill.",
+    "url": "https://archive.org/details/mathematicaltheo00gins",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Published the first comprehensive textbook monograph synthesizing the mathematical theory of CFGs, PDAs, ambiguity, closure properties, and decision problems."
+    ]
+  },
+  {
+    "id": "knuth-1965-lr",
+    "title": "Donald E. Knuth (1965). On the translation of languages from left to right. Information and Control, 8(6), 607-639.",
+    "url": "https://doi.org/10.1016/S0019-9958(65)90426-2",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced LR(k) grammars and linear-time deterministic shift-reduce parsing.",
+      "Proved that the class of LR(k) languages (and LR(1) languages) coincides exactly with the deterministic context-free languages (DCFLs)."
+    ]
+  },
+  {
+    "id": "senizergues-2001-dpda",
+    "title": "Geraud Senizergues (2001). L(A)=L(B)? Decidability results from complete formal systems. Theoretical Computer Science, 251(1-2), 1-166.",
+    "url": "https://doi.org/10.1016/S0304-3975(00)00285-1",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the language equivalence problem for deterministic pushdown automata (DPDAs) is decidable, resolving a decades-old open problem."
+    ]
+  },
+  {
+    "id": "acm-turing-backus",
+    "title": "ACM A.M. Turing Award (1977). John Backus Citation and Profile.",
+    "url": "https://amturing.acm.org/award_winners/backus_0703524.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents John Backus's 1977 ACM Turing Award for FORTRAN and seminal formal procedures for programming language specification (BNF)."
+    ]
+  },
+  {
+    "id": "acm-turing-cocke",
+    "title": "ACM A.M. Turing Award (1987). John Cocke Citation and Profile.",
+    "url": "https://amturing.acm.org/award_winners/cocke_2083115.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents John Cocke's 1987 ACM Turing Award for compiler design and theory (including his independent discovery of the CYK algorithm) and RISC architecture."
+    ]
+  },
+  {
+    "id": "acm-turing-naur",
+    "title": "ACM A.M. Turing Award (2005). Peter Naur Citation and Profile.",
+    "url": "https://amturing.acm.org/award_winners/naur_1024454.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents Peter Naur's 2005 ACM Turing Award for programming language design, editing the ALGOL 60 report, and co-developing Backus-Naur Form (BNF)."
+    ]
+  },
+  {
+    "id": "mactutor-panini",
+    "title": "J. J. O'Connor and E. F. Robertson. Panini Biography. MacTutor History of Mathematics Archive, University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Panini/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents Panini's formal generative rule system for Sanskrit grammar (Astadhyayi, c. 5th-4th century BCE) as a historical precursor to formal language theory."
+    ]
+  },
+  {
+    "id": "sipser-2012-3ed",
+    "title": "Michael Sipser (2012). Introduction to the Theory of Computation, 3rd edition. Cengage Learning.",
+    "url": "https://math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Primary course textbook providing Chapter 2 definitions and theorems (Def. 2.2, Def. 2.8, Thm. 2.9, Def. 2.13, Thm. 2.20, Lemmas 2.21 and 2.27, Claims 2.30 and 2.31, Thm. 2.34, Def. 2.39, Thm. 2.42) and Chapter 7 CYK membership (Thm. 7.16)."
+    ]
+  }
+]

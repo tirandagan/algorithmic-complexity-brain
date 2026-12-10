@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Ambiguity in arithmetic CFGs versus stratified precedence and Chomsky Normal Form">
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; stroke: #d9d6cf; stroke-width: 2; }
+      .card { fill: #ffffff; stroke: #d9d6cf; stroke-width: 1.6; }
+      .title { font: 700 22px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+      .sub { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .muted { font: 500 14px system-ui, -apple-system, Segoe UI, sans-serif; fill: #5f6368; }
+      .mono { font: 600 14px ui-monospace, Menlo, monospace; }
+      .mono-sm { font: 600 14px ui-monospace, Menlo, monospace; fill: #5f6368; }
+      .node-b { fill: #e8f0fe; stroke: #1a73e8; stroke-width: 1.8; }
+      .node-r { fill: #fce8e6; stroke: #d93025; stroke-width: 1.8; }
+      .node-g { fill: #e6f4ea; stroke: #188038; stroke-width: 1.8; }
+      .node-v { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 1.8; }
+      .node-gold { fill: #fef7e0; stroke: #b06000; stroke-width: 1.8; }
+      .edge { stroke: #5f6368; stroke-width: 1.8; fill: none; }
+      .takeaway { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="568" rx="16" class="bg"/>
+  <text x="32" y="42" class="title">L05 · Ambiguity, Precedence Stratification, and CNF Binary Geometry</text>
+  <text x="32" y="66" class="muted">Why one string with two parse trees breaks semantics - and how stratification + CNF restore structure</text>
+
+  <!-- Left panel: Ambiguous Grammar -->
+  <rect x="28" y="84" width="444" height="418" rx="12" class="card"/>
+  <rect x="28" y="84" width="444" height="36" rx="12" fill="#fce8e6"/>
+  <text x="44" y="108" class="sub" fill="#d93025">AMBIGUOUS CFG: E → E+E | E×E | a|b|c</text>
+  <text x="44" y="142" class="muted">Input <tspan class="mono">a + b × c</tspan> (with a=2, b=3, c=4) has TWO trees:</text>
+
+  <!-- Tree 1: a + (b x c) = 14 -->
+  <text x="132" y="170" text-anchor="middle" class="mono" fill="#188038">Tree 1: 2+(3×4) = 14</text>
+  <line x1="132" y1="196" x2="72" y2="246" class="edge"/>
+  <line x1="132" y1="196" x2="132" y2="246" class="edge"/>
+  <line x1="132" y1="196" x2="192" y2="246" class="edge"/>
+  <line x1="72" y1="264" x2="72" y2="310" class="edge"/>
+  <line x1="192" y1="264" x2="148" y2="316" class="edge"/>
+  <line x1="192" y1="264" x2="192" y2="316" class="edge"/>
+  <line x1="192" y1="264" x2="232" y2="316" class="edge"/>
+  <line x1="148" y1="334" x2="148" y2="374" class="edge"/>
+  <line x1="232" y1="334" x2="232" y2="374" class="edge"/>
+
+  <circle cx="132" cy="196" r="16" class="node-b"/><text x="132" y="201" text-anchor="middle" class="mono">E</text>
+  <circle cx="72" cy="256" r="15" class="node-b"/><text x="72" y="261" text-anchor="middle" class="mono">E</text>
+  <text x="132" y="262" text-anchor="middle" class="mono" fill="#d93025">+</text>
+  <circle cx="192" cy="256" r="15" class="node-b"/><text x="192" y="261" text-anchor="middle" class="mono">E</text>
+  <rect x="57" y="308" width="30" height="24" rx="6" class="node-g"/><text x="72" y="325" text-anchor="middle" class="mono">a</text>
+  <circle cx="148" cy="326" r="15" class="node-b"/><text x="148" y="331" text-anchor="middle" class="mono">E</text>
+  <text x="192" y="331" text-anchor="middle" class="mono" fill="#d93025">×</text>
+  <circle cx="232" cy="326" r="15" class="node-b"/><text x="232" y="331" text-anchor="middle" class="mono">E</text>
+  <rect x="133" y="370" width="30" height="24" rx="6" class="node-g"/><text x="148" y="387" text-anchor="middle" class="mono">b</text>
+  <rect x="217" y="370" width="30" height="24" rx="6" class="node-g"/><text x="232" y="387" text-anchor="middle" class="mono">c</text>
+
+  <!-- Divider -->
+  <line x1="258" y1="158" x2="258" y2="416" stroke="#d9d6cf" stroke-dasharray="5,5" stroke-width="1.5"/>
+
+  <!-- Tree 2: (a + b) x c = 20 -->
+  <text x="366" y="170" text-anchor="middle" class="mono" fill="#d93025">Tree 2: (2+3)×4 = 20</text>
+  <line x1="366" y1="196" x2="314" y2="246" class="edge"/>
+  <line x1="366" y1="196" x2="366" y2="246" class="edge"/>
+  <line x1="366" y1="196" x2="424" y2="246" class="edge"/>
+  <line x1="424" y1="264" x2="424" y2="310" class="edge"/>
+  <line x1="314" y1="264" x2="278" y2="316" class="edge"/>
+  <line x1="314" y1="264" x2="314" y2="316" class="edge"/>
+  <line x1="314" y1="264" x2="356" y2="316" class="edge"/>
+  <line x1="278" y1="334" x2="278" y2="374" class="edge"/>
+  <line x1="356" y1="334" x2="356" y2="374" class="edge"/>
+
+  <circle cx="366" cy="196" r="16" class="node-r"/><text x="366" y="201" text-anchor="middle" class="mono">E</text>
+  <circle cx="314" cy="256" r="15" class="node-r"/><text x="314" y="261" text-anchor="middle" class="mono">E</text>
+  <text x="366" y="262" text-anchor="middle" class="mono" fill="#d93025">×</text>
+  <circle cx="424" cy="256" r="15" class="node-r"/><text x="424" y="261" text-anchor="middle" class="mono">E</text>
+  <rect x="409" y="308" width="30" height="24" rx="6" class="node-g"/><text x="424" y="325" text-anchor="middle" class="mono">c</text>
+  <circle cx="278" cy="326" r="15" class="node-r"/><text x="278" y="331" text-anchor="middle" class="mono">E</text>
+  <text x="314" y="331" text-anchor="middle" class="mono" fill="#d93025">+</text>
+  <circle cx="356" cy="326" r="15" class="node-r"/><text x="356" y="331" text-anchor="middle" class="mono">E</text>
+  <rect x="263" y="370" width="30" height="24" rx="6" class="node-g"/><text x="278" y="387" text-anchor="middle" class="mono">a</text>
+  <rect x="341" y="370" width="30" height="24" rx="6" class="node-g"/><text x="356" y="387" text-anchor="middle" class="mono">b</text>
+
+  <rect x="44" y="424" width="412" height="62" rx="8" fill="#fef7e0" stroke="#b06000" stroke-width="1.4"/>
+  <text x="58" y="448" class="sub" fill="#b06000">Ambiguity Check:</text>
+  <text x="58" y="472" class="muted">2 distinct parse trees ⇔ 2 distinct leftmost derivations.</text>
+
+  <!-- Right top panel: Stratified Unambiguous Grammar -->
+  <rect x="492" y="84" width="440" height="218" rx="12" class="card"/>
+  <rect x="492" y="84" width="440" height="36" rx="12" fill="#e6f4ea"/>
+  <text x="508" y="108" class="sub" fill="#188038">UNAMBIGUOUS: Stratify Precedence Levels</text>
+
+  <rect x="510" y="132" width="404" height="44" rx="8" class="node-b"/>
+  <text x="524" y="159" class="mono">E → E + T | T</text>
+  <text x="716" y="159" class="muted">Top: + (left assoc.)</text>
+
+  <rect x="510" y="186" width="404" height="44" rx="8" class="node-v"/>
+  <text x="524" y="213" class="mono">T → T × F | F</text>
+  <text x="716" y="213" class="muted">Middle: × binds tighter</text>
+
+  <rect x="510" y="240" width="404" height="44" rx="8" class="node-g"/>
+  <text x="524" y="267" class="mono">F → (E) | a|b|c</text>
+  <text x="716" y="267" class="muted">Atoms; (E) resets</text>
+
+  <!-- Right bottom panel: CNF Binary Tree Geometry -->
+  <rect x="492" y="316" width="440" height="186" rx="12" class="card"/>
+  <rect x="492" y="316" width="440" height="36" rx="12" fill="#e8f0fe"/>
+  <text x="508" y="340" class="sub" fill="#1a73e8">CHOMSKY NORMAL FORM (Thm 2.9): 2n − 1 Steps</text>
+
+  <text x="510" y="376" class="mono">A → BC (B,C ≠ S₀)</text>
+  <text x="510" y="398" class="mono">A → a</text>
+  <text x="510" y="420" class="mono">S₀ → ε (start only)</text>
+  <text x="510" y="454" class="muted">For |w| = n ≥ 1:</text>
+  <text x="510" y="476" class="mono" fill="#188038">(n−1) binary + n unary</text>
+  <text x="510" y="494" class="mono" fill="#1a73e8">= 2n − 1 steps always!</text>
+
+  <!-- Mini binary tree for n=3 -->
+  <line x1="806" y1="378" x2="758" y2="416" class="edge"/>
+  <line x1="806" y1="378" x2="854" y2="416" class="edge"/>
+  <line x1="854" y1="416" x2="818" y2="454" class="edge"/>
+  <line x1="854" y1="416" x2="890" y2="454" class="edge"/>
+  <line x1="758" y1="416" x2="758" y2="478" class="edge"/>
+  <line x1="818" y1="454" x2="818" y2="482" class="edge"/>
+  <line x1="890" y1="454" x2="890" y2="482" class="edge"/>
+
+  <circle cx="806" cy="378" r="14" class="node-b"/><text x="806" y="383" text-anchor="middle" class="mono">S₀</text>
+  <circle cx="758" cy="416" r="13" class="node-b"/><text x="758" y="421" text-anchor="middle" class="mono">A</text>
+  <circle cx="854" cy="416" r="13" class="node-b"/><text x="854" y="421" text-anchor="middle" class="mono">C</text>
+  <circle cx="818" cy="454" r="13" class="node-b"/><text x="818" y="459" text-anchor="middle" class="mono">B</text>
+  <circle cx="890" cy="454" r="13" class="node-b"/><text x="890" y="459" text-anchor="middle" class="mono">D</text>
+  <text x="758" y="494" text-anchor="middle" class="mono" fill="#188038">w₁</text>
+  <text x="818" y="496" text-anchor="middle" class="mono" fill="#188038">w₂</text>
+  <text x="890" y="496" text-anchor="middle" class="mono" fill="#188038">w₃</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="28" y="514" width="904" height="44" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="480" y="541" text-anchor="middle" class="takeaway">Takeaway: stratify to remove ambiguity; in CNF every parse tree is binary (2n − 1 steps).</text>
+</svg>

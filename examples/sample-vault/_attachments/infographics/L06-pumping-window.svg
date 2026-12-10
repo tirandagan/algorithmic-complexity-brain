@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="CFL Pumping Lemma sliding p-window on L3 and the five PDA transition archetypes">
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; stroke: #d9d6cf; stroke-width: 2; }
+      .card { fill: #ffffff; stroke: #d9d6cf; stroke-width: 1.6; }
+      .title { font: 700 22px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+      .sub { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .muted { font: 500 14px system-ui, -apple-system, Segoe UI, sans-serif; fill: #5f6368; }
+      .mono { font: 600 14px ui-monospace, Menlo, monospace; }
+      .takeaway { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="588" rx="16" class="bg"/>
+  <text x="32" y="42" class="title">L06 · Sliding |vxy| ≤ p Window &amp; Pushdown Automaton Transitions</text>
+  <text x="32" y="66" class="muted">Part 1: Separating paired symbols by distance p (Example 3)  ·  Part 2: The 5 PDA transition types plus the $ empty-stack test</text>
+
+  <!-- Top card: Sliding window comparison on L3 -->
+  <rect x="28" y="82" width="904" height="232" rx="12" class="card"/>
+  <text x="46" y="108" class="sub" fill="#1a73e8">L₃ = { w ∈ {1,2,3,4}* : #1 = #2 and #3 = #4 }: witness order decides the game</text>
+
+  <!-- Bad witness strip -->
+  <text x="46" y="142" class="sub" fill="#d93025">Trap witness: s = 1ᵖ 2ᵖ 3ᵖ 4ᵖ  (Adversary WINS)</text>
+  <rect x="46" y="152" width="160" height="36" rx="6" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="126" y="175" text-anchor="middle" class="mono">1 1 · · · 1 1</text>
+  <rect x="210" y="152" width="160" height="36" rx="6" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="290" y="175" text-anchor="middle" class="mono">2 2 · · · 2 2</text>
+  <rect x="374" y="152" width="160" height="36" rx="6" fill="#fef7e0" stroke="#b06000"/>
+  <text x="454" y="175" text-anchor="middle" class="mono">3 3 · · · 3 3</text>
+  <rect x="538" y="152" width="160" height="36" rx="6" fill="#e6f4ea" stroke="#188038"/>
+  <text x="618" y="175" text-anchor="middle" class="mono">4 4 · · · 4 4</text>
+  <!-- Surviving green window -->
+  <rect x="176" y="146" width="64" height="48" rx="6" fill="none" stroke="#188038" stroke-width="3"/>
+  <text x="716" y="175" class="mono" fill="#d93025">v=1, y=2 ⇒ #1=#2!</text>
+
+  <!-- Good witness strip -->
+  <text x="46" y="226" class="sub" fill="#188038">Winning witness: s = 1ᵖ 3ᵖ 2ᵖ 4ᵖ  (Every |vxy| ≤ p window fails!)</text>
+  <rect x="46" y="236" width="160" height="36" rx="6" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="126" y="259" text-anchor="middle" class="mono">1 1 · · · 1 1</text>
+  <rect x="210" y="236" width="160" height="36" rx="6" fill="#fef7e0" stroke="#b06000"/>
+  <text x="290" y="259" text-anchor="middle" class="mono">3 3 · · · 3 3</text>
+  <rect x="374" y="236" width="160" height="36" rx="6" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="454" y="259" text-anchor="middle" class="mono">2 2 · · · 2 2</text>
+  <rect x="538" y="236" width="160" height="36" rx="6" fill="#e6f4ea" stroke="#188038"/>
+  <text x="618" y="259" text-anchor="middle" class="mono">4 4 · · · 4 4</text>
+  <!-- Three red failing windows -->
+  <rect x="176" y="230" width="64" height="48" rx="6" fill="none" stroke="#d93025" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <rect x="340" y="230" width="64" height="48" rx="6" fill="none" stroke="#d93025" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <rect x="504" y="230" width="64" height="48" rx="6" fill="none" stroke="#d93025" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <text x="716" y="250" class="mono" fill="#188038">No window holds both</text>
+  <text x="716" y="270" class="mono" fill="#188038">1 &amp; 2, or 3 &amp; 4!</text>
+  <text x="46" y="300" class="muted">Distance between 1’s and 2’s is p (blocked by 3ᵖ); distance between 3’s and 4’s is p (blocked by 2ᵖ).</text>
+
+  <!-- Bottom card: 5 PDA Transition Archetypes + Sentinel -->
+  <rect x="28" y="328" width="904" height="194" rx="12" class="card"/>
+  <text x="46" y="354" class="sub" fill="#7b1fa2">PDA Transition Labels  a, x → y  (Read input a ∈ Σ_ε, Pop x ∈ Γ_ε, Push y ∈ Γ_ε)</text>
+
+  <!-- 6 mini cards in 2 rows of 3 -->
+  <rect x="46" y="368" width="276" height="62" rx="8" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <text x="60" y="392" class="mono" fill="#1a73e8">a, x → y</text>
+  <text x="60" y="416" class="muted">Read a · Pop x · Push y (replace)</text>
+
+  <rect x="342" y="368" width="276" height="62" rx="8" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <text x="356" y="392" class="mono" fill="#1a73e8">ε, x → y</text>
+  <text x="356" y="416" class="muted">No read · Pop x · Push y</text>
+
+  <rect x="638" y="368" width="276" height="62" rx="8" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <text x="652" y="392" class="mono" fill="#188038">a, ε → y</text>
+  <text x="652" y="416" class="muted">Read a · No pop · Push y</text>
+
+  <rect x="46" y="444" width="276" height="62" rx="8" fill="#fef7e0" stroke="#b06000"/>
+  <text x="60" y="468" class="mono" fill="#b06000">ε, ε → $</text>
+  <text x="60" y="492" class="muted">Silent push: plant bottom marker</text>
+
+  <rect x="342" y="444" width="276" height="62" rx="8" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <text x="356" y="468" class="mono" fill="#d93025">a, x → ε</text>
+  <text x="356" y="492" class="muted">Read a · Pop x · No push</text>
+
+  <rect x="638" y="444" width="276" height="62" rx="8" fill="#e6f4ea" stroke="#188038"/>
+  <text x="652" y="468" class="mono" fill="#188038">ε, $ → ε</text>
+  <text x="652" y="492" class="muted">Empty-stack test: pop sentinel $</text>
+
+  <!-- Takeaway -->
+  <rect x="28" y="534" width="904" height="44" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="480" y="561" text-anchor="middle" class="takeaway">Takeaway: separate paired blocks by ≥ p to beat pumping; use $ to detect an empty stack.</text>
+</svg>

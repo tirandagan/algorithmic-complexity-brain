@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <rect x="8" y="8" width="944" height="564" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L18: The Space Complexity Landscape &amp; Reusable Memory</text>
+  <text x="480" y="65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Time marches forward irreversibly, whereas space can be erased and reused - collapsing NPSPACE to PSPACE</text>
+
+  <!-- Left: Nested complexity hierarchy -->
+  <rect x="26" y="84" width="520" height="416" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="286" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Inclusion Hierarchy (Known vs. Open)</text>
+
+  <!-- EXPTIME ellipse -->
+  <ellipse cx="286" cy="306" rx="236" ry="172" fill="#fad2cf" fill-opacity="0.35" stroke="#d93025" stroke-width="2"/>
+  <text x="444" y="176" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">EXPTIME</text>
+  <text x="444" y="196" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">n x n Chess</text>
+
+  <!-- PSPACE = NPSPACE ellipse -->
+  <ellipse cx="262" cy="316" rx="192" ry="140" fill="#f3e5f5" fill-opacity="0.65" stroke="#7b1fa2" stroke-width="2.5"/>
+  <text x="352" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">PSPACE = NPSPACE</text>
+  <text x="356" y="236" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">TQBF, GG, ALL_NFA</text>
+
+  <!-- NP ellipse -->
+  <ellipse cx="236" cy="330" rx="142" ry="104" fill="#feefc3" fill-opacity="0.75" stroke="#b06000" stroke-width="2"/>
+  <text x="296" y="266" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000">NP</text>
+  <text x="306" y="286" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">SAT, VC, 3COL</text>
+
+  <!-- P ellipse -->
+  <ellipse cx="212" cy="346" rx="96" ry="72" fill="#d3e3fd" fill-opacity="0.85" stroke="#1a73e8" stroke-width="2"/>
+  <text x="256" y="316" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8">P</text>
+  <text x="240" y="335" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">LP (P-complete)</text>
+
+  <!-- L subset NL=coNL inside P -->
+  <ellipse cx="182" cy="368" rx="56" ry="38" fill="#ceead6" stroke="#188038" stroke-width="2"/>
+  <text x="182" y="362" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">L &lt;= NL</text>
+  <text x="182" y="382" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">NL = coNL</text>
+
+  <!-- Right: Key theorems and status badges -->
+  <rect x="562" y="84" width="372" height="416" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="748" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#7b1fa2">Core Theorems &amp; Status</text>
+
+  <!-- Box 1: Time vs Space -->
+  <rect x="578" y="126" width="340" height="84" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="592" y="149" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Time-Space Inclusions (t(n) &gt;= n)</text>
+  <text x="592" y="173" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">TIME(t(n)) &lt;= SPACE(t(n))</text>
+  <text x="592" y="196" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">SPACE(t(n)) &lt;= TIME(2^O(t(n)))</text>
+
+  <!-- Box 2: Proved Collapses -->
+  <rect x="578" y="222" width="340" height="86" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.5"/>
+  <text x="592" y="245" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Proved Equalities (Space Collapses!)</text>
+  <text x="592" y="269" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">PSPACE = NPSPACE  (Savitch 1970)</text>
+  <text x="592" y="292" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">NL = coNL  (Immerman-Szelepcsenyi)</text>
+
+  <!-- Box 3: Proved Strict -->
+  <rect x="578" y="320" width="340" height="78" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="592" y="343" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2">Proved Strict Separations</text>
+  <text x="592" y="366" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">P != EXPTIME  (Time Hierarchy)</text>
+  <text x="592" y="387" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">L != PSPACE   (Space Hierarchy)</text>
+
+  <!-- Box 4: Open -->
+  <rect x="578" y="410" width="340" height="76" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="592" y="433" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Major Open Problems</text>
+  <text x="592" y="456" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">L ?= NL   P ?= NP   NP ?= PSPACE</text>
+  <text x="592" y="476" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">PSPACE ?= EXPTIME   SPACE(n) ?= NSPACE(n)</text>
+
+  <!-- Takeaway -->
+  <rect x="26" y="514" width="908" height="44" rx="10" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="480" y="542" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: At least one inclusion in P &lt;= NP &lt;= PSPACE &lt;= EXPTIME is strict - we just do not yet know which!</text>
+</svg>

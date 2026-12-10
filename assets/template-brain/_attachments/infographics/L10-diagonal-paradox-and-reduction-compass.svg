@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="580" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L10 · Diagonalization Paradox &amp; The Reduction Direction Compass</text>
+  <text x="32" y="66" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Why A_TM is undecidable (Theorem 4.11) - and how to aim reductions the right way to prove new languages undecidable</text>
+
+  <!-- LEFT PANEL: Diagonalization Matrix + Wizard -->
+  <rect x="28" y="84" width="442" height="428" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="44" y="108" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">1. Diagonalization: D Flips H(⟨M, ⟨M⟩⟩)</text>
+
+  <!-- Table headers -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" text-anchor="middle">
+    <text x="148" y="140" font-weight="700" fill="#5f6368">⟨M₁⟩</text>
+    <text x="220" y="140" font-weight="700" fill="#5f6368">⟨M₂⟩</text>
+    <text x="292" y="140" font-weight="700" fill="#5f6368">⟨M₃⟩</text>
+    <text x="344" y="140" font-weight="700" fill="#5f6368">…</text>
+    <text x="404" y="140" font-weight="700" fill="#d93025">⟨D⟩</text>
+  </g>
+  <line x1="108" y1="150" x2="448" y2="150" stroke="#1d1d1f" stroke-width="2"/>
+  <line x1="108" y1="126" x2="108" y2="362" stroke="#1d1d1f" stroke-width="2"/>
+
+  <!-- Rows -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" text-anchor="middle">
+    <!-- M1 -->
+    <text x="74" y="178" font-weight="700" fill="#1d1d1f">M₁</text>
+    <rect x="118" y="158" width="60" height="28" rx="4" fill="#d3e3fd"/><text x="148" y="177" font-weight="700" fill="#1a73e8">acc</text>
+    <text x="220" y="177" fill="#5f6368">rej</text>
+    <text x="292" y="177" fill="#5f6368">acc</text>
+    <text x="404" y="177" fill="#5f6368">acc</text>
+
+    <!-- M2 -->
+    <text x="74" y="218" font-weight="700" fill="#1d1d1f">M₂</text>
+    <text x="148" y="217" fill="#5f6368">acc</text>
+    <rect x="190" y="198" width="60" height="28" rx="4" fill="#d3e3fd"/><text x="220" y="217" font-weight="700" fill="#1a73e8">acc</text>
+    <text x="292" y="217" fill="#5f6368">rej</text>
+    <text x="404" y="217" fill="#5f6368">rej</text>
+
+    <!-- M3 -->
+    <text x="74" y="258" font-weight="700" fill="#1d1d1f">M₃</text>
+    <text x="148" y="257" fill="#5f6368">rej</text>
+    <text x="220" y="257" fill="#5f6368">rej</text>
+    <rect x="262" y="238" width="60" height="28" rx="4" fill="#d3e3fd"/><text x="292" y="257" font-weight="700" fill="#1a73e8">rej</text>
+    <text x="404" y="257" fill="#5f6368">acc</text>
+
+    <!-- ellipsis -->
+    <text x="74" y="294" fill="#5f6368">⋮</text>
+    <text x="344" y="294" fill="#5f6368">⋱</text>
+
+    <!-- Row D -->
+    <text x="74" y="340" font-weight="700" fill="#d93025">D</text>
+    <text x="148" y="339" font-weight="700" fill="#7b1fa2">rej</text>
+    <text x="220" y="339" font-weight="700" fill="#7b1fa2">rej</text>
+    <text x="292" y="339" font-weight="700" fill="#7b1fa2">acc</text>
+    <rect x="372" y="316" width="64" height="34" rx="6" fill="#fad2cf" stroke="#d93025" stroke-width="3"/>
+    <text x="404" y="339" font-size="18" font-weight="700" fill="#d93025">? !</text>
+  </g>
+
+  <!-- Wizard analogy box -->
+  <rect x="44" y="378" width="410" height="118" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="58" y="402" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2">Bhatt's Analogy: The Wizard of Sch(t)ick</text>
+  <text x="58" y="426" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">• H = Wizard who predicts if M shaves w.</text>
+  <text x="58" y="448" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">• D = David the nonconformist: does the opposite.</text>
+  <text x="58" y="472" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">→ On ⟨D⟩, D contradicts H: The Wizard is a fraud!</text>
+
+  <!-- RIGHT PANEL: Reduction Direction Compass + Auxiliary Machine Factory -->
+  <rect x="486" y="84" width="446" height="428" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="502" y="108" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">2. Reduction Direction Compass</text>
+
+  <!-- Correct direction -->
+  <rect x="502" y="122" width="414" height="114" rx="10" fill="#ceead6" fill-opacity="0.55" stroke="#188038" stroke-width="2"/>
+  <text x="518" y="146" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">RIGHT: Reduce KNOWN HARD → NEW TARGET</text>
+  <text x="518" y="172" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d1d1f">A_TM  ≤  B   (assume decider R for B)</text>
+  <text x="518" y="198" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Build decider S for A_TM using R as a subroutine.</text>
+  <text x="518" y="220" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">A_TM undecidable ⇒ B MUST be undecidable ✓</text>
+
+  <!-- Wrong direction -->
+  <rect x="502" y="248" width="414" height="72" rx="10" fill="#fad2cf" fill-opacity="0.6" stroke="#d93025" stroke-width="2"/>
+  <text x="518" y="272" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025">WRONG: B ≤ A_TM proves NOTHING!</text>
+  <text x="518" y="298" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Even easy regular languages reduce to A_TM. Never flip ≤!</text>
+
+  <!-- Auxiliary Machine Factory -->
+  <rect x="502" y="334" width="414" height="162" rx="10" fill="#feefc3" fill-opacity="0.5" stroke="#b06000" stroke-width="1.8"/>
+  <text x="518" y="358" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#b06000">3. The Auxiliary-Machine Factory</text>
+
+  <!-- Pipeline boxes -->
+  <rect x="516" y="374" width="76" height="44" rx="6" fill="#ffffff" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="554" y="401" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">⟨M, w⟩</text>
+  <line x1="592" y1="396" x2="616" y2="396" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <rect x="618" y="370" width="116" height="52" rx="6" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="676" y="392" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Compiler f</text>
+  <text x="676" y="412" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">writes ⟨M₁⟩</text>
+  <line x1="734" y1="396" x2="758" y2="396" stroke="#188038" stroke-width="2" marker-end="url(#arr-g)"/>
+
+  <rect x="760" y="370" width="142" height="52" rx="6" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="831" y="392" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Decider R(⟨M₁⟩)</text>
+  <text x="831" y="412" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">ACC / REJ</text>
+
+  <text x="518" y="452" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Golden Rule: S NEVER executes M(w)!</text>
+  <text x="518" y="476" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">S only writes ⟨M₁⟩ (finite time) and hands it to R.</text>
+
+  <!-- Footer -->
+  <rect x="28" y="524" width="904" height="42" rx="10" fill="#d3e3fd"/>
+  <text x="480" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Takeaway: Diagonalize ONCE to prove A_TM undecidable, then reduce A_TM ≤ B using syntactic auxiliary machines ⟨M₁⟩.</text>
+</svg>

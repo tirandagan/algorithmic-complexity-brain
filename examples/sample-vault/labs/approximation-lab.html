@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approximation Algorithms Lab — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+    .metric { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; }
+    .metric strong { display: block; font-size: 16px; color: var(--ink); }
+    .ratio-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 6px; }
+    .ratio-fill { height: 100%; background: var(--accept); transition: width .2s; }
+    .drag-pt { cursor: grab; }
+    .drag-pt:active { cursor: grabbing; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L16–L17 · Approximation Algorithms</span>
+    <h1>Approximation Ratio Laboratory</h1>
+  </header>
+  <p class="lab-goal">Compare polynomial-time approximation algorithms against exact brute-force optima across Vertex Cover (2×), Greedy Set Cover (H<sub>n</sub>), and Metric TSP Double-Tree (2×).</p>
+
+  <nav class="tabs" role="tablist" aria-label="Approximation problems">
+    <button class="tab-btn" role="tab" id="tab-vc" aria-selected="true" data-tab="vc">1. Vertex Cover (2×)</button>
+    <button class="tab-btn" role="tab" id="tab-sc" aria-selected="false" data-tab="sc">2. Greedy Set Cover (Hₙ)</button>
+    <button class="tab-btn" role="tab" id="tab-tsp" aria-selected="false" data-tab="tsp">3. Metric TSP Double-Tree (2×)</button>
+  </nav>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2 id="ctrl-title">Vertex Cover Controls</h2>
+      <label for="preset-select">Worked preset</label>
+      <select id="preset-select"></select>
+
+      <div id="extra-controls"></div>
+
+      <div class="row">
+        <button id="btn-step" class="primary">Step</button>
+        <button id="btn-play">Play</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+
+      <div class="metrics" id="metrics-box"></div>
+      <div id="status-box" class="status note" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization stage">
+      <h2 id="stage-title">Graph &amp; Approximation Trace</h2>
+      <svg id="stage-svg" viewBox="0 0 560 330" width="560" height="330" role="img" aria-label="Approximation algorithm visualization"></svg>
+      <div id="stage-table" style="margin-top:10px; overflow:auto;"></div>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (Auto-Checked)</h2>
+    <div class="challenge" id="ch-1">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Hit the worst-case Vertex Cover ratio 2.00:</strong> Finish stepping through a Vertex Cover preset where |C| / |C*| = 2.00.</div>
+    </div>
+    <div class="challenge" id="ch-2">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Exceed ratio 2.0 on Set Cover:</strong> Run the Harmonic Worst-Case Set Cover preset to completion and verify greedy exceeds 2× yet stays ≤ H₆ ≈ 2.45.</div>
+    </div>
+    <div class="challenge" id="ch-3">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Drag points in Metric TSP:</strong> Switch to Metric TSP, drag at least one point on the canvas, and step through to the shortcut tour verifying MST ≤ OPT ≤ Tour ≤ 2·OPT.</div>
+    </div>
+    <div class="challenge" id="ch-4">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>Compare all three tabs:</strong> Complete at least one full run in each of Vertex Cover, Set Cover, and Metric TSP.</div>
+    </div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>Every approximation proof needs a computable proxy for OPT:</strong> In Vertex Cover, no vertex can cover two disjoint matching edges, forcing |C*| ≥ |A| while |C| = 2|A|. In Greedy Set Cover, Chvátal pricing charges each newly covered element xᵢ at most OPT / (n − i + 1), summing to Hₙ·OPT. In Metric TSP, removing one edge from an optimal tour yields a spanning tree, so cost(MST) ≤ OPT and shortcutting the doubled tree obeys ≤ 2·OPT via the triangle inequality.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lectures: <code>../wiki/lectures/L16 NP-Completeness and Approximation I.md</code> · <code>../wiki/lectures/L17 Approximation Algorithms II.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=np-complete" target="_blank" rel="noopener">NP-Completeness</a>
+  </footer>
+</main>
+
+<script src="engines/approximation-lab.js"></script>
+<script>
+(function () {
+  const E = window.Lab_approximationLab;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  let activeTab = 'vc';
+  let stepIdx = 0;
+  let timer = null;
+  let vcResult = null, vcPresetKey = 'slide7', vcShowOpt = false;
+  let scResult = null, scPresetKey = 'harmonic';
+  let tspPoints = [], tspResult = null, tspPresetKey = 'cluster7', tspShowOpt = true, draggedOnce = false;
+  const completedTabs = new Set();
+  const challengesDone = { c1: false, c2: false, c3: false, c4: false };
+
+  const presetSel = document.getElementById('preset-select');
+  const extraCtrl = document.getElementById('extra-controls');
+  const metricsBox = document.getElementById('metrics-box');
+  const statusBox = document.getElementById('status-box');
+  const svg = document.getElementById('stage-svg');
+  const stageTable = document.getElementById('stage-table');
+  const ctrlTitle = document.getElementById('ctrl-title');
+  const stageTitle = document.getElementById('stage-title');
+  const btnStep = document.getElementById('btn-step');
+  const btnPlay = document.getElementById('btn-play');
+  const btnReset = document.getElementById('btn-reset');
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; btnPlay.textContent = 'Play'; }
+  }
+
+  function markChallenge(id, key) {
+    if (challengesDone[key]) return;
+    challengesDone[key] = true;
+    const node = document.getElementById(id);
+    if (node) { node.classList.add('done'); node.querySelector('.check').textContent = '✓'; }
+  }
+
+  function populatePresets() {
+    presetSel.innerHTML = '';
+    const map = activeTab === 'vc' ? E.VC_PRESETS : activeTab === 'sc' ? E.SC_PRESETS : E.TSP_PRESETS;
+    const curKey = activeTab === 'vc' ? vcPresetKey : activeTab === 'sc' ? scPresetKey : tspPresetKey;
+    for (const [k, p] of Object.entries(map)) {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = p.name;
+      if (k === curKey) opt.selected = true;
+      presetSel.appendChild(opt);
+    }
+  }
+
+  function loadTabState() {
+    stopPlay();
+    stepIdx = 0;
+    extraCtrl.innerHTML = '';
+    if (activeTab === 'vc') {
+      ctrlTitle.textContent = 'Vertex Cover Controls';
+      stageTitle.textContent = 'Maximal Matching vs. Optimal Vertex Cover';
+      const p = E.VC_PRESETS[vcPresetKey];
+      vcResult = E.runMaximalMatchingVC(p.vertices, p.edges);
+      const wrap = document.createElement('div');
+      wrap.className = 'row';
+      const btn = document.createElement('button');
+      btn.textContent = vcShowOpt ? 'Hide Optimal C*' : 'Overlay Optimal C*';
+      btn.onclick = () => { vcShowOpt = !vcShowOpt; btn.textContent = vcShowOpt ? 'Hide Optimal C*' : 'Overlay Optimal C*'; render(); };
+      wrap.appendChild(btn);
+      extraCtrl.appendChild(wrap);
+    } else if (activeTab === 'sc') {
+      ctrlTitle.textContent = 'Greedy Set Cover Controls';
+      stageTitle.textContent = 'Greedy Set Cover & Chvátal Pricing';
+      const p = E.SC_PRESETS[scPresetKey];
+      scResult = E.runGreedySetCover(p.universe, p.sets);
+    } else {
+      ctrlTitle.textContent = 'Metric TSP Controls (Drag Points!)';
+      stageTitle.textContent = 'Double-Tree (2×) vs. Exact OPT Tour — Drag Any Point';
+      tspPoints = E.TSP_PRESETS[tspPresetKey].points.map((pt) => ({ ...pt }));
+      tspResult = E.runDoubleTreeTSP(tspPoints);
+      const wrap = document.createElement('div');
+      wrap.className = 'row';
+      const btnOpt = document.createElement('button');
+      btnOpt.textContent = tspShowOpt ? 'Hide OPT Tour' : 'Show OPT Tour';
+      btnOpt.onclick = () => { tspShowOpt = !tspShowOpt; btnOpt.textContent = tspShowOpt ? 'Hide OPT Tour' : 'Show OPT Tour'; render(); };
+      wrap.appendChild(btnOpt);
+      extraCtrl.appendChild(wrap);
+    }
+    render();
+  }
+
+  function maxSteps() {
+    if (activeTab === 'vc') return vcResult.steps.length - 1;
+    if (activeTab === 'sc') return scResult.steps.length - 1;
+    return tspResult.steps.length - 1;
+  }
+
+  function checkChallenges() {
+    if (stepIdx === maxSteps()) {
+      completedTabs.add(activeTab);
+      if (activeTab === 'vc' && vcResult.ratio >= 1.999) markChallenge('ch-1', 'c1');
+      if (activeTab === 'sc' && scResult.ratio > 2.0 && scResult.ratio <= scResult.bound + 1e-6) markChallenge('ch-2', 'c2');
+      if (activeTab === 'tsp' && draggedOnce) markChallenge('ch-3', 'c3');
+      if (completedTabs.size === 3) markChallenge('ch-4', 'c4');
+    }
+  }
+
+  function renderMetrics(items, ratio, bound) {
+    metricsBox.innerHTML = '';
+    for (const [label, val] of items) {
+      const div = document.createElement('div');
+      div.className = 'metric';
+      div.innerHTML = '<span class="muted">' + label + '</span><strong>' + val + '</strong>';
+      metricsBox.appendChild(div);
+    }
+    if (ratio !== null && bound !== null) {
+      const pct = Math.min(100, Math.round((ratio / bound) * 100));
+      const div = document.createElement('div');
+      div.className = 'metric';
+      div.style.gridColumn = '1 / -1';
+      div.innerHTML = '<span class="muted">Measured ratio vs proven bound (' + ratio.toFixed(3) + ' / ' + bound.toFixed(3) + ')</span>' +
+        '<div class="ratio-bar"><div class="ratio-fill" style="width:' + pct + '%"></div></div>';
+      metricsBox.appendChild(div);
+    }
+  }
+
+  function renderVC() {
+    const p = E.VC_PRESETS[vcPresetKey];
+    const st = vcResult.steps[stepIdx];
+    const matchSet = new Set(st.matching.map(([u, v]) => u + '-' + v));
+    const remSet = new Set(st.remaining.map(([u, v]) => u + '-' + v));
+    const covSet = new Set(st.cover);
+    const optSet = new Set(vcResult.opt.cover);
+
+    svg.innerHTML = '';
+    for (const [u, v] of p.edges) {
+      const pu = p.positions[u], pv = p.positions[v];
+      const key = u + '-' + v;
+      const inM = matchSet.has(key);
+      const isRem = remSet.has(key);
+      const line = el('line', {
+        x1: pu.x, y1: pu.y, x2: pv.x, y2: pv.y,
+        stroke: inM ? 'var(--accent)' : isRem ? 'var(--ink)' : 'var(--line)',
+        'stroke-width': inM ? 6 : 2,
+        'stroke-dasharray': (!inM && !isRem) ? '5,5' : ''
+      });
+      svg.appendChild(line);
+    }
+
+    for (const v of p.vertices) {
+      const pos = p.positions[v];
+      const inC = covSet.has(v);
+      const inOpt = vcShowOpt && optSet.has(v);
+      if (inOpt) {
+        svg.appendChild(el('circle', { cx: pos.x, cy: pos.y, r: 24, fill: 'none', stroke: 'var(--accept)', 'stroke-width': 3, 'stroke-dasharray': '4,3' }));
+      }
+      svg.appendChild(el('circle', {
+        cx: pos.x, cy: pos.y, r: 18,
+        fill: inC ? 'var(--accent-soft)' : 'var(--panel)',
+        stroke: inC ? 'var(--accent)' : 'var(--ink)',
+        'stroke-width': inC ? 3 : 2
+      }));
+      svg.appendChild(el('text', { x: pos.x, y: pos.y + 5, 'text-anchor': 'middle', class: 'svg-label' }, v));
+    }
+
+    stageTable.innerHTML = '<div class="muted mono">Matching A = {' +
+      st.matching.map(([u, v]) => '(' + u + ',' + v + ')').join(', ') +
+      '} · Cover C = {' + st.cover.join(', ') + '} · Optimal C* = {' + vcResult.opt.cover.join(', ') + '}</div>';
+
+    renderMetrics([
+      ['|A| (matching)', st.matching.length],
+      ['|C| (greedy)', st.cover.length],
+      ['|C*| (OPT)', vcResult.opt.size],
+      ['Ratio / Bound', (stepIdx === maxSteps() ? vcResult.ratio.toFixed(2) : '...') + ' / 2.00']
+    ], stepIdx === maxSteps() ? vcResult.ratio : 0, 2);
+
+    statusBox.className = stepIdx === maxSteps() ? 'status ok' : 'status note';
+    statusBox.textContent = st.message;
+  }
+
+  function renderSC() {
+    const p = E.SC_PRESETS[scPresetKey];
+    const st = scResult.steps[stepIdx];
+    const chosen = new Set(st.chosen);
+    const uncov = new Set(st.uncovered);
+    svg.innerHTML = '';
+
+    // Left: sets as bars, Right: universe elements as circles
+    const setGap = Math.min(42, Math.floor(280 / p.sets.length));
+    const uGap = Math.min(44, Math.floor(280 / p.universe.length));
+    const uPos = {};
+    p.universe.forEach((u, i) => { uPos[u] = { x: 470, y: 36 + i * uGap }; });
+
+    p.sets.forEach((s, i) => {
+      const y = 36 + i * setGap;
+      const isPicked = chosen.has(s.id);
+      const isNow = st.picked === s.id;
+      for (const elem of s.elements) {
+        const up = uPos[elem];
+        if (!up) continue;
+        svg.appendChild(el('line', {
+          x1: 185, y1: y, x2: up.x - 16, y2: up.y,
+          stroke: isNow ? 'var(--gold)' : isPicked ? 'var(--accent)' : 'var(--line)',
+          'stroke-width': isNow ? 3 : isPicked ? 2 : 1
+        }));
+      }
+      svg.appendChild(el('rect', {
+        x: 20, y: y - 14, width: 165, height: 28, rx: 6,
+        fill: isNow ? 'var(--gold-soft)' : isPicked ? 'var(--accent-soft)' : 'var(--panel)',
+        stroke: isNow ? 'var(--gold)' : isPicked ? 'var(--accent)' : 'var(--line)',
+        'stroke-width': isPicked ? 2.5 : 1.5
+      }));
+      svg.appendChild(el('text', { x: 30, y: y + 5, class: 'svg-label', 'font-size': 12 }, s.id + ' (c=' + Number(s.cost.toFixed(2)) + ')'));
+    });
+
+    p.universe.forEach((u) => {
+      const pos = uPos[u];
+      const covered = !uncov.has(u);
+      svg.appendChild(el('circle', {
+        cx: pos.x, cy: pos.y, r: 15,
+        fill: covered ? 'var(--accept-soft)' : 'var(--panel)',
+        stroke: covered ? 'var(--accept)' : 'var(--ink)',
+        'stroke-width': 2
+      }));
+      svg.appendChild(el('text', { x: pos.x, y: pos.y + 5, 'text-anchor': 'middle', class: 'svg-label' }, String(u)));
+    });
+
+    let rows = '<tr><th>Elem</th>' + p.universe.map((u) => '<th>' + u + '</th>').join('') + '</tr>';
+    rows += '<tr><td>Price</td>' + p.universe.map((u) => {
+      const pr = scResult.prices[u];
+      return '<td class="' + (uncov.has(u) ? '' : 'good') + '">' + (uncov.has(u) ? '—' : pr.toFixed(2)) + '</td>';
+    }).join('') + '</tr>';
+    stageTable.innerHTML = '<table class="grid-table">' + rows + '</table>';
+
+    renderMetrics([
+      ['Covered', st.coveredCount + ' / ' + p.universe.length],
+      ['Greedy Cost', st.totalCost.toFixed(3)],
+      ['OPT Cost', scResult.opt.cost.toFixed(3)],
+      ['Bound H_n', scResult.bound.toFixed(3)]
+    ], stepIdx === maxSteps() ? scResult.ratio : 0, scResult.bound);
+
+    statusBox.className = stepIdx === maxSteps() ? 'status ok' : 'status note';
+    statusBox.textContent = st.message;
+  }
+
+  function renderTSP() {
+    const st = tspResult.steps[stepIdx];
+    svg.innerHTML = '';
+
+    // Optional OPT tour overlay (dashed green)
+    if (tspShowOpt && tspResult.opt.tour.length > 2) {
+      const pts = tspResult.opt.tour.map((i) => tspPoints[i].x + ',' + tspPoints[i].y).join(' ');
+      svg.appendChild(el('polyline', {
+        points: pts, fill: 'none', stroke: 'var(--accept)', 'stroke-width': 2.5, 'stroke-dasharray': '7,5', opacity: 0.75
+      }));
+    }
+
+    // Step 1+: MST edges
+    if (stepIdx >= 1) {
+      for (const [u, v] of tspResult.mst.edges) {
+        const a = tspPoints[u], b = tspPoints[v];
+        if (stepIdx === 2) {
+          // Doubled edges
+          const dx = b.y - a.y, dy = a.x - b.x;
+          const len = Math.hypot(dx, dy) || 1;
+          const ox = (dx / len) * 5, oy = (dy / len) * 5;
+          svg.appendChild(el('line', { x1: a.x + ox, y1: a.y + oy, x2: b.x + ox, y2: b.y + oy, stroke: 'var(--gold)', 'stroke-width': 2.5 }));
+          svg.appendChild(el('line', { x1: a.x - ox, y1: a.y - oy, x2: b.x - ox, y2: b.y - oy, stroke: 'var(--gold)', 'stroke-width': 2.5 }));
+        } else {
+          svg.appendChild(el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: stepIdx === 1 ? 'var(--accent)' : 'var(--line)', 'stroke-width': stepIdx === 1 ? 3.5 : 1.5 }));
+        }
+      }
+    }
+
+    // Step 3: Shortcut Hamiltonian tour
+    if (stepIdx >= 3) {
+      const pts = tspResult.tour.map((i) => tspPoints[i].x + ',' + tspPoints[i].y).join(' ');
+      svg.appendChild(el('polyline', { points: pts, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3.5 }));
+    }
+
+    // Draggable points
+    tspPoints.forEach((pt, i) => {
+      const g = el('g', { class: 'drag-pt', 'data-idx': i });
+      g.appendChild(el('circle', {
+        cx: pt.x, cy: pt.y, r: 15,
+        fill: i === 0 ? 'var(--gold-soft)' : 'var(--panel)',
+        stroke: i === 0 ? 'var(--gold)' : 'var(--ink)',
+        'stroke-width': 2.5
+      }));
+      g.appendChild(el('text', { x: pt.x, y: pt.y + 5, 'text-anchor': 'middle', class: 'svg-label' }, pt.label));
+      svg.appendChild(g);
+    });
+
+    stageTable.innerHTML = '<div class="muted mono">Legend: dashed green = OPT (' + tspResult.opt.cost.toFixed(1) +
+      ') · blue = Double-Tree tour (' + tspResult.cost.toFixed(1) + ') · MST = ' + tspResult.mst.cost.toFixed(1) + '</div>';
+
+    renderMetrics([
+      ['MST (LB)', tspResult.mst.cost.toFixed(1)],
+      ['OPT Tour', tspResult.opt.cost.toFixed(1)],
+      ['Double-Tree', tspResult.cost.toFixed(1)],
+      ['Ratio / Bound', tspResult.ratio.toFixed(3) + ' / 2.00']
+    ], tspResult.ratio, 2);
+
+    statusBox.className = stepIdx === maxSteps() ? 'status ok' : 'status note';
+    statusBox.textContent = st.message;
+  }
+
+  function render() {
+    if (activeTab === 'vc') renderVC();
+    else if (activeTab === 'sc') renderSC();
+    else renderTSP();
+    btnStep.disabled = stepIdx >= maxSteps();
+    checkChallenges();
+  }
+
+  // Drag handler for TSP points
+  let draggingIdx = -1;
+  function svgCoords(evt) {
+    const rect = svg.getBoundingClientRect();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    return {
+      x: Math.max(24, Math.min(536, ((clientX - rect.left) / rect.width) * 560)),
+      y: Math.max(24, Math.min(306, ((clientY - rect.top) / rect.height) * 330))
+    };
+  }
+  svg.addEventListener('pointerdown', (e) => {
+    if (activeTab !== 'tsp') return;
+    const g = e.target.closest('.drag-pt');
+    if (!g) return;
+    draggingIdx = Number(g.getAttribute('data-idx'));
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (draggingIdx < 0 || activeTab !== 'tsp') return;
+    const pos = svgCoords(e);
+    tspPoints[draggingIdx].x = Math.round(pos.x);
+    tspPoints[draggingIdx].y = Math.round(pos.y);
+    draggedOnce = true;
+    tspResult = E.runDoubleTreeTSP(tspPoints);
+    render();
+  });
+  svg.addEventListener('pointerup', () => { draggingIdx = -1; });
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      populatePresets();
+      loadTabState();
+    });
+  });
+
+  presetSel.addEventListener('change', () => {
+    if (activeTab === 'vc') vcPresetKey = presetSel.value;
+    else if (activeTab === 'sc') scPresetKey = presetSel.value;
+    else tspPresetKey = presetSel.value;
+    loadTabState();
+  });
+
+  btnStep.addEventListener('click', () => {
+    if (stepIdx < maxSteps()) { stepIdx++; render(); }
+  });
+  btnPlay.addEventListener('click', () => {
+    if (timer) { stopPlay(); return; }
+    if (stepIdx >= maxSteps()) stepIdx = 0;
+    btnPlay.textContent = 'Pause';
+    timer = setInterval(() => {
+      if (stepIdx < maxSteps()) { stepIdx++; render(); }
+      else stopPlay();
+    }, 950);
+  });
+  btnReset.addEventListener('click', () => { stopPlay(); stepIdx = 0; render(); });
+
+  populatePresets();
+  loadTabState();
+})();
+</script>
+</body>
+</html>

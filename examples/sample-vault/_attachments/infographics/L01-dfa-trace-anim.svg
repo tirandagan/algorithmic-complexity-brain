@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Animated DFA trace comparing ends in 000 vs contains 000 on input 10001">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/>
+    </marker>
+    <style>
+      .t { font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+      .m { font-family: ui-monospace, Menlo, monospace; }
+      /* 6 steps over 12s cycle: 0-1.5s start, 1.5-3s read 1, 3-4.5s read 0, 4.5-6s read 0, 6-7.5s read 0, 7.5-12s read 1 + pause */
+      @keyframes headMove {
+        0%, 12% { transform: translateX(0px); }
+        16%, 26% { transform: translateX(70px); }
+        30%, 40% { transform: translateX(140px); }
+        44%, 54% { transform: translateX(210px); }
+        58%, 68% { transform: translateX(280px); }
+        72%, 100% { transform: translateX(350px); }
+      }
+      @keyframes tokTop {
+        0%, 26% { transform: translate(230px, 225px); }
+        30%, 40% { transform: translate(400px, 225px); }
+        44%, 54% { transform: translate(570px, 225px); }
+        58%, 68% { transform: translate(740px, 225px); }
+        72%, 100% { transform: translate(230px, 225px); }
+      }
+      @keyframes tokBot {
+        0%, 26% { transform: translate(230px, 395px); }
+        30%, 40% { transform: translate(400px, 395px); }
+        44%, 54% { transform: translate(570px, 395px); }
+        58%, 100% { transform: translate(740px, 395px); }
+      }
+      @keyframes cap0 { 0%, 14% { opacity: 1; } 15%, 100% { opacity: 0; } }
+      @keyframes cap1 { 0%, 14% { opacity: 0; } 15%, 28% { opacity: 1; } 29%, 100% { opacity: 0; } }
+      @keyframes cap2 { 0%, 28% { opacity: 0; } 29%, 42% { opacity: 1; } 43%, 100% { opacity: 0; } }
+      @keyframes cap3 { 0%, 42% { opacity: 0; } 43%, 56% { opacity: 1; } 57%, 100% { opacity: 0; } }
+      @keyframes cap4 { 0%, 56% { opacity: 0; } 57%, 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+      @keyframes cap5 { 0%, 70% { opacity: 0; } 71%, 100% { opacity: 1; } }
+      .head { animation: headMove 12s infinite ease-in-out; }
+      .tok-top { animation: tokTop 12s infinite ease-in-out; }
+      .tok-bot { animation: tokBot 12s infinite ease-in-out; }
+      .c0 { animation: cap0 12s infinite; }
+      .c1 { animation: cap1 12s infinite; }
+      .c2 { animation: cap2 12s infinite; }
+      .c3 { animation: cap3 12s infinite; }
+      .c4 { animation: cap4 12s infinite; }
+      .c5 { animation: cap5 12s infinite; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="952" height="552" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <text x="480" y="38" text-anchor="middle" class="t" font-size="21" font-weight="700" fill="#1d1d1f">L01 · Single-Pass DFA Execution: "Ends in 000" vs. "Contains 000" on Input 10001</text>
+
+  <!-- Input Tape -->
+  <text x="190" y="88" text-anchor="end" class="t" font-size="14" font-weight="600" fill="#5f6368">Input tape:</text>
+  <g transform="translate(215, 62)">
+    <rect x="0" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="35" y="26" text-anchor="middle" class="m" font-size="15" fill="#5f6368">start</text>
+    <rect x="70" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="105" y="26" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">1</text>
+    <rect x="140" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="175" y="26" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">0</text>
+    <rect x="210" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="245" y="26" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">0</text>
+    <rect x="280" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="315" y="26" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">0</text>
+    <rect x="350" y="0" width="70" height="40" rx="6" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+    <text x="385" y="26" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#d93025">1</text>
+    <!-- Highlight box moving right -->
+    <rect class="head" x="2" y="2" width="66" height="36" rx="5" fill="#1a73e8" fill-opacity="0.16" stroke="#1a73e8" stroke-width="2.5"/>
+  </g>
+
+  <!-- Synchronized Step Caption Box -->
+  <rect x="655" y="62" width="278" height="40" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="794" y="87" text-anchor="middle" class="t c0" font-size="14" font-weight="600" fill="#1d1d1f">Step 0: Both start in q₀</text>
+  <text x="794" y="87" text-anchor="middle" class="t c1" font-size="14" font-weight="600" fill="#1d1d1f">Read 1: Both loop at q₀</text>
+  <text x="794" y="87" text-anchor="middle" class="t c2" font-size="14" font-weight="600" fill="#1d1d1f">Read 0: Both advance to q₁</text>
+  <text x="794" y="87" text-anchor="middle" class="t c3" font-size="14" font-weight="600" fill="#1d1d1f">Read 0: Both advance to q₂</text>
+  <text x="794" y="87" text-anchor="middle" class="t c4" font-size="14" font-weight="600" fill="#188038">Read 0: Both enter ACCEPT q₃!</text>
+  <text x="794" y="87" text-anchor="middle" class="t c5" font-size="14" font-weight="700" fill="#d93025">Read 1: Top REJECTS, Bot ACCEPTS!</text>
+
+  <!-- TOP DFA: Ends in 000 -->
+  <rect x="28" y="122" width="904" height="175" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="46" y="148" class="t" font-size="15" font-weight="700" fill="#1d1d1f">Machine A (L01 Slide 27): { w : w ends in 000 }</text>
+  <text x="895" y="148" text-anchor="end" class="m c5" font-size="15" font-weight="700" fill="#d93025">REJECT (at q₀)</text>
+
+  <!-- Edges Top -->
+  <line x1="150" y1="225" x2="196" y2="225" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 218 200 C 195 162, 265 162, 242 200" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="230" y="166" text-anchor="middle" class="m" font-size="14" fill="#5f6368">1</text>
+
+  <line x1="258" y1="225" x2="366" y2="225" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="312" y="216" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+  <line x1="428" y1="225" x2="536" y2="225" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="482" y="216" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+  <line x1="598" y1="225" x2="706" y2="225" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="652" y="216" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+
+  <!-- Self loop 0 on q3 top -->
+  <path d="M 728 200 C 705 162, 775 162, 752 200" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="740" y="166" text-anchor="middle" class="m" font-size="14" fill="#5f6368">0</text>
+
+  <!-- Reset 1 edges Top -->
+  <path d="M 386 248 Q 315 274 246 249" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="315" y="274" text-anchor="middle" class="m" font-size="14" fill="#5f6368">1</text>
+  <path d="M 556 249 Q 400 284 244 252" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="440" y="284" text-anchor="middle" class="m" font-size="14" fill="#5f6368">1</text>
+  <path d="M 728 250 Q 485 305 242 254" fill="none" stroke="#d93025" stroke-width="2.4" marker-end="url(#arrRed)"/>
+  <text x="580" y="290" text-anchor="middle" class="m" font-size="14" font-weight="700" fill="#d93025">1 (resets!)</text>
+
+  <!-- States Top -->
+  <circle cx="230" cy="225" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="230" y="230" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₀</text>
+  <circle cx="400" cy="225" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="400" y="230" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₁</text>
+  <circle cx="570" cy="225" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="570" y="230" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₂</text>
+  <circle cx="740" cy="225" r="26" fill="#ceead6" stroke="#188038" stroke-width="2"/><circle cx="740" cy="225" r="20" fill="none" stroke="#188038" stroke-width="2"/><text x="740" y="230" text-anchor="middle" class="m" font-size="15" fill="#188038">q₃</text>
+
+  <!-- Animated Token Top -->
+  <circle class="tok-top" cx="0" cy="0" r="10" fill="#1a73e8" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- BOTTOM DFA: Contains 000 -->
+  <rect x="28" y="312" width="904" height="175" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="46" y="338" class="t" font-size="15" font-weight="700" fill="#1d1d1f">Machine B (L01 Slide 28): { w : w contains 000 }</text>
+  <text x="895" y="338" text-anchor="end" class="m c5" font-size="15" font-weight="700" fill="#188038">ACCEPT (at q₃)</text>
+
+  <!-- Edges Bottom -->
+  <line x1="150" y1="395" x2="196" y2="395" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 218 370 C 195 332, 265 332, 242 370" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="204" y="352" text-anchor="end" class="m" font-size="14" fill="#5f6368">1</text>
+
+  <line x1="258" y1="395" x2="366" y2="395" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="312" y="386" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+  <line x1="428" y1="395" x2="536" y2="395" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="482" y="386" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+  <line x1="598" y1="395" x2="706" y2="395" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="652" y="386" text-anchor="middle" class="m" font-size="14" fill="#1d1d1f">0</text>
+
+  <!-- Absorbing self loop 0,1 on q3 bottom -->
+  <path d="M 728 370 C 702 326, 778 326, 752 370" fill="none" stroke="#188038" stroke-width="2.6" marker-end="url(#arrGreen)"/>
+  <text x="772" y="358" text-anchor="start" class="m" font-size="14" font-weight="700" fill="#188038">0, 1 (stays!)</text>
+
+  <!-- Reset 1 edges Bottom -->
+  <path d="M 386 418 Q 315 444 246 419" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="315" y="445" text-anchor="middle" class="m" font-size="14" fill="#5f6368">1</text>
+  <path d="M 556 419 Q 400 462 244 422" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="440" y="458" text-anchor="middle" class="m" font-size="14" fill="#5f6368">1</text>
+
+  <!-- States Bottom -->
+  <circle cx="230" cy="395" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="230" y="400" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₀</text>
+  <circle cx="400" cy="395" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="400" y="400" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₁</text>
+  <circle cx="570" cy="395" r="26" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="570" y="400" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">q₂</text>
+  <circle cx="740" cy="395" r="26" fill="#ceead6" stroke="#188038" stroke-width="2"/><circle cx="740" cy="395" r="20" fill="none" stroke="#188038" stroke-width="2"/><text x="740" y="400" text-anchor="middle" class="m" font-size="15" fill="#188038">q₃</text>
+
+  <!-- Animated Token Bottom -->
+  <circle class="tok-bot" cx="0" cy="0" r="10" fill="#188038" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="28" y="500" width="904" height="42" rx="10" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="480" y="526" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#1a73e8">Takeaway: Changing ONE transition (δ(q₃, 1) = q₀ vs. q₃) turns a suffix recognizer into a substring recognizer.</text>
+</svg>

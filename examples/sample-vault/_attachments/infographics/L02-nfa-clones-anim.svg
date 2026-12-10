@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Animated NFA clone execution on Sipser N1 with input 10110">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/>
+    </marker>
+    <style>
+      .t { font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+      .m { font-family: ui-monospace, Menlo, monospace; }
+      /* 6 frames across 12s: 0:start, 1:read 1, 2:read 0, 3:read 1, 4:read 1, 5:read 0 + pause */
+      @keyframes f0 { 0%, 14% { opacity: 1; } 15%, 100% { opacity: 0; } }
+      @keyframes f1 { 0%, 14% { opacity: 0; } 15%, 28% { opacity: 1; } 29%, 100% { opacity: 0; } }
+      @keyframes f2 { 0%, 28% { opacity: 0; } 29%, 42% { opacity: 1; } 43%, 100% { opacity: 0; } }
+      @keyframes f3 { 0%, 42% { opacity: 0; } 43%, 56% { opacity: 1; } 57%, 100% { opacity: 0; } }
+      @keyframes f4 { 0%, 56% { opacity: 0; } 57%, 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+      @keyframes f5 { 0%, 70% { opacity: 0; } 71%, 100% { opacity: 1; } }
+
+      @keyframes s2on { 0%, 14% { opacity: 0; } 15%, 28% { opacity: 1; } 29%, 42% { opacity: 0; } 43%, 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+      @keyframes s3on { 0%, 14% { opacity: 0; } 15%, 100% { opacity: 1; } }
+      @keyframes s4on { 0%, 42% { opacity: 0; } 43%, 100% { opacity: 1; } }
+      @keyframes headPos {
+        0%, 14% { transform: translateX(0px); }
+        15%, 28% { transform: translateX(68px); }
+        29%, 42% { transform: translateX(136px); }
+        43%, 56% { transform: translateX(204px); }
+        57%, 70% { transform: translateX(272px); }
+        71%, 100% { transform: translateX(340px); }
+      }
+      .f0 { animation: f0 12s infinite; }
+      .f1 { animation: f1 12s infinite; }
+      .f2 { animation: f2 12s infinite; }
+      .f3 { animation: f3 12s infinite; }
+      .f4 { animation: f4 12s infinite; }
+      .f5 { animation: f5 12s infinite; }
+      .s2 { animation: s2on 12s infinite; }
+      .s3 { animation: s3on 12s infinite; }
+      .s4 { animation: s4on 12s infinite; }
+      .hd { animation: headPos 12s infinite ease-in-out; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="952" height="552" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="38" text-anchor="middle" class="t" font-size="21" font-weight="700" fill="#1d1d1f">L02 · How NFA Clones Spawn, Split, and Die on Input 10110 (Sipser N₁)</text>
+
+  <!-- Input tape -->
+  <g transform="translate(244, 58)">
+    <rect x="0" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="34" y="24" text-anchor="middle" class="m" font-size="14" fill="#5f6368">init</text>
+    <rect x="68" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="102" y="25" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">1</text>
+    <rect x="136" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="170" y="25" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">0</text>
+    <rect x="204" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="238" y="25" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">1</text>
+    <rect x="272" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="306" y="25" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">1</text>
+    <rect x="340" y="0" width="68" height="38" rx="6" fill="#fff" stroke="#d9d6cf"/><text x="374" y="25" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">0</text>
+    <rect class="hd" x="2" y="2" width="64" height="34" rx="5" fill="#1a73e8" fill-opacity="0.18" stroke="#1a73e8" stroke-width="2.4"/>
+  </g>
+
+  <!-- NFA Diagram panel -->
+  <rect x="28" y="114" width="904" height="226" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+
+  <!-- Self loops & edges of N1 -->
+  <line x1="90" y1="230" x2="144" y2="230" stroke="#5f6368" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M 164 196 C 138 144, 222 144, 196 196" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="180" y="148" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">0, 1</text>
+
+  <line x1="214" y1="230" x2="344" y2="230" stroke="#5f6368" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="279" y="218" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">1</text>
+
+  <line x1="414" y1="230" x2="544" y2="230" stroke="#7b1fa2" stroke-width="2.4" marker-end="url(#arrV)"/>
+  <text x="479" y="218" text-anchor="middle" class="m" font-size="15" font-weight="700" fill="#7b1fa2">0, ε</text>
+
+  <line x1="614" y1="230" x2="744" y2="230" stroke="#5f6368" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="679" y="218" text-anchor="middle" class="m" font-size="15" fill="#1d1d1f">1</text>
+
+  <path d="M 764 196 C 738 144, 822 144, 796 196" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="780" y="148" text-anchor="middle" class="m" font-size="15" fill="#188038">0, 1</text>
+
+  <!-- Active Halos behind states -->
+  <circle cx="180" cy="230" r="42" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/>
+  <circle class="s2" cx="380" cy="230" r="42" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/>
+  <circle class="s3" cx="580" cy="230" r="42" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5"/>
+  <circle class="s4" cx="780" cy="230" r="44" fill="#ceead6" stroke="#188038" stroke-width="3"/>
+
+  <!-- States -->
+  <circle cx="180" cy="230" r="32" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.2"/>
+  <text x="180" y="236" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">q₁</text>
+  <circle cx="380" cy="230" r="32" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.2"/>
+  <text x="380" y="236" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">q₂</text>
+  <circle cx="580" cy="230" r="32" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.2"/>
+  <text x="580" y="236" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#1d1d1f">q₃</text>
+  <circle cx="780" cy="230" r="32" fill="#ffffff" stroke="#188038" stroke-width="2.2"/>
+  <circle cx="780" cy="230" r="25" fill="none" stroke="#188038" stroke-width="2"/>
+  <text x="780" y="236" text-anchor="middle" class="m" font-size="18" font-weight="700" fill="#188038">q₄</text>
+
+  <!-- Clone dots on top of states -->
+  <circle cx="180" cy="278" r="7" fill="#1a73e8"/>
+  <circle class="s2" cx="380" cy="278" r="7" fill="#1a73e8"/>
+  <circle class="s3" cx="580" cy="278" r="7" fill="#7b1fa2"/>
+  <circle class="s4" cx="780" cy="278" r="7" fill="#188038"/>
+  <text x="180" y="302" text-anchor="middle" class="t" font-size="14" fill="#1a73e8">clone</text>
+  <text class="s2 t" x="380" y="302" text-anchor="middle" font-size="14" fill="#1a73e8">clone</text>
+  <text class="s3 t" x="580" y="302" text-anchor="middle" font-size="14" fill="#7b1fa2">ε-clone</text>
+  <text class="s4 t" x="780" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#188038">ACCEPT!</text>
+
+  <!-- Active Clone-Set & Step Explanation Panel -->
+  <rect x="28" y="356" width="904" height="126" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="48" y="384" class="t" font-size="15" font-weight="700" fill="#5f6368">Active Clone Set &amp; Step Caption (L02 Slides 14-15):</text>
+
+  <g class="f0">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#1a73e8">Step 0 (init): Active set = { q₁ }</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">Single clone starts in q₁. No outgoing ε-edges from q₁, so E({q₁}) = {q₁}.</text>
+  </g>
+  <g class="f1">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#1a73e8">Step 1 (read '1'): Active set = { q₁, q₂, q₃ }</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">q₁ splits on '1' into q₁ and q₂; then q₂ immediately spawns a free ε-clone at q₃!</text>
+  </g>
+  <g class="f2">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#b06000">Step 2 (read '0'): Active set = { q₁, q₃ }</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">The old q₃ clone DIES (no '0'-edge), q₂ moves to q₃ on '0', and q₁ loops at q₁.</text>
+  </g>
+  <g class="f3">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#188038">Step 3 (read '1'): Active set = { q₁, q₂, q₃, q₄ }</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">q₃ moves to ACCEPT state q₄ on '1'! Meanwhile q₁ splits again into {q₁, q₂, q₃}.</text>
+  </g>
+  <g class="f4">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#188038">Step 4 (read '1'): Active set = { q₁, q₂, q₃, q₄ }</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">q₄ loops to q₄, q₃ also enters q₄, and q₁ splits into {q₁, q₂, q₃} (q₂ dies on '1').</text>
+  </g>
+  <g class="f5">
+    <text x="48" y="420" class="m" font-size="18" font-weight="700" fill="#188038">Step 5 (read '0' · END): Active set = { q₁, q₃, q₄ }  →  ACCEPTED!</text>
+    <text x="48" y="452" class="t" font-size="15" fill="#1d1d1f">Because q₄ ∈ Active ∩ F, N₁ accepts 10110 (contains both "101" and "11").</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="28" y="498" width="904" height="44" rx="10" fill="#ceead6" stroke="#188038" stroke-width="1.5"/>
+  <text x="480" y="525" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#188038">Takeaway: Always process the input symbol FIRST, then take all free ε-moves - accept iff ANY surviving clone is in F!</text>
+</svg>

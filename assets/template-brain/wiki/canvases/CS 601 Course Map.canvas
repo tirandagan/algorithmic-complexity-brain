@@ -1,0 +1,1115 @@
+{
+ "nodes": [
+  {
+   "id": "g0",
+   "type": "group",
+   "label": "Act I \u00b7 Models of computation",
+   "x": -40,
+   "y": -60,
+   "width": 3080,
+   "height": 458,
+   "color": "4"
+  },
+  {
+   "id": "l0",
+   "type": "file",
+   "file": "wiki/lectures/L01 Introduction and Deterministic Finite Automata.md",
+   "x": 0,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c0_0",
+   "type": "file",
+   "file": "wiki/concepts/Deterministic Finite Automata.md",
+   "x": 45,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c0_1",
+   "type": "file",
+   "file": "wiki/concepts/Regular Operations and Closure Properties.md",
+   "x": 45,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l1",
+   "type": "file",
+   "file": "wiki/lectures/L02 Regular Operations and NFAs.md",
+   "x": 380,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c1_0",
+   "type": "file",
+   "file": "wiki/concepts/Nondeterministic Finite Automata.md",
+   "x": 425,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l2",
+   "type": "file",
+   "file": "wiki/lectures/L03 NFA to DFA and Regular Expressions.md",
+   "x": 760,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c2_0",
+   "type": "file",
+   "file": "wiki/concepts/Subset Construction.md",
+   "x": 805,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c2_1",
+   "type": "file",
+   "file": "wiki/concepts/Regular Expressions and Kleene's Theorem.md",
+   "x": 805,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l3",
+   "type": "file",
+   "file": "wiki/lectures/L04 GNFAs and the Pumping Lemma.md",
+   "x": 1140,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c3_0",
+   "type": "file",
+   "file": "wiki/concepts/GNFA State Elimination.md",
+   "x": 1185,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c3_1",
+   "type": "file",
+   "file": "wiki/concepts/Pumping Lemma for Regular Languages.md",
+   "x": 1185,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c3_2",
+   "type": "file",
+   "file": "wiki/concepts/Myhill-Nerode and DFA Minimization.md",
+   "x": 1185,
+   "y": 292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l4",
+   "type": "file",
+   "file": "wiki/lectures/L05 Context-Free Grammars.md",
+   "x": 1520,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c4_0",
+   "type": "file",
+   "file": "wiki/concepts/Context-Free Grammars.md",
+   "x": 1565,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c4_1",
+   "type": "file",
+   "file": "wiki/concepts/Chomsky Normal Form.md",
+   "x": 1565,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l5",
+   "type": "file",
+   "file": "wiki/lectures/L06 CFL Pumping Lemma and Pushdown Automata.md",
+   "x": 1900,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c5_0",
+   "type": "file",
+   "file": "wiki/concepts/Pumping Lemma for Context-Free Languages.md",
+   "x": 1945,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c5_1",
+   "type": "file",
+   "file": "wiki/concepts/Pushdown Automata.md",
+   "x": 1945,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l6",
+   "type": "file",
+   "file": "wiki/lectures/L07 PDA and CFG Equivalence.md",
+   "x": 2280,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c6_0",
+   "type": "file",
+   "file": "wiki/concepts/CFG-PDA Equivalence.md",
+   "x": 2325,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l7",
+   "type": "file",
+   "file": "wiki/lectures/L08 Turing Machines.md",
+   "x": 2660,
+   "y": 0,
+   "width": 340,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c7_0",
+   "type": "file",
+   "file": "wiki/concepts/Turing Machines.md",
+   "x": 2705,
+   "y": 140,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c7_1",
+   "type": "file",
+   "file": "wiki/concepts/Turing Machine Variants.md",
+   "x": 2705,
+   "y": 216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "g8",
+   "type": "group",
+   "label": "Act II \u00b7 Computability",
+   "x": -40,
+   "y": 478,
+   "width": 1560,
+   "height": 458,
+   "color": "6"
+  },
+  {
+   "id": "l8",
+   "type": "file",
+   "file": "wiki/lectures/L09 Church-Turing Thesis and Decidability.md",
+   "x": 0,
+   "y": 538,
+   "width": 340,
+   "height": 110,
+   "color": "6"
+  },
+  {
+   "id": "c8_0",
+   "type": "file",
+   "file": "wiki/concepts/Church-Turing Thesis.md",
+   "x": 45,
+   "y": 678,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c8_1",
+   "type": "file",
+   "file": "wiki/concepts/Decidable and Recognizable Languages.md",
+   "x": 45,
+   "y": 754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c8_2",
+   "type": "file",
+   "file": "wiki/concepts/Diagonalization and the Halting Problem.md",
+   "x": 45,
+   "y": 830,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l9",
+   "type": "file",
+   "file": "wiki/lectures/L10 Undecidability and Reductions.md",
+   "x": 380,
+   "y": 538,
+   "width": 340,
+   "height": 110,
+   "color": "6"
+  },
+  {
+   "id": "c9_0",
+   "type": "file",
+   "file": "wiki/concepts/Reducibility.md",
+   "x": 425,
+   "y": 678,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c9_1",
+   "type": "file",
+   "file": "wiki/concepts/Mapping Reducibility.md",
+   "x": 425,
+   "y": 754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l10",
+   "type": "file",
+   "file": "wiki/lectures/L11 The Recursion Theorem.md",
+   "x": 760,
+   "y": 538,
+   "width": 340,
+   "height": 110,
+   "color": "6"
+  },
+  {
+   "id": "c10_0",
+   "type": "file",
+   "file": "wiki/concepts/The Recursion Theorem.md",
+   "x": 805,
+   "y": 678,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c10_1",
+   "type": "file",
+   "file": "wiki/concepts/Rice's Theorem.md",
+   "x": 805,
+   "y": 754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l11",
+   "type": "file",
+   "file": "wiki/lectures/L12 The Computation History Method.md",
+   "x": 1140,
+   "y": 538,
+   "width": 340,
+   "height": 110,
+   "color": "6"
+  },
+  {
+   "id": "c11_0",
+   "type": "file",
+   "file": "wiki/concepts/Computation History Method.md",
+   "x": 1185,
+   "y": 678,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c11_1",
+   "type": "file",
+   "file": "wiki/concepts/Linear Bounded Automata.md",
+   "x": 1185,
+   "y": 754,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c11_2",
+   "type": "file",
+   "file": "wiki/concepts/Post Correspondence Problem.md",
+   "x": 1185,
+   "y": 830,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "g12",
+   "type": "group",
+   "label": "Act III \u00b7 Complexity",
+   "x": -40,
+   "y": 1016,
+   "width": 2700,
+   "height": 458,
+   "color": "1"
+  },
+  {
+   "id": "l12",
+   "type": "file",
+   "file": "wiki/lectures/L13 Time Complexity.md",
+   "x": 0,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c12_0",
+   "type": "file",
+   "file": "wiki/concepts/Big-O and Time Complexity.md",
+   "x": 45,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c12_1",
+   "type": "file",
+   "file": "wiki/concepts/The Class P.md",
+   "x": 45,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l13",
+   "type": "file",
+   "file": "wiki/lectures/L14 NP and the Cook-Levin Theorem.md",
+   "x": 380,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c13_0",
+   "type": "file",
+   "file": "wiki/concepts/The Class NP.md",
+   "x": 425,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c13_1",
+   "type": "file",
+   "file": "wiki/concepts/Cook-Levin Theorem.md",
+   "x": 425,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c13_2",
+   "type": "file",
+   "file": "wiki/concepts/Polynomial-Time Reductions.md",
+   "x": 425,
+   "y": 1368,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l14",
+   "type": "file",
+   "file": "wiki/lectures/L15 NP-Complete Problems.md",
+   "x": 760,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c14_0",
+   "type": "file",
+   "file": "wiki/concepts/NP-Complete Problems.md",
+   "x": 805,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c14_1",
+   "type": "file",
+   "file": "wiki/concepts/P versus NP.md",
+   "x": 805,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l15",
+   "type": "file",
+   "file": "wiki/lectures/L16 NP-Completeness and Approximation I.md",
+   "x": 1140,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c15_0",
+   "type": "file",
+   "file": "wiki/concepts/Approximation Algorithms.md",
+   "x": 1185,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c15_1",
+   "type": "file",
+   "file": "wiki/concepts/Vertex Cover Approximation.md",
+   "x": 1185,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l16",
+   "type": "file",
+   "file": "wiki/lectures/L17 Approximation Algorithms II.md",
+   "x": 1520,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c16_0",
+   "type": "file",
+   "file": "wiki/concepts/Set Cover Greedy Approximation.md",
+   "x": 1565,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c16_1",
+   "type": "file",
+   "file": "wiki/concepts/TSP Approximation.md",
+   "x": 1565,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c16_2",
+   "type": "file",
+   "file": "wiki/concepts/Hardness of Approximation.md",
+   "x": 1565,
+   "y": 1368,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l17",
+   "type": "file",
+   "file": "wiki/lectures/L18 Space Complexity.md",
+   "x": 1900,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c17_0",
+   "type": "file",
+   "file": "wiki/concepts/Space Complexity.md",
+   "x": 1945,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c17_1",
+   "type": "file",
+   "file": "wiki/concepts/Savitch's Theorem.md",
+   "x": 1945,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "l18",
+   "type": "file",
+   "file": "wiki/lectures/L19 PSPACE-Completeness.md",
+   "x": 2280,
+   "y": 1076,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c18_0",
+   "type": "file",
+   "file": "wiki/concepts/PSPACE-Completeness and TQBF.md",
+   "x": 2325,
+   "y": 1216,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "c18_1",
+   "type": "file",
+   "file": "wiki/concepts/Formula Games and Generalized Geography.md",
+   "x": 2325,
+   "y": 1292,
+   "width": 250,
+   "height": 60
+  },
+  {
+   "id": "h0",
+   "type": "file",
+   "file": "wiki/study/Course Map.md",
+   "x": -460,
+   "y": 0,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h1",
+   "type": "file",
+   "file": "wiki/study/Complexity Class Zoo.md",
+   "x": -460,
+   "y": 130,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h2",
+   "type": "file",
+   "file": "wiki/study/Reduction Atlas.md",
+   "x": -460,
+   "y": 260,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h3",
+   "type": "file",
+   "file": "wiki/study/Proof Techniques.md",
+   "x": -460,
+   "y": 390,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h4",
+   "type": "file",
+   "file": "wiki/study/Lab Hub.md",
+   "x": -460,
+   "y": 520,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h5",
+   "type": "file",
+   "file": "wiki/study/Misconception Catalog.md",
+   "x": -460,
+   "y": 650,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h6",
+   "type": "file",
+   "file": "wiki/study/Midterm Review.md",
+   "x": -460,
+   "y": 780,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "h7",
+   "type": "file",
+   "file": "wiki/study/Final Review.md",
+   "x": -460,
+   "y": 910,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "title",
+   "type": "text",
+   "text": "# CS 601 Course Map\nStevens \u00b7 Fall 2026 \u00b7 Sipser 3rd ed.\n\nRead top to bottom: Act I builds machines, Act II finds their limits, Act III measures cost. Each lecture card opens its story note; concept cards hang below it.",
+   "x": -460,
+   "y": -260,
+   "width": 340,
+   "height": 220
+  }
+ ],
+ "edges": [
+  {
+   "id": "ec0_0",
+   "fromNode": "l0",
+   "fromSide": "bottom",
+   "toNode": "c0_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec0_1",
+   "fromNode": "l0",
+   "fromSide": "bottom",
+   "toNode": "c0_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec1_0",
+   "fromNode": "l1",
+   "fromSide": "bottom",
+   "toNode": "c1_0",
+   "toSide": "top"
+  },
+  {
+   "id": "s1",
+   "fromNode": "l0",
+   "fromSide": "right",
+   "toNode": "l1",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec2_0",
+   "fromNode": "l2",
+   "fromSide": "bottom",
+   "toNode": "c2_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec2_1",
+   "fromNode": "l2",
+   "fromSide": "bottom",
+   "toNode": "c2_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s2",
+   "fromNode": "l1",
+   "fromSide": "right",
+   "toNode": "l2",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec3_0",
+   "fromNode": "l3",
+   "fromSide": "bottom",
+   "toNode": "c3_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec3_1",
+   "fromNode": "l3",
+   "fromSide": "bottom",
+   "toNode": "c3_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec3_2",
+   "fromNode": "l3",
+   "fromSide": "bottom",
+   "toNode": "c3_2",
+   "toSide": "top"
+  },
+  {
+   "id": "s3",
+   "fromNode": "l2",
+   "fromSide": "right",
+   "toNode": "l3",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec4_0",
+   "fromNode": "l4",
+   "fromSide": "bottom",
+   "toNode": "c4_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec4_1",
+   "fromNode": "l4",
+   "fromSide": "bottom",
+   "toNode": "c4_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s4",
+   "fromNode": "l3",
+   "fromSide": "right",
+   "toNode": "l4",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec5_0",
+   "fromNode": "l5",
+   "fromSide": "bottom",
+   "toNode": "c5_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec5_1",
+   "fromNode": "l5",
+   "fromSide": "bottom",
+   "toNode": "c5_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s5",
+   "fromNode": "l4",
+   "fromSide": "right",
+   "toNode": "l5",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec6_0",
+   "fromNode": "l6",
+   "fromSide": "bottom",
+   "toNode": "c6_0",
+   "toSide": "top"
+  },
+  {
+   "id": "s6",
+   "fromNode": "l5",
+   "fromSide": "right",
+   "toNode": "l6",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec7_0",
+   "fromNode": "l7",
+   "fromSide": "bottom",
+   "toNode": "c7_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec7_1",
+   "fromNode": "l7",
+   "fromSide": "bottom",
+   "toNode": "c7_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s7",
+   "fromNode": "l6",
+   "fromSide": "right",
+   "toNode": "l7",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "ec8_0",
+   "fromNode": "l8",
+   "fromSide": "bottom",
+   "toNode": "c8_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec8_1",
+   "fromNode": "l8",
+   "fromSide": "bottom",
+   "toNode": "c8_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec8_2",
+   "fromNode": "l8",
+   "fromSide": "bottom",
+   "toNode": "c8_2",
+   "toSide": "top"
+  },
+  {
+   "id": "s8",
+   "fromNode": "l7",
+   "fromSide": "bottom",
+   "toNode": "l8",
+   "toSide": "top",
+   "color": "6"
+  },
+  {
+   "id": "ec9_0",
+   "fromNode": "l9",
+   "fromSide": "bottom",
+   "toNode": "c9_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec9_1",
+   "fromNode": "l9",
+   "fromSide": "bottom",
+   "toNode": "c9_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s9",
+   "fromNode": "l8",
+   "fromSide": "right",
+   "toNode": "l9",
+   "toSide": "left",
+   "color": "6"
+  },
+  {
+   "id": "ec10_0",
+   "fromNode": "l10",
+   "fromSide": "bottom",
+   "toNode": "c10_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec10_1",
+   "fromNode": "l10",
+   "fromSide": "bottom",
+   "toNode": "c10_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s10",
+   "fromNode": "l9",
+   "fromSide": "right",
+   "toNode": "l10",
+   "toSide": "left",
+   "color": "6"
+  },
+  {
+   "id": "ec11_0",
+   "fromNode": "l11",
+   "fromSide": "bottom",
+   "toNode": "c11_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec11_1",
+   "fromNode": "l11",
+   "fromSide": "bottom",
+   "toNode": "c11_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec11_2",
+   "fromNode": "l11",
+   "fromSide": "bottom",
+   "toNode": "c11_2",
+   "toSide": "top"
+  },
+  {
+   "id": "s11",
+   "fromNode": "l10",
+   "fromSide": "right",
+   "toNode": "l11",
+   "toSide": "left",
+   "color": "6"
+  },
+  {
+   "id": "ec12_0",
+   "fromNode": "l12",
+   "fromSide": "bottom",
+   "toNode": "c12_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec12_1",
+   "fromNode": "l12",
+   "fromSide": "bottom",
+   "toNode": "c12_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s12",
+   "fromNode": "l11",
+   "fromSide": "bottom",
+   "toNode": "l12",
+   "toSide": "top",
+   "color": "1"
+  },
+  {
+   "id": "ec13_0",
+   "fromNode": "l13",
+   "fromSide": "bottom",
+   "toNode": "c13_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec13_1",
+   "fromNode": "l13",
+   "fromSide": "bottom",
+   "toNode": "c13_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec13_2",
+   "fromNode": "l13",
+   "fromSide": "bottom",
+   "toNode": "c13_2",
+   "toSide": "top"
+  },
+  {
+   "id": "s13",
+   "fromNode": "l12",
+   "fromSide": "right",
+   "toNode": "l13",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "ec14_0",
+   "fromNode": "l14",
+   "fromSide": "bottom",
+   "toNode": "c14_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec14_1",
+   "fromNode": "l14",
+   "fromSide": "bottom",
+   "toNode": "c14_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s14",
+   "fromNode": "l13",
+   "fromSide": "right",
+   "toNode": "l14",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "ec15_0",
+   "fromNode": "l15",
+   "fromSide": "bottom",
+   "toNode": "c15_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec15_1",
+   "fromNode": "l15",
+   "fromSide": "bottom",
+   "toNode": "c15_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s15",
+   "fromNode": "l14",
+   "fromSide": "right",
+   "toNode": "l15",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "ec16_0",
+   "fromNode": "l16",
+   "fromSide": "bottom",
+   "toNode": "c16_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec16_1",
+   "fromNode": "l16",
+   "fromSide": "bottom",
+   "toNode": "c16_1",
+   "toSide": "top"
+  },
+  {
+   "id": "ec16_2",
+   "fromNode": "l16",
+   "fromSide": "bottom",
+   "toNode": "c16_2",
+   "toSide": "top"
+  },
+  {
+   "id": "s16",
+   "fromNode": "l15",
+   "fromSide": "right",
+   "toNode": "l16",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "ec17_0",
+   "fromNode": "l17",
+   "fromSide": "bottom",
+   "toNode": "c17_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec17_1",
+   "fromNode": "l17",
+   "fromSide": "bottom",
+   "toNode": "c17_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s17",
+   "fromNode": "l16",
+   "fromSide": "right",
+   "toNode": "l17",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "ec18_0",
+   "fromNode": "l18",
+   "fromSide": "bottom",
+   "toNode": "c18_0",
+   "toSide": "top"
+  },
+  {
+   "id": "ec18_1",
+   "fromNode": "l18",
+   "fromSide": "bottom",
+   "toNode": "c18_1",
+   "toSide": "top"
+  },
+  {
+   "id": "s18",
+   "fromNode": "l17",
+   "fromSide": "right",
+   "toNode": "l18",
+   "toSide": "left",
+   "color": "1"
+  }
+ ]
+}

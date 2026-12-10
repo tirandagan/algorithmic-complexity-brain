@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computation History PCP &amp; LBA Counter Lab — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="lab-head">
+      <span class="tag">L12 · Sipser 5.1–5.2</span>
+      <h1>Computation History PCP &amp; LBA Counter Lab</h1>
+    </header>
+    <p class="lab-goal">
+      Generate Sipser's 6-part MPCP dominoes from a tiny Turing machine, step through the match spelling its accepting computation history (including Pac-Man catch-up and Part 7 star-padding), and explore the exact <code>q · n · g^n</code> LBA configuration bound.
+    </p>
+
+    <section class="grid">
+      <!-- Controls Panel -->
+      <div class="panel">
+        <h2>TM → MPCP Controls</h2>
+
+        <label for="presetSelect">Tiny TM Preset</label>
+        <select id="presetSelect" aria-label="Tiny Turing machine preset"></select>
+
+        <div id="tmSummary" class="status" style="font-size:12px;"></div>
+
+        <label for="starToggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px;">
+          <input type="checkbox" id="starToggle" style="width:auto;">
+          <span>Show Sipser Part 7 Star-Padded PCP tiles</span>
+        </label>
+
+        <div class="row">
+          <button type="button" id="stepBtn" class="primary">Step</button>
+          <button type="button" id="playBtn">Play</button>
+          <button type="button" id="resetBtn">Reset</button>
+        </div>
+
+        <h3>Accepting History of Preset</h3>
+        <div id="historyReadout" class="status" style="font-size:12px;"></div>
+      </div>
+
+      <!-- Stage Panel -->
+      <div class="panel stage">
+        <h2>Domino Match Chase Stage</h2>
+        <svg id="stageSvg" viewBox="0 0 740 320" role="img" aria-label="Step-by-step MPCP domino alignment visualization"></svg>
+        <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+
+        <h3 style="margin-top:16px;">Generated Domino Set (Click a domino to inspect or append manually)</h3>
+        <div style="overflow-x:auto;">
+          <table class="grid-table" id="dominoTable" style="width:100%;">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Part</th>
+                <th>Top</th>
+                <th>Bottom</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="dominoBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LBA Configuration Counter Panel -->
+    <section class="panel" style="margin-top:16px;">
+      <h2>LBA Configuration Counter (Sipser Lemma 5.8 &amp; Theorem 5.9: A_LBA is Decidable)</h2>
+      <p class="muted" style="margin-top:0;">
+        A deterministic LBA with <code>q</code> states and <code>g = |Γ|</code> tape symbols on input length <code>n</code> has at most <code>q · n · g^n</code> configurations. If it runs past that step bound without halting, the Pigeonhole Principle guarantees an infinite loop.
+      </p>
+      <div class="row" style="align-items:flex-end;">
+        <div style="flex:1; min-width:120px;">
+          <label for="lbaQ">States (q)</label>
+          <input type="number" id="lbaQ" min="1" max="1000" value="5">
+        </div>
+        <div style="flex:1; min-width:120px;">
+          <label for="lbaN">Input length (n)</label>
+          <input type="number" id="lbaN" min="0" max="500" value="4">
+        </div>
+        <div style="flex:1; min-width:120px;">
+          <label for="lbaG">Tape alphabet size (g)</label>
+          <input type="number" id="lbaG" min="1" max="64" value="3">
+        </div>
+        <div>
+          <button type="button" id="lbaHugeBtn">Try Universe Scale (q=10, n=100, g=10)</button>
+        </div>
+      </div>
+      <div id="lbaReadout" class="status ok" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Auto-Checked Challenges -->
+    <section class="panel challenges">
+      <h2>Challenges (Auto-Checked)</h2>
+      <div class="challenge" id="ch1">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>1. Complete the 1-Step Chase:</strong> Step all the way to <code>MATCH</code> on preset <em>1. Single Right Move</em> and watch Pac-Man shrink the lag from 3 → 2 → 0.</div>
+      </div>
+      <div class="challenge" id="ch2">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>2. Trigger Left-Move &amp; Blank-Expansion:</strong> Reach <code>MATCH</code> on either <em>3. Right then Left Move</em> (Part 3) or <em>4. Right-End Blank Expansion</em> (Part 4 <code># / _ #</code>).</div>
+      </div>
+      <div class="challenge" id="ch3">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>3. Inspect the Part 7 Star Trick:</strong> Check <em>Show Sipser Part 7 Star-Padded PCP tiles</em> and confirm that only tile #1 begins with matching <code>*</code> on top and bottom.</div>
+      </div>
+      <div class="challenge" id="ch4">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>4. Break Universe Scale in the LBA Counter:</strong> Set <code>q, n, g</code> in the LBA counter so <code>q · n · g^n</code> exceeds <code>10^80</code> (81+ digits), yet remains strictly finite.</div>
+      </div>
+    </section>
+
+    <!-- What to Notice -->
+    <section class="panel notice">
+      <h2>What to Notice (Connecting to Sipser Theorems 5.9, 5.10, and 5.15)</h2>
+      <p>
+        <strong>Why the bottom leads by one configuration:</strong> Every transition and copy tile (Parts 2–4) satisfies <code>|top| ≤ |bottom|</code>, so once Domino #1 gives the bottom a head start of <code>C_1 #</code>, the top can <em>never</em> close the gap until <code>q_accept</code> appears and unlocks the Pac-Man tiles (Part 5) and closing tile (Part 6), which are the only tiles with <code>|top| &gt; |bottom|</code>.
+      </p>
+      <p>
+        <strong>Why Part 7 matters:</strong> Without Part 7's star-padding, copy tile <code>[0 / 0]</code> or <code>[# / #]</code> would immediately create a trivial length-1 PCP match even when <code>M</code> rejects <code>w</code>! Padding forces any match to start with <code>[*t_1 / *b_1*]</code> and end with <code>[*&lt;&gt; / &lt;&gt;]</code>.
+      </p>
+      <p>
+        <strong>Why A_LBA is decidable while E_LBA is undecidable:</strong> Fixing <code>w</code> fixes <code>n = |w|</code>, locking the LBA to at most <code>q · n · g^n</code> configurations. Leaving <code>x</code> unfixed in <code>E_LBA</code> lets <code>B_{M,w}</code> check accepting computation histories of arbitrary length!
+      </p>
+    </section>
+
+    <footer class="footer-links">
+      Lecture note: <code>../wiki/lectures/L12 The Computation History Method.md</code> ·
+      Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=pcp-intro" target="_blank" rel="noopener">The Post Correspondence Problem</a> ·
+      <a href="https://computation-theory-app.vercel.app/learn?topic=pcp-lab" target="_blank" rel="noopener">Lab: PCP Puzzle</a>
+    </footer>
+  </main>
+
+  <script src="engines/computation-history-pcp.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.Lab_computationHistoryPcp;
+
+      const presetSelect = document.getElementById('presetSelect');
+      const tmSummary = document.getElementById('tmSummary');
+      const historyReadout = document.getElementById('historyReadout');
+      const starToggle = document.getElementById('starToggle');
+      const stepBtn = document.getElementById('stepBtn');
+      const playBtn = document.getElementById('playBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const stageSvg = document.getElementById('stageSvg');
+      const statusBox = document.getElementById('statusBox');
+      const dominoBody = document.getElementById('dominoBody');
+
+      const lbaQ = document.getElementById('lbaQ');
+      const lbaN = document.getElementById('lbaN');
+      const lbaG = document.getElementById('lbaG');
+      const lbaHugeBtn = document.getElementById('lbaHugeBtn');
+      const lbaReadout = document.getElementById('lbaReadout');
+
+      // Populate presets
+      const presets = E.getPresets();
+      presets.forEach(function (p) {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        presetSelect.appendChild(opt);
+      });
+
+      let state = {
+        tm: null,
+        built: null,
+        activeDominoes: [],
+        fullSeq: [],
+        evalFull: null,
+        stepCount: 1,
+        timer: null,
+        manualError: null
+      };
+
+      function escXml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function markChallenge(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('done');
+        el.querySelector('.check').textContent = '✓';
+      }
+
+      function stopPlay() {
+        if (state.timer) {
+          clearInterval(state.timer);
+          state.timer = null;
+          playBtn.textContent = 'Play';
+        }
+      }
+
+      function loadPreset() {
+        stopPlay();
+        state.manualError = null;
+        state.tm = E.getPreset(presetSelect.value);
+        state.built = E.buildAcceptingMatchSequence(state.tm, state.tm.input);
+        const useStars = starToggle.checked;
+
+        if (useStars) {
+          state.activeDominoes = E.applyPart7StarTrick(state.built.dominoes);
+          const endId = state.activeDominoes[state.activeDominoes.length - 1].id;
+          state.fullSeq = [1].concat(state.built.sequence.slice(1).map(function (id) { return id + 1; })).concat([endId]);
+          state.evalFull = E.evaluateDominoSequence(state.activeDominoes, state.fullSeq, false);
+          markChallenge('ch3');
+        } else {
+          state.activeDominoes = state.built.dominoes;
+          state.fullSeq = state.built.sequence.slice();
+          state.evalFull = E.evaluateDominoSequence(state.activeDominoes, state.fullSeq, true);
+        }
+
+        state.stepCount = 1;
+
+        // TM summary
+        const trLines = state.tm.transitions.map(function (t) {
+          return 'δ(' + t.state + ', ' + t.read + ') = (' + t.nextState + ', ' + t.write + ', ' + t.dir + ')';
+        });
+        tmSummary.textContent = state.tm.description + '\nInput w = "' + state.tm.input + '" | Γ = {' + state.tm.tapeAlphabet.join(', ') + '}\n' + trLines.join('\n');
+
+        // Computation history
+        const histStr = state.built.simulation.configs.map(function (c, i) {
+          return 'C' + (i + 1) + ': ' + c.join(' ');
+        }).join('\n');
+        historyReadout.textContent = histStr;
+
+        render();
+      }
+
+      function partColor(part) {
+        if (part === 1) return { fill: 'var(--accent-soft)', stroke: 'var(--accent)' };
+        if (part === 2 || part === 3) return { fill: 'var(--violet-soft)', stroke: 'var(--violet)' };
+        if (part === 5) return { fill: 'var(--gold-soft)', stroke: 'var(--gold)' };
+        if (part === 6 || part === 7) return { fill: 'var(--accept-soft)', stroke: 'var(--accept)' };
+        return { fill: 'var(--bg)', stroke: 'var(--muted)' };
+      }
+
+      function renderDominoTable(currentDominoId) {
+        dominoBody.innerHTML = '';
+        state.activeDominoes.forEach(function (d) {
+          const tr = document.createElement('tr');
+          const isHot = d.id === currentDominoId;
+          const isStarter = starToggle.checked && d.top[0] === d.bot[0];
+          const cls = isHot ? 'hot' : (isStarter ? 'good' : '');
+          tr.innerHTML =
+            '<td class="' + cls + '">' + d.id + '</td>' +
+            '<td class="' + cls + '">Part ' + d.part + '</td>' +
+            '<td class="' + cls + '" style="text-align:left;">' + escXml(d.top.join(' ')) + '</td>' +
+            '<td class="' + cls + '" style="text-align:left;">' + escXml(d.bot.join(' ')) + '</td>' +
+            '<td class="' + cls + '" style="text-align:left;font-family:var(--sans);font-size:12px;">' + escXml(d.role) + '</td>';
+          dominoBody.appendChild(tr);
+        });
+      }
+
+      function render() {
+        const frames = state.evalFull.frames;
+        const frame = frames[Math.min(state.stepCount - 1, frames.length - 1)];
+        const isLast = state.stepCount >= frames.length;
+
+        stepBtn.disabled = isLast;
+        renderDominoTable(frame.domino.id);
+
+        if (frame.isMatch) {
+          statusBox.className = 'status ok';
+          statusBox.textContent =
+            'Step ' + frame.step + '/' + frames.length + ' — MATCH! Placed Domino #' + frame.domino.id + ' (' + frame.domino.role + ').\n' +
+            'TOP === BOT (' + frame.top.length + ' tokens): ' + frame.top.join(' ');
+          if (state.tm.id === 'one-step') markChallenge('ch1');
+          if (state.tm.id === 'left-move' || state.tm.id === 'blank-expand') markChallenge('ch2');
+        } else {
+          statusBox.className = frame.domino.part === 5 ? 'status note' : 'status';
+          statusBox.textContent =
+            'Step ' + frame.step + '/' + frames.length + ': Placed Domino #' + frame.domino.id + ' [ ' + frame.domino.top.join(' ') + ' / ' + frame.domino.bot.join(' ') + ' ] — ' + frame.domino.role + '\n' +
+            'Leader: ' + frame.leader.toUpperCase() + ' leads by ' + frame.lag.length + ' token(s): ' + (frame.lag.length ? frame.lag.join(' ') : '(none)');
+        }
+
+        // Draw SVG token strip for frames 0..stepCount-1
+        const totalToks = Math.max(frame.top.length, frame.bot.length);
+        const colW = totalToks > 18 ? 36 : (totalToks > 12 ? 48 : 62);
+        const leftPad = 68;
+        const svgW = Math.max(740, leftPad + totalToks * colW + 32);
+        stageSvg.setAttribute('viewBox', '0 0 ' + svgW + ' 310');
+
+        let svg = '';
+        svg += '<text x="14" y="28" class="svg-label" style="font-weight:700;">Dominoes placed: ' + state.stepCount + ' / ' + frames.length + (starToggle.checked ? '  (Standard PCP via Part 7 Star Trick)' : '  (MPCP Parts 1–6)') + '</text>';
+        svg += '<text x="14" y="96" class="svg-label" style="fill:var(--accent);font-weight:700;">TOP:</text>';
+        svg += '<text x="14" y="182" class="svg-label" style="fill:var(--gold);font-weight:700;">BOT:</text>';
+
+        for (let i = 0; i < state.stepCount; i++) {
+          const fr = frames[i];
+          const col = partColor(fr.domino.part);
+          const isCur = i === state.stepCount - 1;
+          const sw = isCur ? 2.6 : 1.4;
+
+          // Top block
+          const tx = leftPad + fr.topStart * colW;
+          const tw = (fr.topEnd - fr.topStart) * colW - 4;
+          svg += '<rect x="' + tx + '" y="66" width="' + Math.max(tw, 24) + '" height="44" rx="5" fill="' + col.fill + '" stroke="' + col.stroke + '" stroke-width="' + sw + '"/>';
+          for (let k = 0; k < fr.domino.top.length; k++) {
+            const cx = leftPad + (fr.topStart + k) * colW + (colW - 4) / 2;
+            const fs = colW < 42 ? 11 : 13;
+            svg += '<text x="' + cx + '" y="93" text-anchor="middle" class="svg-label" style="font-size:' + fs + 'px;font-weight:700;">' + escXml(fr.domino.top[k]) + '</text>';
+          }
+
+          // Bottom block
+          const bx = leftPad + fr.botStart * colW;
+          const bw = (fr.botEnd - fr.botStart) * colW - 4;
+          svg += '<rect x="' + bx + '" y="152" width="' + Math.max(bw, 24) + '" height="44" rx="5" fill="' + col.fill + '" stroke="' + col.stroke + '" stroke-width="' + sw + '"/>';
+          for (let k = 0; k < fr.domino.bot.length; k++) {
+            const cx = leftPad + (fr.botStart + k) * colW + (colW - 4) / 2;
+            const fs = colW < 42 ? 11 : 13;
+            svg += '<text x="' + cx + '" y="179" text-anchor="middle" class="svg-label" style="font-size:' + fs + 'px;font-weight:700;">' + escXml(fr.domino.bot[k]) + '</text>';
+          }
+
+          // Diagonal boundary connector showing right edge of domino i on top vs bottom
+          const topRightX = leftPad + fr.topEnd * colW - 4;
+          const botRightX = leftPad + fr.botEnd * colW - 4;
+          svg += '<line x1="' + topRightX + '" y1="110" x2="' + botRightX + '" y2="152" stroke="' + col.stroke + '" stroke-width="' + (isCur ? 2.4 : 1.3) + '" stroke-dasharray="4 3"/>';
+        }
+
+        // Lag bar underneath
+        if (frame.isMatch) {
+          svg += '<rect x="14" y="226" width="' + (svgW - 28) + '" height="54" rx="8" fill="var(--accept-soft)" stroke="var(--accept)" stroke-width="2"/>';
+          svg += '<text x="' + (svgW / 2) + '" y="259" text-anchor="middle" class="svg-label" style="fill:var(--accept);font-weight:700;font-size:15px;">EXACT MATCH! Lag = 0 — Accepting computation history verified!</text>';
+        } else {
+          const lagX = leftPad + frame.top.length * colW;
+          const lagW = Math.max(10, frame.lag.length * colW - 4);
+          svg += '<rect x="' + lagX + '" y="208" width="' + lagW + '" height="24" rx="5" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.4"/>';
+          svg += '<text x="' + (lagX + lagW / 2) + '" y="224" text-anchor="middle" class="svg-small" style="fill:var(--gold);font-weight:700;">Lag: ' + frame.lag.length + '</text>';
+          svg += '<text x="14" y="274" class="svg-small">Trailing bottom tokens waiting to be matched on top: ' + escXml(frame.lag.join(' ')) + '</text>';
+        }
+
+        stageSvg.innerHTML = svg;
+      }
+
+      function updateLbaCounter() {
+        const res = E.countLbaConfigurations(lbaQ.value, lbaN.value, lbaG.value);
+        lbaReadout.className = res.digits > 80 ? 'status note' : 'status ok';
+        lbaReadout.textContent =
+          'Formula: q · n · g^n = ' + res.formula + '\n' +
+          'Exact configuration bound N = ' + (res.digits <= 48 ? res.exactString : res.scientific + '  (' + res.digits + ' decimal digits)') + '\n' +
+          'Verdict: ' + res.comparison;
+        if (res.digits > 80) {
+          markChallenge('ch4');
+        }
+      }
+
+      stepBtn.addEventListener('click', function () {
+        stopPlay();
+        if (state.stepCount < state.evalFull.frames.length) {
+          state.stepCount++;
+          render();
+        }
+      });
+
+      playBtn.addEventListener('click', function () {
+        if (state.timer) {
+          stopPlay();
+          return;
+        }
+        if (state.stepCount >= state.evalFull.frames.length) {
+          state.stepCount = 1;
+          render();
+        }
+        playBtn.textContent = 'Pause';
+        state.timer = setInterval(function () {
+          if (state.stepCount < state.evalFull.frames.length) {
+            state.stepCount++;
+            render();
+          } else {
+            stopPlay();
+          }
+        }, 900);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        stopPlay();
+        state.stepCount = 1;
+        render();
+      });
+
+      presetSelect.addEventListener('change', loadPreset);
+      starToggle.addEventListener('change', loadPreset);
+
+      lbaQ.addEventListener('input', updateLbaCounter);
+      lbaN.addEventListener('input', updateLbaCounter);
+      lbaG.addEventListener('input', updateLbaCounter);
+      lbaHugeBtn.addEventListener('click', function () {
+        lbaQ.value = '10';
+        lbaN.value = '100';
+        lbaG.value = '10';
+        updateLbaCounter();
+      });
+
+      loadPreset();
+      updateLbaCounter();
+    })();
+  </script>
+</body>
+</html>

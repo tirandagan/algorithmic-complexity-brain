@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="NFA Closure Construction Kit for Union, Concatenation, and Kleene Star">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="952" height="552" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L02 · Modular NFA Closure Kit: Union, Concatenation, and Kleene Star</text>
+  <text x="480" y="64" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Unlike DFA products (n₁·n₂ states), NFA closure composes additively using ε-transitions (L02 Slides 17-19)</text>
+
+  <!-- Card 1: Union -->
+  <rect x="24" y="84" width="292" height="286" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="170" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Union: A₁ ∪ A₂</text>
+  <text x="170" y="130" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">|Q| = n₁ + n₂ + 1</text>
+
+  <!-- N1 & N2 boxes -->
+  <rect x="132" y="148" width="160" height="84" rx="10" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="212" y="166" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">N₁</text>
+  <circle cx="164" cy="194" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <circle cx="264" cy="180" r="14" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="264" cy="180" r="10" fill="none" stroke="#188038" stroke-width="1.5"/>
+  <circle cx="264" cy="212" r="14" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="264" cy="212" r="10" fill="none" stroke="#188038" stroke-width="1.5"/>
+
+  <rect x="132" y="250" width="160" height="84" rx="10" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="212" y="268" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">N₂</text>
+  <circle cx="164" cy="296" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <circle cx="264" cy="296" r="14" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="264" cy="296" r="10" fill="none" stroke="#188038" stroke-width="1.5"/>
+
+  <!-- New start q0 -->
+  <line x1="34" y1="245" x2="56" y2="245" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="76" cy="245" r="18" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.2"/>
+  <text x="76" y="250" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">q₀</text>
+  <path d="M 92 234 L 146 198" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="112" y="208" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">ε</text>
+  <path d="M 92 256 L 146 292" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="112" y="290" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">ε</text>
+  <text x="170" y="357" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Keep all accepts: F = F₁ ∪ F₂</text>
+
+  <!-- Card 2: Concatenation -->
+  <rect x="334" y="84" width="292" height="286" rx="12" fill="#ffffff" stroke="#188038" stroke-width="1.8"/>
+  <text x="480" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#188038">Concatenation: A₁ ∘ A₂</text>
+  <text x="480" y="130" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">|Q| = n₁ + n₂</text>
+
+  <rect x="352" y="176" width="106" height="122" rx="10" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="405" y="196" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">N₁</text>
+  <line x1="338" y1="238" x2="357" y2="238" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="375" cy="238" r="14" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <!-- Old accepts of N1 no longer accepting! -->
+  <circle cx="436" cy="216" r="13" fill="#ffffff" stroke="#5f6368" stroke-width="1.8"/>
+  <circle cx="436" cy="260" r="13" fill="#ffffff" stroke="#5f6368" stroke-width="1.8"/>
+
+  <rect x="502" y="176" width="106" height="122" rx="10" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="555" y="196" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">N₂</text>
+  <circle cx="525" cy="238" r="14" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <circle cx="585" cy="216" r="13" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="585" cy="216" r="9" fill="none" stroke="#188038" stroke-width="1.5"/>
+  <circle cx="585" cy="260" r="13" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="585" cy="260" r="9" fill="none" stroke="#188038" stroke-width="1.5"/>
+
+  <!-- ε bridges -->
+  <path d="M 449 218 L 508 234" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <path d="M 449 258 L 508 242" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="480" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">ε</text>
+  <text x="480" y="268" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">ε</text>
+  <text x="480" y="334" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025" font-weight="600">Unmark F₁! Only F₂ accepts.</text>
+  <text x="480" y="357" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">ε-bridge guesses x|y split</text>
+
+  <!-- Card 3: Kleene Star -->
+  <rect x="644" y="84" width="292" height="286" rx="12" fill="#ffffff" stroke="#b06000" stroke-width="1.8"/>
+  <text x="790" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#b06000">Kleene Star: A₁*</text>
+  <text x="790" y="130" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">|Q| = n₁ + 1</text>
+
+  <rect x="748" y="168" width="170" height="142" rx="10" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="833" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">N₁</text>
+  <circle cx="778" cy="242" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <text x="778" y="247" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">q₁</text>
+  <circle cx="888" cy="218" r="14" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="888" cy="218" r="10" fill="none" stroke="#188038" stroke-width="1.5"/>
+  <circle cx="888" cy="272" r="14" fill="#ceead6" stroke="#188038" stroke-width="1.8"/><circle cx="888" cy="272" r="10" fill="none" stroke="#188038" stroke-width="1.5"/>
+
+  <!-- New accepting start q0 -->
+  <line x1="654" y1="242" x2="674" y2="242" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="696" cy="242" r="19" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+  <circle cx="696" cy="242" r="14" fill="none" stroke="#188038" stroke-width="1.6"/>
+  <text x="696" y="247" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">q₀</text>
+  <line x1="715" y1="242" x2="759" y2="242" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="736" y="233" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">ε</text>
+
+  <!-- Loopbacks to q1 (NOT q0!) -->
+  <path d="M 876 208 Q 832 184 788 226" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="833" y="202" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">ε</text>
+  <path d="M 874 274 Q 828 292 788 258" fill="none" stroke="#7b1fa2" stroke-width="2.2" marker-end="url(#arrV)"/>
+  <text x="833" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">ε</text>
+  <text x="790" y="334" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">New q₀ ∈ F accepts ε (k = 0)</text>
+  <text x="790" y="357" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Loop back to q₁, NOT q₀!</text>
+
+  <!-- Exam trap callout banner -->
+  <rect x="24" y="388" width="912" height="96" rx="12" fill="#fad2cf" fill-opacity="0.45" stroke="#d93025" stroke-width="1.8"/>
+  <text x="44" y="416" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#d93025">Classic Exam Trap: Why Star Needs a Fresh Start State q₀</text>
+  <text x="44" y="442" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Suppose N₁ recognizes A = a*b with a self-loop q₁ -a→ q₁ and q₁ -b→ q₂ ∈ F₁. If you skip q₀ and simply mark q₁ ∈ F,</text>
+  <text x="44" y="466" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">then the machine falsely ACCEPTS "a" (via q₁ -a→ q₁), even though "a" ∉ (a*b)*! Fresh q₀ has zero incoming edges.</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="24" y="498" width="912" height="44" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="480" y="525" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#7b1fa2" textLength="900" lengthAdjust="spacingAndGlyphs">Takeaway: NFA languages are closed under ∪, ∘, * with O(n₁ + n₂) states; this powers Lemma 1.55 (RE → NFA) in L03.</text>
+</svg>

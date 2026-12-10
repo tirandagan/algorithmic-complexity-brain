@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <style>
+    .stage1 { animation: s1 12s infinite; opacity: 0; }
+    .stage2 { animation: s2 12s infinite; opacity: 0; }
+    .stage3 { animation: s3 12s infinite; opacity: 0; }
+    .stage4 { animation: s4 12s infinite; opacity: 0; }
+    .net-box { animation: growNet 12s infinite; }
+    .fish1 { animation: catch1 12s infinite; }
+    .fish2 { animation: catch2 12s infinite; }
+    .p1 { animation: print1 12s infinite; opacity: 0; }
+    .p2 { animation: print2 12s infinite; opacity: 0; }
+    @keyframes s1 { 0%,22% { opacity: 1; } 24%,100% { opacity: 0; } }
+    @keyframes s2 { 0%,23% { opacity: 0; } 25%,48% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes s3 { 0%,49% { opacity: 0; } 51%,74% { opacity: 1; } 76%,100% { opacity: 0; } }
+    @keyframes s4 { 0%,75% { opacity: 0; } 77%,100% { opacity: 1; } }
+
+    @keyframes growNet {
+      0%,22% { width: 84px; height: 54px; }
+      25%,48% { width: 168px; height: 108px; }
+      51%,74% { width: 336px; height: 216px; }
+      77%,100% { width: 420px; height: 270px; }
+    }
+    @keyframes catch1 {
+      0%,50% { fill: #e6f4ea; stroke: #188038; stroke-width: 2; }
+      52%,100% { fill: #188038; stroke: #1d1d1f; stroke-width: 3; }
+    }
+    @keyframes catch2 {
+      0%,76% { fill: #e6f4ea; stroke: #188038; stroke-width: 2; }
+      78%,100% { fill: #188038; stroke: #1d1d1f; stroke-width: 3; }
+    }
+    @keyframes print1 { 0%,50% { opacity: 0; } 52%,100% { opacity: 1; } }
+    @keyframes print2 { 0%,76% { opacity: 0; } 78%,100% { opacity: 1; } }
+  </style>
+
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L09 · Animated: Dovetailing - Expanding the Net (Sipser Theorem 3.21)</text>
+  <text x="32" y="64" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Stage i runs M(s₁), ..., M(sᵢ) each for i steps - catching every accepting input even when M(s₂) loops forever</text>
+
+  <!-- LEFT: 2D Dovetailing Grid -->
+  <rect x="28" y="80" width="522" height="398" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Computation Grid: Strings sⱼ × Step Budget t</text>
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="136" y="136" fill="#1d1d1f">s₁=ε</text>
+    <text x="220" y="136" fill="#d93025">s₂=0 (∞)</text>
+    <text x="304" y="136" fill="#188038">s₃=1</text>
+    <text x="388" y="136" fill="#1d1d1f">s₄=00</text>
+    <text x="472" y="136" fill="#188038">s₅=01</text>
+  </g>
+
+  <!-- Row labels -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368" text-anchor="end">
+    <text x="84" y="178">t=1</text>
+    <text x="84" y="232">t=2</text>
+    <text x="84" y="286">t=3</text>
+    <text x="84" y="340">t=4</text>
+    <text x="84" y="394">t=5</text>
+  </g>
+
+  <!-- Grid background cells (5 cols x 5 rows, origin x=94, y=146, cell 84x54) -->
+  <g stroke="#e0ddd5" stroke-width="1" fill="#fbfaf7">
+    <!-- Row 1..5 -->
+    <rect x="94" y="146" width="420" height="270"/>
+    <!-- Vertical lines -->
+    <line x1="178" y1="146" x2="178" y2="416"/>
+    <line x1="262" y1="146" x2="262" y2="416"/>
+    <line x1="346" y1="146" x2="346" y2="416"/>
+    <line x1="430" y1="146" x2="430" y2="416"/>
+    <!-- Horizontal lines -->
+    <line x1="94" y1="200" x2="514" y2="200"/>
+    <line x1="94" y1="254" x2="514" y2="254"/>
+    <line x1="94" y1="308" x2="514" y2="308"/>
+    <line x1="94" y1="362" x2="514" y2="362"/>
+  </g>
+
+  <!-- Red looping stream in column s2 -->
+  <rect x="180" y="148" width="80" height="266" fill="#fad2cf" fill-opacity="0.55"/>
+  <line x1="220" y1="160" x2="220" y2="436" stroke="#d93025" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="220" y="456" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">M(0) loops ∞</text>
+
+  <!-- Reject dots -->
+  <circle cx="136" cy="227" r="10" fill="#f7f6f2" stroke="#5f6368" stroke-width="2"/>
+  <text x="136" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">✗</text>
+  <circle cx="388" cy="281" r="10" fill="#f7f6f2" stroke="#5f6368" stroke-width="2"/>
+  <text x="388" y="286" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">✗</text>
+
+  <!-- Accepting nodes ("fish") -->
+  <circle class="fish1" cx="304" cy="335" r="16"/>
+  <text x="304" y="340" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">✓</text>
+  <circle class="fish2" cx="472" cy="227" r="16"/>
+  <text x="472" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">✓</text>
+
+  <!-- Expanding Blue Dovetailing Net -->
+  <rect class="net-box" x="94" y="146" width="84" height="54" rx="4" fill="#1a73e8" fill-opacity="0.16" stroke="#1a73e8" stroke-width="3"/>
+
+  <!-- RIGHT: Enumerator Printer + Synced Captions -->
+  <rect x="566" y="80" width="366" height="398" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="582" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Enumerator ℰ &amp; Printer Tape</text>
+
+  <!-- Pseudocode -->
+  <rect x="582" y="120" width="334" height="92" rx="8" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.2"/>
+  <text x="596" y="144" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">For i = 1, 2, 3, ... :</text>
+  <text x="610" y="168" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Run M(s₁)...M(sᵢ) for i steps</text>
+  <text x="610" y="192" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">If M(sⱼ) accepts → PRINT sⱼ</text>
+
+  <!-- Printer Output Ribbon -->
+  <text x="582" y="242" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Printed Output Stream:</text>
+  <rect x="582" y="254" width="334" height="58" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="598" y="289" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">[</text>
+  <text class="p1" x="620" y="289" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">"1"</text>
+  <text class="p2" x="662" y="289" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">,  "01",  ...</text>
+  <text x="892" y="289" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">]</text>
+
+  <!-- Synced Step Box -->
+  <rect x="582" y="334" width="334" height="122" rx="8" fill="#feefc3" fill-opacity="0.45" stroke="#b06000" stroke-width="1.5"/>
+  <text x="596" y="358" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">DOVETAILING STAGE</text>
+
+  <text class="stage1" x="596" y="386" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Stage i = 1 (1×1 net):</text>
+  <text class="stage1" x="596" y="410" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Runs M(s₁) for 1 step. No accept yet.</text>
+  <text class="stage1" x="596" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Printer: empty.</text>
+
+  <text class="stage2" x="596" y="386" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Stage i = 2 (2×2 net):</text>
+  <text class="stage2" x="596" y="410" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">M(s₁) rejects; M(s₂) paused at step 2!</text>
+  <text class="stage2" x="596" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025">Looping column s₂ CANNOT block ℰ.</text>
+
+  <text class="stage3" x="596" y="386" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Stage i = 4 (4×4 net):</text>
+  <text class="stage3" x="596" y="410" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Reaches (s₃="1", t=4) → ACCEPTS!</text>
+  <text class="stage3" x="596" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">Printer emits "1" ✓</text>
+
+  <text class="stage4" x="596" y="386" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Stage i = 5 (5×5 net):</text>
+  <text class="stage4" x="596" y="410" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Reaches (s₅="01", t=2) → ACCEPTS!</text>
+  <text class="stage4" x="596" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">Every fish (sₖ, t) caught at i = max(k, t).</text>
+
+  <!-- Footer -->
+  <rect x="28" y="494" width="904" height="50" rx="10" fill="#ceead6"/>
+  <text x="480" y="515" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Takeaway: "No matter where the fish hide, each one will be caught when the net is large enough!"</text>
+  <text x="480" y="535" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">Dovetailing proves every Turing-recognizable language has an enumerator (Sipser Theorem 3.21).</text>
+</svg>

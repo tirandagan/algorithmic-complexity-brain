@@ -1,0 +1,29 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+.raw/secrets/
+*.secret
+.brainstein-upgrade.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+
+# Course materials belong to the instructor; keep them local only
+assets/template-brain/.raw/sources/cs601/
+examples/sample-vault/.raw/sources/cs601/
+
+# Personal Obsidian config when the repo root is opened as a vault (the brain vault lives in assets/template-brain)
+/.obsidian/
+
+# Research dossiers and review reports stay private (see ../algorithmic-complexity-brain-private)
+**/.raw/research/R[0-9]-*.md
+**/.raw/research/review-*.md

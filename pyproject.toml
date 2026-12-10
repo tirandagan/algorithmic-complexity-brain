@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algorithmic-complexity-brain"
+version = "0.1.0"
+description = "Algorithmic Complexity Brain Obsidian brain template and script layer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "Tiran Dagan"}]
+dependencies = []
+
+[project.scripts]
+algorithmic-complexity-brain = "algorithmic_complexity_brain.cli:main"
+
+[tool.setuptools]
+packages = ["algorithmic_complexity_brain"]

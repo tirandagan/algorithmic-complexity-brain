@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <style>
+    .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #1d1d1f; }
+    .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; fill: #5f6368; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 700; }
+    .cap { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 15px; font-weight: 700; fill: #1d1d1f; }
+    .e { stroke: #5f6368; stroke-width: 2.2; fill: none; }
+    .s1 { opacity: 0; animation: a1 14s infinite; }
+    .s2 { opacity: 0; animation: a2 14s infinite; }
+    .s3 { opacity: 0; animation: a3 14s infinite; }
+    .s4 { opacity: 0; animation: a4 14s infinite; }
+    @keyframes a1 { 0%,20%{opacity:1} 23%,100%{opacity:0} }
+    @keyframes a2 { 0%,22%{opacity:0} 25%,46%{opacity:1} 49%,100%{opacity:0} }
+    @keyframes a3 { 0%,48%{opacity:0} 51%,70%{opacity:1} 73%,100%{opacity:0} }
+    @keyframes a4 { 0%,72%{opacity:0} 75%,100%{opacity:1} }
+  </style>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="580" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="480" y="42" text-anchor="middle" class="title">L15 Animated Gadget: 3CNFSAT ≤ₚ 3COLOR (6-Node OR Gadget)</text>
+  <text x="480" y="66" text-anchor="middle" class="sub">Clause Cⱼ = (x₁ ∨ ¬x₂ ∨ x₃) with palette T = black (TRUE), F = white (FALSE), B = blue (BASE)</text>
+
+  <!-- Synced Step Caption Banner -->
+  <rect x="32" y="84" width="896" height="38" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.2"/>
+  <text x="480" y="108" text-anchor="middle" class="cap s1">Step 1: all literals WHITE (false). Each uᵣ sees white and T (black): all forced BLUE.</text>
+  <text x="480" y="108" text-anchor="middle" class="cap s2" fill="#d93025">Step 2: v₁ → WHITE, v₂ → BLACK, and v₃ sees black, blue and F (white): no color left!</text>
+  <text x="480" y="108" text-anchor="middle" class="cap s3" fill="#188038">Step 3: set x₃ TRUE (black). Now u₃ sees only black, so u₃ can be WHITE.</text>
+  <text x="480" y="108" text-anchor="middle" class="cap s4" fill="#188038">Final: v₃ sees white (u₃, F) and black (v₂), so it takes BLUE. All 13 edges are proper.</text>
+
+  <!-- Gadget Container -->
+  <rect x="32" y="136" width="896" height="372" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+
+  <!-- Gadget Grey Box highlighting the 6 gadget nodes -->
+  <rect x="200" y="294" width="520" height="194" rx="12" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="216" y="318" class="sub" font-weight="700">6-Node, 13-Edge Clause Gadget</text>
+
+  <!-- Palette Edges & Literal-to-B Edges -->
+  <!-- B at (460, 174), literals at (260, 246), (460, 246), (660, 246) -->
+  <!-- u1(260, 348), u2(460, 348), u3(660, 348) -->
+  <!-- v1(260, 446), v2(460, 446), v3(660, 446) -->
+  <!-- T at (110, 446), F at (810, 446) -->
+  <g class="e">
+    <!-- B to literals -->
+    <line x1="460" y1="174" x2="260" y2="246"/>
+    <line x1="460" y1="174" x2="460" y2="246"/>
+    <line x1="460" y1="174" x2="660" y2="246"/>
+    <!-- Literals to u1,u2,u3 -->
+    <line x1="260" y1="246" x2="260" y2="348"/>
+    <line x1="460" y1="246" x2="460" y2="348"/>
+    <line x1="660" y1="246" x2="660" y2="348"/>
+    <!-- T to u1, u2, u3 -->
+    <line x1="110" y1="446" x2="260" y2="348"/>
+    <line x1="110" y1="446" x2="460" y2="348"/>
+    <line x1="110" y1="446" x2="660" y2="348"/>
+    <!-- u_r to v_r -->
+    <line x1="260" y1="348" x2="260" y2="446"/>
+    <line x1="460" y1="348" x2="460" y2="446"/>
+    <line x1="660" y1="348" x2="660" y2="446"/>
+    <!-- Bottom chain T - v1 - v2 - v3 - F -->
+    <line x1="110" y1="446" x2="260" y2="446"/>
+    <line x1="260" y1="446" x2="460" y2="446"/>
+    <line x1="460" y1="446" x2="660" y2="446"/>
+    <line x1="660" y1="446" x2="810" y2="446"/>
+  </g>
+
+  <!-- Fixed Palette Nodes: B, T, F -->
+  <circle cx="460" cy="174" r="22" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="460" y="180" text-anchor="middle" class="mono" fill="#ffffff">B</text>
+  <text x="506" y="179" class="sub">base (blue)</text>
+
+  <circle cx="110" cy="446" r="24" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="110" y="452" text-anchor="middle" class="mono" fill="#ffffff">T</text>
+  <text x="110" y="488" text-anchor="middle" class="sub" font-weight="700">TRUE (black)</text>
+
+  <circle cx="810" cy="446" r="24" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/>
+  <text x="810" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">F</text>
+  <text x="810" y="488" text-anchor="middle" class="sub" font-weight="700">FALSE (white)</text>
+
+  <!-- STAGE 1: All literals white, u1,u2,u3 forced blue, v1..v3 pending -->
+  <g class="s1">
+    <circle cx="260" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₁</text>
+    <circle cx="460" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="460" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">¬x₂</text>
+    <circle cx="660" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="660" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₃</text>
+
+    <circle cx="260" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="260" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₁</text>
+    <circle cx="460" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₂</text>
+    <circle cx="660" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="660" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₃</text>
+
+    <circle cx="260" cy="446" r="20" fill="#d9d6cf" stroke="#5f6368" stroke-width="2"/><text x="260" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₁</text>
+    <circle cx="460" cy="446" r="20" fill="#d9d6cf" stroke="#5f6368" stroke-width="2"/><text x="460" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₂</text>
+    <circle cx="660" cy="446" r="20" fill="#d9d6cf" stroke="#5f6368" stroke-width="2"/><text x="660" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₃</text>
+  </g>
+
+  <!-- STAGE 2: Contradiction at v3! -->
+  <g class="s2">
+    <circle cx="260" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₁</text>
+    <circle cx="460" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="460" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">¬x₂</text>
+    <circle cx="660" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="660" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₃</text>
+
+    <circle cx="260" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="260" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₁</text>
+    <circle cx="460" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₂</text>
+    <circle cx="660" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="660" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₃</text>
+
+    <circle cx="260" cy="446" r="20" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₁</text>
+    <circle cx="460" cy="446" r="20" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="452" text-anchor="middle" class="mono" fill="#ffffff">v₂</text>
+    <circle cx="660" cy="446" r="24" fill="#d93025" stroke="#1d1d1f" stroke-width="3"/><text x="660" y="452" text-anchor="middle" class="mono" fill="#ffffff">✗!</text>
+    <rect x="698" y="376" width="212" height="34" rx="8" fill="#fad2cf" stroke="#d93025"/>
+    <text x="804" y="398" text-anchor="middle" class="mono" font-size="14" fill="#d93025">No valid color for v₃!</text>
+  </g>
+
+  <!-- STAGE 3: x3 flipped to BLACK (TRUE) -> u3 unlocked to WHITE -->
+  <g class="s3">
+    <circle cx="260" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₁</text>
+    <circle cx="460" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="460" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">¬x₂</text>
+    <circle cx="660" cy="246" r="24" fill="#1d1d1f" stroke="#188038" stroke-width="3.5"/><text x="660" y="252" text-anchor="middle" class="mono" fill="#ffffff">x₃</text>
+
+    <circle cx="260" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="260" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₁</text>
+    <circle cx="460" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₂</text>
+    <circle cx="660" cy="348" r="22" fill="#ffffff" stroke="#188038" stroke-width="3.5"/><text x="660" y="354" text-anchor="middle" class="mono" fill="#188038">u₃</text>
+
+    <circle cx="260" cy="446" r="20" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₁</text>
+    <circle cx="460" cy="446" r="20" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="452" text-anchor="middle" class="mono" fill="#ffffff">v₂</text>
+    <circle cx="660" cy="446" r="20" fill="#d9d6cf" stroke="#188038" stroke-width="2.5"/><text x="660" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₃?</text>
+  </g>
+
+  <!-- STAGE 4: Complete valid 3-coloring (pause) -->
+  <g class="s4">
+    <circle cx="260" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">x₁</text>
+    <circle cx="460" cy="246" r="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="460" y="252" text-anchor="middle" class="mono" fill="#1d1d1f">¬x₂</text>
+    <circle cx="660" cy="246" r="24" fill="#1d1d1f" stroke="#188038" stroke-width="3.5"/><text x="660" y="252" text-anchor="middle" class="mono" fill="#ffffff">x₃</text>
+
+    <circle cx="260" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="260" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₁</text>
+    <circle cx="460" cy="348" r="20" fill="#1a73e8" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="354" text-anchor="middle" class="mono" fill="#ffffff">u₂</text>
+    <circle cx="660" cy="348" r="20" fill="#ffffff" stroke="#188038" stroke-width="3"/><text x="660" y="354" text-anchor="middle" class="mono" fill="#1d1d1f">u₃</text>
+
+    <circle cx="260" cy="446" r="20" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.5"/><text x="260" y="452" text-anchor="middle" class="mono" fill="#1d1d1f">v₁</text>
+    <circle cx="460" cy="446" r="20" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="2"/><text x="460" y="452" text-anchor="middle" class="mono" fill="#ffffff">v₂</text>
+    <circle cx="660" cy="446" r="22" fill="#1a73e8" stroke="#188038" stroke-width="3.5"/><text x="660" y="452" text-anchor="middle" class="mono" fill="#ffffff">v₃</text>
+    <rect x="698" y="366" width="212" height="36" rx="8" fill="#ceead6" stroke="#188038"/>
+    <text x="804" y="389" text-anchor="middle" class="mono" font-size="14" fill="#188038">✓ VALID 3-COLORING</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="32" y="524" width="896" height="38" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.2"/>
+  <text x="480" y="548" text-anchor="middle" class="cap">Takeaway: the gadget is 3-colorable iff at least one literal of Cⱼ is colored T (black).</text>
+</svg>

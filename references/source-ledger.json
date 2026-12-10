@@ -1,0 +1,2637 @@
+{
+  "version": 1,
+  "status": "researched",
+  "domain": "Theory of computation and computational complexity at the PhD core-course level, following Stevens CS 601 Algorithmic Complexity (Fall 2026, instructor Sandeep Bhatt) and Michael Sipser's Introduction to the Theory of Computation (3rd edition): finite automata, nondeterminism, regular expressions and Kleene's theorem, the pumping lemma and DFA minimization; context-free grammars, Chomsky normal form, pushdown automata, the CFG-PDA equivalence and the CFL pumping lemma; Turing machines and their variants, the Church-Turing thesis, recognizable versus decidable languages, diagonalization and the halting problem; undecidability by reduction, mapping reducibility, Rice's theorem, the recursion theorem, the computation-history method, linear bounded automata and the Post Correspondence Problem; time complexity, P, NP, the Cook-Levin theorem and NP-completeness reductions; approximation algorithms for NP-hard optimization problems; and space complexity, Savitch's theorem, PSPACE-completeness, TQBF, formula games and generalized geography; taught through story-driven notes, illustrations, animated infographics, visual concept maps and interactive labs, grounded in Sipser and the original primary-source papers",
+  "refresh_cadence": "evergreen for primary-source papers, textbooks and theorems (they do not change); each term for the course syllabus, lecture slides and problem sets; annually for the status of open problems (P vs NP, approximation hardness frontiers) and for live web resources and the companion app",
+  "rules": {
+    "researched_requires": [
+      "at least two captured sources for fast-moving or high-stakes domains",
+      "at least one official/primary source for lower-risk domains",
+      "retrieved dates, refresh_due dates, source_type, confidence, and claim coverage",
+      "no placeholder/example URLs"
+    ],
+    "accepted_primary_types": [
+      "official",
+      "primary",
+      "vendor",
+      "regulator",
+      "government",
+      "standards",
+      "standards-body",
+      "authority",
+      "api-docs"
+    ]
+  },
+  "sources": [
+    {
+      "id": "mcculloch-pitts-1943",
+      "title": "McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. The Bulletin of Mathematical Biophysics, 5(4), 115-133.",
+      "url": "https://doi.org/10.1007/BF02478259",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Warren S. McCulloch and Walter Pitts published 'A logical calculus of the ideas immanent in nervous activity' in The Bulletin of Mathematical Biophysics in 1943.",
+        "Their nerve-net model of all-or-none threshold neurons with discrete time delays provided the earliest mathematical abstraction that led to finite automata theory."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "kleene-1951-rand",
+      "title": "Kleene, S. C. (1951). Representation of Events in Nerve Nets and Finite Automata. Project RAND Research Memorandum RM-704 (December 15, 1951).",
+      "url": "https://www.rand.org/pubs/research_memoranda/RM704.html",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Stephen C. Kleene first formulated regular events and their equivalence to McCulloch-Pitts nerve nets and finite automata in RAND Research Memorandum RM-704, dated December 15, 1951 (102 pages, based on August 1951 research)."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "huffman-1954",
+      "title": "Huffman, D. A. (1954). The synthesis of sequential switching circuits. Journal of the Franklin Institute, 257(3-4), 161-190, 275-303.",
+      "url": "https://doi.org/10.1016/0016-0032(54)90574-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "David A. Huffman (1954) analyzed sequential switching circuits using state flow tables and introduced early techniques for merging equivalent internal states."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "mealy-1955",
+      "title": "Mealy, G. H. (1955). A method for synthesizing sequential circuits. The Bell System Technical Journal, 34(5), 1045-1079.",
+      "url": "https://doi.org/10.1002/j.1538-7305.1955.tb03788.x",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "George H. Mealy (1955) formalized transition-output finite-state sequential machines (Mealy machines) and state-reduction methods in The Bell System Technical Journal."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "kleene-1956",
+      "title": "Kleene, S. C. (1956). Representation of events in nerve nets and finite automata. In C. E. Shannon & J. McCarthy (Eds.), Automata Studies (Annals of Mathematics Studies, No. 34, pp. 3-41). Princeton University Press.",
+      "url": "https://doi.org/10.1515/9781400882618-002",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Kleene's 1956 chapter in Automata Studies (edited by Claude Shannon and John McCarthy) proved Kleene's theorem: regular events (describable by regular expressions) are precisely the events representable by finite automata.",
+        "Kleene introduced the algebraic operations union, concatenation, and iteration (leading to the Kleene star) to characterize finite-automaton behavior."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "moore-1956",
+      "title": "Moore, E. F. (1956). Gedanken-experiments on sequential machines. In C. E. Shannon & J. McCarthy (Eds.), Automata Studies (Annals of Mathematics Studies, No. 34, pp. 129-153). Princeton University Press.",
+      "url": "https://doi.org/10.1515/9781400882618-006",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Edward F. Moore (1956) studied finite-state machines from a black-box experimental perspective, introducing Moore machines, state distinguishability, and partition-based state minimization."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "nerode-1958",
+      "title": "Nerode, A. (1958). Linear automaton transformations. Proceedings of the American Mathematical Society, 9(4), 541-544.",
+      "url": "https://doi.org/10.1090/S0002-9939-1958-0135681-9",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Anil Nerode published 'Linear automaton transformations' in Proceedings of the American Mathematical Society (Vol. 9, No. 4, pp. 541-544, 1958).",
+        "Nerode introduced the right-invariant equivalence relation characterization of finite-automaton realizability that forms half of the Myhill-Nerode theorem."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "rabin-scott-1959",
+      "title": "Rabin, M. O., & Scott, D. (1959). Finite automata and their decision problems. IBM Journal of Research and Development, 3(2), 114-125.",
+      "url": "https://doi.org/10.1147/rd.32.0114",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Michael O. Rabin and Dana Scott introduced nondeterministic finite automata (NFAs) and proved their equivalence to DFAs via the subset construction with a 2^n state upper bound.",
+        "Presented Myhill's 1957 congruence-relation characterization (Theorem 1) and Nerode's 1958 right-invariant equivalence characterization (Theorem 2) of regular languages.",
+        "Established the repeated-state / pumping argument for finite automata (Lemma 8) and proved decidability of emptiness, finiteness, and equivalence for finite automata.",
+        "Established decidability of emptiness (E_DFA), finiteness, and equivalence (EQ_DFA) for finite automata, as well as equivalence of two-way read-only finite automata with regular languages.",
+        "Honored with the 1976 ACM A.M. Turing Award.",
+        "Rabin and Scott's 1959 analysis of two-way finite automata and their decision problems directly inspired John Myhill (1960) to define Linear Bounded Automata with tape-rewriting capabilities."
+      ],
+      "used_by": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "mcnaughton-yamada-1960",
+      "title": "McNaughton, R., & Yamada, H. (1960). Regular expressions and state graphs for automata. IRE Transactions on Electronic Computers, EC-9(1), 39-47.",
+      "url": "https://doi.org/10.1109/TEC.1960.5221603",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Robert McNaughton and Hisao Yamada (1960) gave direct constructive algorithms converting regular expressions to state graphs and state graphs to regular expressions via path-induction recurrences."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "bar-hillel-perles-shamir-1961",
+      "title": "Bar-Hillel, Y., Perles, M., & Shamir, E. (1961). On formal properties of simple phrase structure grammars. Zeitschrift fur Phonetik, Sprachwissenschaft und Kommunikationsforschung, 14, 143-172.",
+      "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Yehoshua Bar-Hillel, Micha Perles, and Eli Shamir (1961) formulated the pumping lemma for context-free grammars, popularizing the 'pumping lemma' methodology across formal language theory.",
+        "Introduced the Bar-Hillel Lemma (the Pumping Lemma for context-free languages) and proved non-context-freeness of languages such as {a^n b^n c^n}.",
+        "Proved closure of CFLs under union, concatenation, Kleene star, and intersection with regular languages, as well as non-closure under intersection and complement.",
+        "Established decidability of emptiness and finiteness for CFGs alongside undecidability of CFG disjointness and equivalence.",
+        "Proved that universality (ALL_CFG), equivalence (EQ_CFG), disjointness, and ambiguity of context-free grammars are undecidable."
+      ],
+      "used_by": [
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "id": "brzozowski-mccluskey-1963",
+      "title": "Brzozowski, J. A., & McCluskey, E. J. (1963). Signal flow graph techniques for sequential circuit state diagrams. IEEE Transactions on Electronic Computers, EC-12(2), 67-76.",
+      "url": "https://doi.org/10.1109/PGEC.1963.263416",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Janusz A. Brzozowski and Edward J. McCluskey (1963) introduced the state-elimination technique on regular-expression-labeled state graphs, the direct ancestor of Sipser's GNFA conversion algorithm."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "brzozowski-1964",
+      "title": "Brzozowski, J. A. (1964). Derivatives of regular expressions. Journal of the ACM, 11(4), 481-494.",
+      "url": "https://doi.org/10.1145/321239.321249",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Janusz A. Brzozowski (1964) introduced derivatives of regular expressions, providing a direct algebraic construction from regular expressions (including extended REs with intersection and complement) to deterministic finite automata."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "thompson-1968",
+      "title": "Thompson, K. (1968). Programming techniques: Regular expression search algorithm. Communications of the ACM, 11(6), 419-422.",
+      "url": "https://doi.org/10.1145/363347.363387",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Ken Thompson (June 1968) published an algorithm compiling regular expressions into linear-size NFAs (via IBM 7094 machine code) and simulating all active NFA states simultaneously in O(|R| * |w|) worst-case time."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "hopcroft-1971",
+      "title": "Hopcroft, J. E. (1971). An n log n algorithm for minimizing states in a finite automaton. In Z. Kohavi & A. Paz (Eds.), Theory of Machines and Computations (pp. 189-196). Academic Press.",
+      "url": "https://doi.org/10.1016/B978-0-12-417750-5.50022-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "John E. Hopcroft (1971, initially Stanford CS Technical Report STAN-CS-71-190) proved that DFA state minimization can be performed in O(|Sigma| * n log n) worst-case time by always refining partitions using the smaller half of split blocks."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "meyer-fischer-1971",
+      "title": "Meyer, A. R., & Fischer, M. J. (1971). Economy of description by automata, grammars, and formal systems. Proceedings of the 12th Annual IEEE Symposium on Switching and Automata Theory (SWAT 1971), 188-191.",
+      "url": "https://doi.org/10.1109/SWAT.1971.11",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Albert R. Meyer and Michael J. Fischer (1971) proved that the 2^n exponential state blowup in converting an n-state NFA to an equivalent DFA is tight even over a binary alphabet."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "moore-1971",
+      "title": "Moore, F. R. (1971). On the bounds for state-set size in the proofs of equivalence between deterministic, nondeterministic, and two-way finite automata. IEEE Transactions on Computers, C-20(10), 1211-1214.",
+      "url": "https://doi.org/10.1109/T-C.1971.223108",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Frank R. Moore (1971) independently established tight exponential state-complexity lower bounds (2^n) for determinizing n-state nondeterministic finite automata."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "aho-corasick-1975",
+      "title": "Aho, A. V., & Corasick, M. J. (1975). Efficient string matching: An aid to bibliographic search. Communications of the ACM, 18(6), 333-340.",
+      "url": "https://doi.org/10.1145/360825.360855",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Alfred V. Aho and Margaret J. Corasick (1975) showed how to compile a finite dictionary of pattern strings into a finite-state pattern-matching automaton that locates all occurrences in linear time O(n + m + z)."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "ehrenfeucht-zeiger-1976",
+      "title": "Ehrenfeucht, A., & Zeiger, H. P. (1976). Complexity measures for regular expressions. Journal of Computer and System Sciences, 12(2), 134-146.",
+      "url": "https://doi.org/10.1016/S0022-0000(76)80034-7",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Andrzej Ehrenfeucht and H. Paul Zeiger (1976, originally STOC 1974) proved that converting an n-state DFA to an equivalent regular expression can incur an unavoidable exponential blowup in expression size."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "jaffe-1978",
+      "title": "Jaffe, J. M. (1978). A necessary and sufficient pumping lemma for regular languages. ACM SIGACT News, 10(2), 48-49.",
+      "url": "https://doi.org/10.1145/990524.990528",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Jeffrey M. Jaffe (1978) formulated a strengthened pumping lemma that is both necessary and sufficient for regularity, overcoming the insufficiency of the standard pumping lemma."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "gruber-holzer-2008",
+      "title": "Gruber, H., & Holzer, M. (2008). Finite automata, digraph connectivity, and regular expression size. In Automata, Languages and Programming (ICALP 2008, LNCS Vol. 5126, pp. 39-50). Springer.",
+      "url": "https://doi.org/10.1007/978-3-540-70583-3_4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Hermann Gruber and Markus Holzer (2008) proved an unavoidable 2^Omega(n) exponential size blowup when converting n-state DFAs to regular expressions even over a binary alphabet."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "vazquez-de-parga-garcia-lopez-2013",
+      "title": "Vazquez-de-Parga, M., Garcia, P., & Lopez, D. (2013). A polynomial double reversal minimization algorithm for deterministic finite automata. Theoretical Computer Science, 487, 17-22.",
+      "url": "https://doi.org/10.1016/j.tcs.2013.03.005",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Documents and analyzes Brzozowski's double-reversal DFA minimization algorithm (reverse, determinize, reverse, determinize) and relates its algebraic structure to polynomial-time minimization."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "brzozowski-tamm-2014",
+      "title": "Brzozowski, J., & Tamm, H. (2014). Theory of atomata. Theoretical Computer Science, 539, 13-27.",
+      "url": "https://doi.org/10.1016/j.tcs.2014.04.016",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Janusz Brzozowski and Hellis Tamm (2014) characterize the structural foundations underlying Brzozowski's 1962/1963 double-reversal minimization algorithm via atoms of regular languages."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "sipser-2012-itoc3",
+      "title": "Michael Sipser (2012). Introduction to the Theory of Computation, 3rd edition. Cengage Learning.",
+      "url": "https://math.mit.edu/~sipser/book.html",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Standard CS 601 textbook defining DFAs (Definition 1.5), regular languages (Definition 1.16), regular operations (Definition 1.23), union closure (Theorem 1.25), NFAs (Definition 1.37), NFA-DFA equivalence (Theorem 1.39), regular expressions (Definition 1.52), Kleene's theorem (Theorem 1.54), GNFAs (Definition 1.64, Claim 1.65), the Pumping Lemma (Theorem 1.70), and Myhill-Nerode (Problems 1.51-1.52).",
+        "Primary course textbook providing Chapter 2 definitions and theorems (Def. 2.2, Def. 2.8, Thm. 2.9, Def. 2.13, Thm. 2.20, Lemmas 2.21 and 2.27, Claims 2.30 and 2.31, Thm. 2.34, Def. 2.39, Thm. 2.42) and Chapter 7 CYK membership (Thm. 7.16).",
+        "Primary CS 601 course textbook; Chapter 7 provides Definitions 7.1-7.34 and Theorems 7.8, 7.11, 7.14-7.16, 7.20, 7.24-7.25, 7.31-7.32, 7.35-7.37, 7.44, 7.46, 7.55, and 7.56.",
+        "Defines SPACE(f(n)), NSPACE(f(n)), PSPACE, and PSPACE-completeness in Chapter 8 (Definitions 8.1, 8.2, 8.6, 8.8).",
+        "Proves Savitch's Theorem (Theorem 8.5), TQBF PSPACE-completeness (Theorem 8.9), FORMULA-GAME PSPACE-completeness (Theorem 8.11), Generalized Geography PSPACE-completeness (Theorem 8.14), and NL = coNL (Theorem 8.27).",
+        "Course textbook providing Definition 3.3 (TM), Definitions 3.5–3.6, Theorems 3.13, 3.16, 3.21, Theorems 4.1–4.8, 4.11, 4.17, 4.22, Corollaries 4.18, 4.23, Theorems 5.1–5.3, Definitions 5.17, 5.20, Theorems 5.22, 5.28, 5.30, and Corollaries 5.23, 5.29.",
+        "Primary CS 601 textbook defining computation histories (Def. 5.5), LBAs (Def. 5.6, Lemma 5.8, Theorems 5.9-5.10), ALL_CFG (Theorem 5.13), PCP (Theorem 5.15), computable functions and mapping reductions (Defs. 5.17, 5.20), and the Recursion Theorem (Lemma 6.1, Theorems 6.2, 6.3, 6.5, 6.7, 6.8)."
+      ],
+      "used_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "acm-turing-scott-1976",
+      "title": "Association for Computing Machinery (1976). Dana S. Scott — A.M. Turing Award Laureate Citation (shared with Michael O. Rabin).",
+      "url": "https://amturing.acm.org/award_winners/scott_1193622.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Michael O. Rabin and Dana S. Scott jointly received the 1976 ACM A.M. Turing Award for their 1959 paper 'Finite Automata and Their Decision Problems' introducing nondeterministic machines."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "acm-turing-thompson-1983",
+      "title": "Association for Computing Machinery (1983). Kenneth Lane Thompson — A.M. Turing Award Laureate Citation (shared with Dennis M. Ritchie).",
+      "url": "https://amturing.acm.org/award_winners/thompson_4588371.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Ken Thompson jointly received the 1983 ACM A.M. Turing Award with Dennis Ritchie for developing generic operating systems theory and implementing the UNIX operating system.",
+        "Ken Thompson received the 1983 ACM A.M. Turing Award (jointly with Dennis Ritchie) for the development of generic operating systems theory and specifically for the implementation of the UNIX operating system."
+      ],
+      "used_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "id": "acm-turing-hopcroft-1986",
+      "title": "Association for Computing Machinery (1986). John E. Hopcroft — A.M. Turing Award Laureate Citation (shared with Robert E. Tarjan).",
+      "url": "https://amturing.acm.org/award_winners/hopcroft_1053917.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "John E. Hopcroft jointly received the 1986 ACM A.M. Turing Award with Robert E. Tarjan for fundamental achievements in the design and analysis of algorithms and data structures."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "mactutor-kleene",
+      "title": "O'Connor, J. J., & Robertson, E. F. (MacTutor History of Mathematics). Stephen Cole Kleene (1909-1994) Biography. University of St Andrews.",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kleene/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Stephen Cole Kleene earned his PhD at Princeton University in 1934 under Alonzo Church, spent most of his career at the University of Wisconsin-Madison, founded recursion theory alongside Church and Turing, and received the National Medal of Science in 1990.",
+        "Biographical record of Stephen Cole Kleene (student of Alonzo Church at Princeton) and his foundational contributions to recursion theory, regular expressions, and Kleene's Recursion Theorem."
+      ],
+      "used_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "id": "cox-2007",
+      "title": "Cox, R. (2007). Regular Expression Matching Can Be Simple And Fast (but is slow in Java, Perl, PHP, Python, Ruby, ...).",
+      "url": "https://swtch.com/~rsc/regexp/regexp1.html",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Contrasts Ken Thompson's O(|R| * |w|) NFA state-set simulation against exponential-time backtracking regex engines (Perl, Python, PHP, Java) and motivated Google's RE2 regular expression engine."
+      ],
+      "used_by": [
+        "R1"
+      ]
+    },
+    {
+      "id": "chomsky-1956-three-models",
+      "title": "Noam Chomsky (1956). Three models for the description of language. IRE Transactions on Information Theory, 2(3), 113-124.",
+      "url": "https://doi.org/10.1109/TIT.1956.1056813",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that finite-state grammars cannot model unbounded nested dependencies in natural languages such as English.",
+        "Introduced phrase-structure grammars as a strictly more expressive formalism than finite-state models."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "chomsky-1959-formal-properties",
+      "title": "Noam Chomsky (1959). On certain formal properties of grammars. Information and Control, 2(2), 137-167.",
+      "url": "https://doi.org/10.1016/S0019-9958(59)90362-6",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Codified the four-level Chomsky hierarchy of Type 0, Type 1, Type 2 (context-free), and Type 3 (regular) grammars.",
+        "Proved that every epsilon-free context-free grammar can be transformed into Chomsky Normal Form."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "naur-1960-algol60",
+      "title": "Peter Naur, Ed. (1960). Report on the Algorithmic Language ALGOL 60. Communications of the ACM, 3(5), 299-314.",
+      "url": "https://doi.org/10.1145/367236.367262",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Defined the syntax of ALGOL 60 using Peter Naur's refinement of John Backus's formal metalanguage (Backus-Naur Form).",
+        "Popularized formal context-free grammar specifications in programming language design and compiler construction."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "naur-1963-revised-algol60",
+      "title": "Peter Naur, Ed. (1963). Revised Report on the Algorithmic Language ALGOL 60. Communications of the ACM, 6(1), 1-17.",
+      "url": "https://doi.org/10.1145/366193.366201",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Issued the definitive revised formal specification of ALGOL 60 following the 1962 Rome committee meeting.",
+        "Resolved early syntactic ambiguities in the original 1960 ALGOL 60 BNF report, including the dangling-else issue."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "knuth-1964-bnf",
+      "title": "Donald E. Knuth (1964). Backus Normal Form vs. Backus Naur Form. Communications of the ACM, 7(12), 735-736.",
+      "url": "https://doi.org/10.1145/355588.365140",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proposed renaming BNF from 'Backus Normal Form' to 'Backus-Naur Form' to credit Peter Naur's refinements for ALGOL 60.",
+        "Pointed out that BNF is a general syntax metalanguage rather than a canonical mathematical normal form like CNF."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "oettinger-1961-pushdown",
+      "title": "Anthony G. Oettinger (1961). Automatic syntactic analysis and the pushdown store. In R. Jakobson (Ed.), Structure of Language and its Mathematical Aspects (Proceedings of Symposia in Applied Mathematics, Vol. 12, pp. 104-129). American Mathematical Society.",
+      "url": "https://doi.org/10.1090/psapm/012",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced the pushdown store (LIFO stack) automaton model for automatic syntactic parsing of nested grammatical structures.",
+        "Connected pushdown-store computation to parenthesis-free Polish notation and automated syntactic analysis."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "schutzenberger-1963-pda",
+      "title": "M. P. Schutzenberger (1963). On context-free languages and push-down automata. Information and Control, 6(3), 246-264.",
+      "url": "https://doi.org/10.1016/S0019-9958(63)90306-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Formally established the equivalence between context-free languages and languages recognized by nondeterministic pushdown automata.",
+        "Developed an algebraic treatment of pushdown automata and context-free languages."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "evey-1963-pushdown",
+      "title": "R. James Evey (1963). Application of pushdown-store machines. Proceedings of the November 12-14, 1963, Fall Joint Computer Conference (AFIPS '63 Fall), 215-227.",
+      "url": "https://doi.org/10.1145/1463822.1463848",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently proved the equivalence between context-free grammars and pushdown-store automata.",
+        "Demonstrated practical applications of pushdown-store machines to syntactic analysis."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "chomsky-schutzenberger-1963",
+      "title": "Noam Chomsky and M. P. Schutzenberger (1963). The algebraic theory of context-free languages. In Computer Programming and Formal Systems (Studies in Logic and the Foundations of Mathematics, Vol. 35, pp. 118-161). North-Holland.",
+      "url": "https://doi.org/10.1016/S0049-237X(08)72023-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved the Chomsky-Schutzenberger representation theorem expressing every context-free language as a homomorphic image of the intersection of a Dyck language with a regular language.",
+        "Connected context-free grammars to formal power series and algebraic equations."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "cantor-1962-ambiguity",
+      "title": "David G. Cantor (1962). On the ambiguity problem of Backus systems. Journal of the ACM, 9(4), 477-479.",
+      "url": "https://doi.org/10.1145/321138.321145",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the ambiguity problem for context-free grammars (Backus systems) is undecidable via reduction from the Post Correspondence Problem."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "floyd-1962-ambiguity",
+      "title": "Robert W. Floyd (1962). On ambiguity in phrase structure languages. Communications of the ACM, 5(10), 526-534.",
+      "url": "https://doi.org/10.1145/368959.368993",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently proved that deciding whether an arbitrary context-free grammar is ambiguous is undecidable."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "parikh-1966-cfl",
+      "title": "Rohit J. Parikh (1966). On context-free languages. Journal of the ACM, 13(4), 570-581.",
+      "url": "https://doi.org/10.1145/321356.321364",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved the existence of inherently ambiguous context-free languages, such as {a^i b^j c^k : i = j or j = k}.",
+        "Proved Parikh's Theorem: the letter-count image (Parikh image) of every context-free language is a semilinear set, matching some regular language."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "ogden-1968-lemma",
+      "title": "William Ogden (1968). A helpful result for proving inherent ambiguity. Mathematical Systems Theory, 2(3), 191-194.",
+      "url": "https://doi.org/10.1007/BF01694004",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced Ogden's Lemma, generalizing the CFL Pumping Lemma to user-selected distinguished positions in a string.",
+        "Provided a strictly stronger tool for proving non-context-freeness and inherent ambiguity of context-free languages."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "kasami-1965-cyk",
+      "title": "Tadao Kasami (1965/1966). An efficient recognition and syntax-analysis algorithm for context-free languages. Air Force Cambridge Research Laboratories Report AFCRL-65-758 / UIUC Coordinated Science Laboratory Report R-257.",
+      "url": "https://hdl.handle.net/2142/74304",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently discovered the O(n^3) bottom-up dynamic programming algorithm (CYK) for recognizing and parsing context-free languages in Chomsky Normal Form."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "younger-1967-cyk",
+      "title": "Daniel H. Younger (1967). Recognition and parsing of context-free languages in time n^3. Information and Control, 10(2), 189-208.",
+      "url": "https://doi.org/10.1016/S0019-9958(67)80007-X",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently formulated and proved correctness and O(n^3) worst-case time complexity of the CYK tabular recognition and parsing algorithm for CNF grammars.",
+        "Proved that every context-free language can be recognized and parsed in O(n^3) time via bottom-up dynamic programming on Chomsky Normal Form grammars (CYK algorithm)."
+      ],
+      "used_by": [
+        "R2",
+        "R5"
+      ]
+    },
+    {
+      "id": "kasami-torii-1969",
+      "title": "Tadao Kasami and Koji Torii (1969). A syntax-analysis procedure for unambiguous context-free grammars. Journal of the ACM, 16(3), 423-431.",
+      "url": "https://doi.org/10.1145/321526.321531",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Improved CYK-style parsing to O(n^2) time for unambiguous context-free grammars."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "valiant-1975-cfg",
+      "title": "Leslie G. Valiant (1975). General context-free recognition in less than cubic time. Journal of Computer and System Sciences, 10(2), 308-315.",
+      "url": "https://doi.org/10.1016/S0022-0000(75)80046-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Reduced general context-free language recognition to Boolean matrix multiplication, breaking the O(n^3) CYK barrier to O(n^omega)."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "greibach-1965-gnf",
+      "title": "Sheila A. Greibach (1965). A new normal-form theorem for context-free phrase structure grammars. Journal of the ACM, 12(1), 42-52.",
+      "url": "https://doi.org/10.1145/321250.321254",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that every epsilon-free context-free language is generated by a grammar in Greibach Normal Form (A -> a B_1 ... B_k).",
+        "Showed that Greibach Normal Form yields real-time single-state pushdown automata without epsilon-input transitions."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "ginsburg-rice-1962",
+      "title": "Seymour Ginsburg and H. Gordon Rice (1962). Two families of languages related to ALGOL. Journal of the ACM, 9(3), 350-371.",
+      "url": "https://doi.org/10.1145/321127.321132",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved the mathematical equivalence between ALGOL-like BNF syntax definitions and Chomsky's context-free languages."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "ginsburg-spanier-1964",
+      "title": "Seymour Ginsburg and Edwin H. Spanier (1964). Bounded ALGOL-like languages. Transactions of the American Mathematical Society, 113(2), 333-368.",
+      "url": "https://doi.org/10.2307/1994067",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Characterized bounded context-free languages and developed algebraic closure and decision results for CFLs."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "ginsburg-greibach-1966",
+      "title": "Seymour Ginsburg and Sheila A. Greibach (1966). Deterministic context free languages. Information and Control, 9(6), 620-648.",
+      "url": "https://doi.org/10.1016/S0019-9958(66)80019-0",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Established the foundational theory of deterministic pushdown automata (DPDAs) and deterministic context-free languages (DCFLs).",
+        "Proved that every DCFL is unambiguous, that DCFLs are closed under complement and intersection with regular languages, and that DCFL is a proper subset of CFL."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "ginsburg-1966-book",
+      "title": "Seymour Ginsburg (1966). The Mathematical Theory of Context-Free Languages. New York: McGraw-Hill.",
+      "url": "https://archive.org/details/mathematicaltheo00gins",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Published the first comprehensive textbook monograph synthesizing the mathematical theory of CFGs, PDAs, ambiguity, closure properties, and decision problems."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "knuth-1965-lr",
+      "title": "Donald E. Knuth (1965). On the translation of languages from left to right. Information and Control, 8(6), 607-639.",
+      "url": "https://doi.org/10.1016/S0019-9958(65)90426-2",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced LR(k) grammars and linear-time deterministic shift-reduce parsing.",
+        "Proved that the class of LR(k) languages (and LR(1) languages) coincides exactly with the deterministic context-free languages (DCFLs)."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "senizergues-2001-dpda",
+      "title": "Geraud Senizergues (2001). L(A)=L(B)? Decidability results from complete formal systems. Theoretical Computer Science, 251(1-2), 1-166.",
+      "url": "https://doi.org/10.1016/S0304-3975(00)00285-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the language equivalence problem for deterministic pushdown automata (DPDAs) is decidable, resolving a decades-old open problem."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "acm-turing-backus",
+      "title": "ACM A.M. Turing Award (1977). John Backus Citation and Profile.",
+      "url": "https://amturing.acm.org/award_winners/backus_0703524.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents John Backus's 1977 ACM Turing Award for FORTRAN and seminal formal procedures for programming language specification (BNF)."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "acm-turing-cocke",
+      "title": "ACM A.M. Turing Award (1987). John Cocke Citation and Profile.",
+      "url": "https://amturing.acm.org/award_winners/cocke_2083115.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents John Cocke's 1987 ACM Turing Award for compiler design and theory (including his independent discovery of the CYK algorithm) and RISC architecture."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "acm-turing-naur",
+      "title": "ACM A.M. Turing Award (2005). Peter Naur Citation and Profile.",
+      "url": "https://amturing.acm.org/award_winners/naur_1024454.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents Peter Naur's 2005 ACM Turing Award for programming language design, editing the ALGOL 60 report, and co-developing Backus-Naur Form (BNF)."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "mactutor-panini",
+      "title": "J. J. O'Connor and E. F. Robertson. Panini Biography. MacTutor History of Mathematics Archive, University of St Andrews.",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Panini/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents Panini's formal generative rule system for Sanskrit grammar (Astadhyayi, c. 5th-4th century BCE) as a historical precursor to formal language theory."
+      ],
+      "used_by": [
+        "R2"
+      ]
+    },
+    {
+      "id": "turing-1936-computable-numbers",
+      "title": "Turing, A. M. (1936–1937). On Computable Numbers, with an Application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42(1), 230–265.",
+      "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Submitted May 28, 1936 and read November 12, 1936 to the London Mathematical Society.",
+        "Introduced the Turing machine model of effective computation and the universal computing machine (Section 6: 'It is possible to invent a single machine which can be used to compute any computable sequence.').",
+        "Proved the unsolvability of the circle-free/printing decision problem via diagonalization and used it to settle Hilbert and Ackermann's Entscheidungsproblem negatively."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "turing-1937-correction",
+      "title": "Turing, A. M. (1938 [1937]). On Computable Numbers, with an Application to the Entscheidungsproblem. A Correction. Proceedings of the London Mathematical Society, s2-43(6), 544–546.",
+      "url": "https://doi.org/10.1112/plms/s2-43.6.544",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Published a technical correction to the proof details of Turing's 1936 paper in the Proceedings of the London Mathematical Society."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "turing-1937-lambda-definability",
+      "title": "Turing, A. M. (1937). Computability and λ-Definability. The Journal of Symbolic Logic, 2(4), 153–163.",
+      "url": "https://doi.org/10.2307/2268280",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved formally that the class of Turing-computable functions coincides with Alonzo Church's class of λ-definable functions, establishing the formal equivalence underpinning the Church–Turing thesis."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "church-1936-unsolvable-problem",
+      "title": "Church, A. (1936). An Unsolvable Problem of Elementary Number Theory. American Journal of Mathematics, 58(2), 345–363.",
+      "url": "https://doi.org/10.2307/2371045",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proposed identifying effectively calculable functions with λ-definable (equivalently general recursive) functions and exhibited the first published undecidable decision problem.",
+        "Follows Church's April 1935 announcement to the American Mathematical Society."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "church-1936-entscheidungsproblem",
+      "title": "Church, A. (1936). A Note on the Entscheidungsproblem. The Journal of Symbolic Logic, 1(1), 40–41.",
+      "url": "https://doi.org/10.2307/2269326",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the Entscheidungsproblem for first-order predicate logic is unsolvable, independently of and slightly prior to Turing's 1936 paper."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "post-1936-finite-combinatory",
+      "title": "Post, E. L. (1936). Finite Combinatory Processes—Formulation 1. The Journal of Symbolic Logic, 1(3), 103–105.",
+      "url": "https://doi.org/10.2307/2269031",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently proposed a machine-like symbol-manipulation model of computation ('Formulation 1') consisting of a worker moving left/right across boxes and marking/erasing symbols."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "post-1943-combinatorial-decision",
+      "title": "Post, E. L. (1943). Formal Reductions of the General Combinatorial Decision Problem. American Journal of Mathematics, 65(2), 197–215.",
+      "url": "https://doi.org/10.2307/2371809",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced Post canonical systems and normal/tag systems (FIFO string-rewriting mechanisms) as general models of combinatorial computation."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "post-1944-recursively-enumerable",
+      "title": "Post, E. L. (1944). Recursively Enumerable Sets of Positive Integers and Their Decision Problems. Bulletin of the American Mathematical Society, 50(5), 284–316.",
+      "url": "https://doi.org/10.1090/S0002-9904-1944-08111-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Popularized the enumerator ('list generator') view of recursively enumerable (Turing-recognizable) sets.",
+        "Formalized many-one reducibility (mapping reducibility, ≤_m) and Turing reducibility (≤_T) and posed Post's Problem."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "hilbert-1902-mathematical-problems",
+      "title": "Hilbert, D. (1902 [1900]). Mathematical Problems (trans. Mary Frances Winston Newson). Bulletin of the American Mathematical Society, 8(10), 437–479.",
+      "url": "https://doi.org/10.1090/S0002-9904-1902-00923-3",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "English translation of Hilbert's August 8, 1900 Paris International Congress of Mathematicians address presenting 23 published problems (10 spoken orally).",
+        "Contains the verbatim statement of Hilbert's Tenth Problem asking for a finite-operation process to decide solvability of Diophantine equations in rational integers."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "hilbert-ackermann-1928-logik",
+      "title": "Hilbert, D., & Ackermann, W. (1928). Grundzüge der theoretischen Logik. Berlin: Julius Springer.",
+      "url": "https://doi.org/10.1007/978-3-662-41928-1",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Formally posed the Entscheidungsproblem (Decision Problem) for first-order predicate logic as the main problem of mathematical logic."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "godel-1931-incompleteness",
+      "title": "Gödel, K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. Monatshefte für Mathematik und Physik, 38, 173–198.",
+      "url": "https://doi.org/10.1007/bf01700692",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved the First and Second Incompleteness Theorems: any consistent, effectively axiomatized formal system expressing elementary arithmetic is incomplete and cannot prove its own consistency.",
+        "Introduced Gödel numbering to encode syntactic objects as integers.",
+        "Kurt Godel proved the First Incompleteness Theorem in 1931 by constructing a self-referential true-but-unprovable arithmetic sentence.",
+        "Provided the diagonalization self-reference precursor later abstracted into Kleene's Recursion Theorem."
+      ],
+      "used_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "cantor-1891-diagonal",
+      "title": "Cantor, G. (1891). Ueber eine elementare Frage der Mannigfaltigkeitslehre. Jahresbericht der Deutschen Mathematiker-Vereinigung, 1, 75–78.",
+      "url": "http://eudml.org/doc/144383",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced the diagonalization argument and proved Cantor's Theorem that |S| < |P(S)| for every set S, establishing uncountability of infinite binary sequences."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "davis-putnam-robinson-1961-exponential",
+      "title": "Davis, M., Putnam, H., & Robinson, J. (1961). The Decision Problem for Exponential Diophantine Equations. Annals of Mathematics, 74(3), 425–436.",
+      "url": "https://doi.org/10.2307/1970289",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that every recursively enumerable set is exponential Diophantine and that exponential Diophantine solvability is undecidable, reducing Hilbert's Tenth Problem to showing exponentiation is Diophantine.",
+        "Proved that every recursively enumerable set is exponential Diophantine, reducing Hilbert's Tenth Problem to Julia Robinson's hypothesis on Diophantine relations of exponential growth."
+      ],
+      "used_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "matiyasevich-1970",
+      "title": "Matiyasevich, Yu. V. (1970). Диофантовость перечислимых множеств [Enumerable sets are Diophantine]. Doklady Akademii Nauk SSSR, 191(2), 279–282 (English trans.: Soviet Math. Doklady, 11, 354–358).",
+      "url": "https://www.mathnet.ru/eng/dan35274",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Constructed a Diophantine relation of exponential growth using Fibonacci numbers, completing the MRDP Theorem and proving Hilbert's Tenth Problem is undecidable.",
+        "Yuri Matiyasevich constructed a Diophantine relation of exponential growth using Fibonacci numbers in 1970, completing the MRDP theorem and proving Hilbert's Tenth Problem undecidable."
+      ],
+      "used_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "rice-1953-classes-re-sets",
+      "title": "Rice, H. G. (1953). Classes of Recursively Enumerable Sets and Their Decision Problems. Transactions of the American Mathematical Society, 74(2), 358–366.",
+      "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved Rice's Theorem: every nontrivial semantic (extensional) property of the recursively enumerable languages recognized by Turing machines is undecidable.",
+        "Henry Gordon Rice proved in 1953 that every nontrivial semantic property of recursively enumerable (Turing-recognizable) sets is undecidable."
+      ],
+      "used_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "minsky-1961-tag-turing",
+      "title": "Minsky, M. L. (1961). Recursive Unsolvability of Post's Problem of 'Tag' and Other Topics in Theory of Turing Machines. Annals of Mathematics, 74(3), 437–455.",
+      "url": "https://doi.org/10.2307/1970290",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that restricted-memory models including 2-counter (hence 2-stack) machines and Post's FIFO tag systems can simulate arbitrary Turing machines and have undecidable halting problems."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "hartmanis-stearns-1965-complexity",
+      "title": "Hartmanis, J., & Stearns, R. E. (1965). On the Computational Complexity of Algorithms. Transactions of the American Mathematical Society, 117, 285–306.",
+      "url": "https://doi.org/10.1090/S0002-9947-1965-0170805-7",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Established time-complexity analysis of Turing machines, including the quadratic O(t^2(n)) single-tape simulation of multitape Turing machines.",
+        "Honored with the 1993 ACM A.M. Turing Award.",
+        "Formally founded computational complexity theory by defining Turing machine time complexity classes.",
+        "Proved the linear speedup theorem, time hierarchy results, and quadratic simulation bounds between Turing machine variants."
+      ],
+      "used_by": [
+        "R3",
+        "R5"
+      ]
+    },
+    {
+      "id": "hennie-stearns-1966-two-tape",
+      "title": "Hennie, F. C., & Stearns, R. E. (1966). Two-Tape Simulation of Multitape Turing Machines. Journal of the ACM, 13(4), 533–546.",
+      "url": "https://doi.org/10.1145/321356.321362",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that any k-tape Turing machine running in time t(n) can be simulated by a 2-tape Turing machine in O(t(n) log t(n)) time.",
+        "Proved that every t(n)-time multitape Turing machine can be simulated by a two-tape Turing machine in O(t(n) log t(n)) time."
+      ],
+      "used_by": [
+        "R3",
+        "R5"
+      ]
+    },
+    {
+      "id": "bernstein-vazirani-1997-quantum",
+      "title": "Bernstein, E., & Vazirani, U. (1997). Quantum Complexity Theory. SIAM Journal on Computing, 26(5), 1411–1473.",
+      "url": "https://doi.org/10.1137/S0097539796300921",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Formalized quantum Turing machines and showed they compute the same class of decidable and recognizable languages as classical Turing machines (preserving the computability-level Church–Turing thesis)."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "wilkes-renwick-1949-edsac",
+      "title": "Wilkes, M. V., & Renwick, W. (1949). The EDSAC—an electronic calculating machine. Journal of Scientific Instruments, 26(12), 385–391.",
+      "url": "https://doi.org/10.1088/0950-7671/26/12/301",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Documented the Cambridge EDSAC stored-program computer and its ultrasonic mercury delay-line memory, which stored bits as cycling FIFO acoustic pulses (the historical motivation for PS3-1 Problem 3)."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "sep-church-turing-thesis",
+      "title": "Copeland, B. J. (2020). The Church-Turing Thesis. Stanford Encyclopedia of Philosophy.",
+      "url": "https://plato.stanford.edu/entries/church-turing/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents the historical development of the Church–Turing thesis across Church (1936), Turing (1936), Post (1936), and Kleene's (1952) naming of 'Church's thesis' and 'Turing's thesis'.",
+        "Distinguishes the computability-level Church–Turing thesis from physical/complexity-theoretic variants."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "sep-turing-machines",
+      "title": "De Mol, L. (2018). Turing Machines. Stanford Encyclopedia of Philosophy.",
+      "url": "https://plato.stanford.edu/entries/turing-machine/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Details the origins of Turing's 1936 machine in Max Newman's 1935 Cambridge lectures and Martin Davis's (1958) formalization and naming of the halting problem."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "mactutor-alan-turing",
+      "title": "O'Connor, J. J., & Robertson, E. F. Alan Mathison Turing. MacTutor History of Mathematics Archive, University of St Andrews.",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Biographical and chronological verification of Alan Turing's fellowship at King's College, Cambridge, his 1936 paper, and his subsequent PhD study under Alonzo Church at Princeton."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "mactutor-georg-cantor",
+      "title": "O'Connor, J. J., & Robertson, E. F. Georg Ferdinand Ludwig Philipp Cantor. MacTutor History of Mathematics Archive, University of St Andrews.",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Biographical verification of Cantor's 1874 uncountability proof of the reals, Leopold Kronecker's opposition to completed infinities, and Cantor's 1891 diagonal proof."
+      ],
+      "used_by": [
+        "R3"
+      ]
+    },
+    {
+      "id": "kleene-1938-ordinal-notations",
+      "title": "Kleene, S. C. (1938). On Notation for Ordinal Numbers. The Journal of Symbolic Logic, 3(4), 150-155.",
+      "url": "https://doi.org/10.2307/2267778",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Stephen Cole Kleene first proved the Second Recursion Theorem in this 1938 paper while constructing notations for constructive ordinals (Kleene's O).",
+        "Established that effective transfinite recursion up to the Church-Kleene ordinal relies on a program operating on its own index."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "von-neumann-burks-1966-self-reproducing",
+      "title": "von Neumann, J. & Burks, A. W. (ed.) (1966). Theory of Self-Reproducing Automata. University of Illinois Press.",
+      "url": "https://archive.org/details/theoryofselfrepr00vonn_0",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "John von Neumann (building on his 1948 Hixon Symposium lecture, published 1951) designed a self-reproducing universal constructor by separating active construction machinery from a passive description tape used both as interpreted instructions and copied data.",
+        "Arthur W. Burks edited and completed von Neumann's unfinished manuscripts posthumously for publication by University of Illinois Press in 1966."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "quine-1962-paradox",
+      "title": "Quine, W. V. (1962). Paradox. Scientific American, 206(4), 84-96.",
+      "url": "https://doi.org/10.1038/scientificamerican0462-84",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Willard Van Orman Quine popularized indirect self-reference without indexicals ('this') via quotation in his April 1962 Scientific American essay 'Paradox'.",
+        "Quine's quotation-preceded-by-itself device inspired Douglas Hofstadter (1979) to coin the term 'quine' for self-reproducing programs."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "bratley-millo-1972-quines",
+      "title": "Bratley, P. & Millo, J. (1972). Computer recreations: Self-reproducing programs. Software: Practice and Experience, 2(4), 397-400.",
+      "url": "https://doi.org/10.1002/spe.4380020411",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Paul Bratley and Jean Millo published an early classic study of practical self-reproducing programs (quines) in real programming languages in 1972."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "thompson-1984-trusting-trust",
+      "title": "Thompson, K. (1984). Reflections on Trusting Trust. Communications of the ACM, 27(8), 761-763.",
+      "url": "https://doi.org/10.1145/358198.358210",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Ken Thompson's 1983 ACM Turing Award lecture demonstrated a self-reproducing C compiler Trojan that persists across clean source rebuilds without leaving malicious lines in the compiler source code.",
+        "Contains Thompson's verbatim conclusion: 'The moral is obvious. You can't trust code that you did not totally create yourself. (Especially code from companies that employ people like me.)'"
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "cohen-1987-computer-viruses",
+      "title": "Cohen, F. (1987). Computer Viruses: Theory and Experiments. Computers & Security, 6(1), 22-35.",
+      "url": "https://doi.org/10.1016/0167-4048(87)90122-2",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Fred Cohen (following his 1983-1984 experiments and 1984 conference paper) formally defined computer viruses and proved that perfect algorithmic detection of computer viruses is undecidable."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "adleman-1990-virus-theory",
+      "title": "Adleman, L. M. (1990). An Abstract Theory of Computer Viruses. Advances in Cryptology - CRYPTO '88, LNCS 403, 354-374.",
+      "url": "https://doi.org/10.1007/0-387-34799-2_28",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Leonard M. Adleman (who suggested the term 'computer virus' to his PhD student Fred Cohen) formalized computer viruses in terms of partial recursive functions and Kleene's Recursion Theorem.",
+        "Proved fundamental undecidability and arithmetic-hierarchy bounds on virus detection."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "wheeler-2005-ddc",
+      "title": "Wheeler, D. A. (2005). Countering Trusting Trust through Diverse Double-Compiling. Proceedings of the 21st Annual Computer Security Applications Conference (ACSAC '05), 28-40.",
+      "url": "https://doi.org/10.1109/CSAC.2005.17",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "David A. Wheeler introduced Diverse Double-Compiling (DDC) as a practical technique to detect and break Ken Thompson's self-reproducing compiler Trojan using an independent trusted compiler."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "post-1946-correspondence",
+      "title": "Post, E. L. (1946). A Variant of a Recursively Unsolvable Problem. Bulletin of the American Mathematical Society, 52(4), 264-268.",
+      "url": "https://doi.org/10.1090/S0002-9904-1946-08555-9",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Emil L. Post introduced the Post Correspondence Problem (PCP) over a binary alphabet in 1946 and proved it recursively unsolvable by reducing from Post's normal systems."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "landweber-1963-type1",
+      "title": "Landweber, P. S. (1963). Three Theorems on Phrase Structure Grammars of Type 1. Information and Control, 6(2), 131-136.",
+      "url": "https://doi.org/10.1016/s0019-9958(63)90169-4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Peter S. Landweber proved in 1963 that every language accepted by a deterministic Linear Bounded Automaton (Myhill's 1960 model) is a Type-1 (context-sensitive) language."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "kuroda-1964-lba",
+      "title": "Kuroda, S.-Y. (1964). Classes of Languages and Linear-Bounded Automata. Information and Control, 7(2), 207-223.",
+      "url": "https://doi.org/10.1016/S0019-9958(64)90120-2",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Sige-Yuki Kuroda proved in 1964 that nondeterministic Linear Bounded Automata accept precisely the class of context-sensitive languages.",
+        "Formulated the two classic LBA problems: whether DLBA = NLBA (still open) and whether NLBA is closed under complement (later resolved affirmatively by Immerman and Szelepcsenyi)."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "davis-1973-hilbert-tenth",
+      "title": "Davis, M. (1973). Hilbert's Tenth Problem is Unsolvable. The American Mathematical Monthly, 80(3), 233-269.",
+      "url": "https://doi.org/10.2307/2318447",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Expository and historical proof of the MRDP theorem confirming Matiyasevich's 1970 breakthrough resolving Hilbert's Tenth Problem."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "ehrenfeucht-karhumaki-rozenberg-1982-pcp2",
+      "title": "Ehrenfeucht, A., Karhumaki, J., & Rozenberg, G. (1982). The (generalized) Post correspondence problem with lists consisting of two words is decidable. Theoretical Computer Science, 21(2), 119-144.",
+      "url": "https://doi.org/10.1016/0304-3975(89)90080-7",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the Post Correspondence Problem restricted to instances of size k = 2 dominoes is decidable."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "immerman-1988-nspace",
+      "title": "Immerman, N. (1988). Nondeterministic Space is Closed under Complementation. SIAM Journal on Computing, 17(5), 935-938.",
+      "url": "https://doi.org/10.1137/0217058",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Neil Immerman independently proved NSPACE(s(n)) = coNSPACE(s(n)) for s(n) >= log n via inductive counting, resolving Kuroda's second LBA problem (context-sensitive languages are closed under complement).",
+        "Independently proves NSPACE(f(n)) = coNSPACE(f(n)) for f(n) >= log n (and hence NL = coNL) via inductive counting; co-recipient of the 1995 Godel Prize."
+      ],
+      "used_by": [
+        "R4",
+        "R6"
+      ]
+    },
+    {
+      "id": "szelepcsenyi-1988-forced-enum",
+      "title": "Szelepcsenyi, R. (1988). The Method of Forced Enumeration for Nondeterministic Automata. Acta Informatica, 26(3), 279-284.",
+      "url": "https://doi.org/10.1007/BF00299636",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Robert Szelepcsenyi independently proved that nondeterministic LBAs and context-sensitive languages are closed under complementation (announced 1987, journal publication 1988).",
+        "Independently proves closure of nondeterministic space classes (NL = coNL and context-sensitive languages) under complementation; co-recipient of the 1995 Godel Prize."
+      ],
+      "used_by": [
+        "R4",
+        "R6"
+      ]
+    },
+    {
+      "id": "neary-2015-pcp5",
+      "title": "Neary, T. (2015). Undecidability in Binary Tag Systems and the Post Correspondence Problem for Five Pairs of Words. STACS 2015, LIPIcs Vol. 30, 649-661.",
+      "url": "https://doi.org/10.4230/LIPIcs.STACS.2015.649",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the Post Correspondence Problem is undecidable for just 5 pairs of words (dominoes), leaving only k = 3 and k = 4 open."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "sipser-2020-mit-ocw-18404j",
+      "title": "Sipser, M. (2020). 18.404J Theory of Computation, Fall 2020. MIT OpenCourseWare.",
+      "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Direct source cited on L11 Slides 8-10 for the Fixed-Point Theorem and the computability-based proof of Godel's First Incompleteness Theorem with explicit true-but-unprovable sentence phi_U.",
+        "Direct source for the black-background Computation History Method slide sequence used in L12 Slides 6-38."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "eatcs-godel-prize-1995",
+      "title": "EATCS (1995). 1995 Godel Prize Citation: Neil Immerman and Robert Szelepcsenyi. European Association for Theoretical Computer Science.",
+      "url": "https://eatcs.org/index.php/godel-prize?id=383",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Neil Immerman and Robert Szelepcsenyi jointly won the 1995 Godel Prize for proving that nondeterministic space classes (including NLBA / context-sensitive languages) are closed under complementation."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "sep-godel-incompleteness",
+      "title": "Raatikainen, P. (2022). Godel's Incompleteness Theorems. Stanford Encyclopedia of Philosophy.",
+      "url": "https://plato.stanford.edu/entries/godel-incompleteness/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Authoritative reference on Godel's 1931 First Incompleteness Theorem, the diagonalization lemma, soundness vs. consistency/omega-consistency, and Rosser's 1936 refinement."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "sep-recursive-functions",
+      "title": "Dean, W. (2020). Recursive Functions. Stanford Encyclopedia of Philosophy.",
+      "url": "https://plato.stanford.edu/entries/recursive-functions/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Authoritative reference on Kleene's Second Recursion Theorem, fixed-point formulations, and Rice's Theorem in classical recursion theory."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "mactutor-post",
+      "title": "O'Connor, J. J. & Robertson, E. F. Emil Leon Post. MacTutor History of Mathematics Archive, University of St Andrews.",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Post/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Biographical record of Polish-born American logician Emil Leon Post (City College of New York) and his foundational work on Post canonical/normal systems, computability, and the 1946 Post Correspondence Problem."
+      ],
+      "used_by": [
+        "R4"
+      ]
+    },
+    {
+      "id": "edmonds-1965",
+      "title": "Edmonds, J. (1965). Paths, trees, and flowers. Canadian Journal of Mathematics, 17, 449-467.",
+      "url": "https://doi.org/10.4153/CJM-1965-045-4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced the blossom algorithm for polynomial-time maximum matching in general (non-bipartite) graphs.",
+        "Advocated algebraic (polynomial) running-time bounds as the mathematical criterion for a 'good' (tractable) algorithm, co-founding the Cobham-Edmonds thesis."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "knuth-1976-big-omicron",
+      "title": "Knuth, D. E. (1976). Big Omicron and Big Omega and Big Theta. ACM SIGACT News, 8(2), 18-24.",
+      "url": "https://doi.org/10.1145/1008328.1008329",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Standardized the asymptotic notations Omega and Theta alongside Big-O for theoretical computer science.",
+        "Documented the historical origin of Big-O notation in Paul Bachmann (1894) and Edmund Landau (1909) from the German word Ordnung."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "cook-1971",
+      "title": "Cook, S. A. (1971). The complexity of theorem-proving procedures. Proceedings of the 3rd Annual ACM Symposium on Theory of Computing (STOC '71), 151-158.",
+      "url": "https://doi.org/10.1145/800157.805047",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced polynomial-time Turing reducibility and proved the first NP-completeness theorem (Cook-Levin theorem) for Boolean satisfiability / DNF tautologies and 3SAT.",
+        "Established the computational framework for the P versus NP question."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "karp-1972",
+      "title": "Karp, R. M. (1972). Reducibility among combinatorial problems. In R. E. Miller & J. W. Thatcher (Eds.), Complexity of Computer Computations (pp. 85-103). Plenum Press.",
+      "url": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced polynomial-time mapping reducibility (Karp reductions) and proved 21 classical combinatorial problems NP-complete.",
+        "Demonstrated NP-completeness of CLIQUE, VERTEX COVER, SET COVER, 3COLOR (chromatic number), DIRECTED/UNDIRECTED HAMILTONIAN CYCLE, 3SAT, SUBSET-SUM (knapsack), and PARTITION.",
+        "Establishes NP-completeness of 21 fundamental combinatorial problems including Vertex Cover, Set Cover, 0-1 Integer Programming, Chromatic Number, and Hamiltonian Cycle.",
+        "Introduces polynomial-time reducibility chains from 3-SAT that underpin the L16 reduction tree."
+      ],
+      "used_by": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "levin-1973",
+      "title": "Levin, L. A. (1973). Universal sequential search problems (Universal'nye zadachi perebora). Problemy Peredachi Informatsii, 9(3), 115-116.",
+      "url": "https://www.mathnet.ru/eng/ppi914",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently formulated universal search problems (the Soviet counterpart to NP-completeness) and proved six search problems including satisfiability and tiling are universal."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "stockmeyer-1973",
+      "title": "Stockmeyer, L. J. (1973). Planar 3-colorability is polynomial complete. ACM SIGACT News, 5(3), 19-25.",
+      "url": "https://doi.org/10.1145/1008293.1008294",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that graph 3-coloring remains NP-complete even when restricted to planar graphs."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "pratt-1975",
+      "title": "Pratt, V. R. (1975). Every prime has a succinct certificate. SIAM Journal on Computing, 4(3), 214-220.",
+      "url": "https://doi.org/10.1137/0204018",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that PRIMES is in NP by constructing polynomial-size recursive primality certificates, placing PRIMES in NP intersect coNP."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "ladner-1975",
+      "title": "Ladner, R. E. (1975). On the structure of polynomial time reducibility. Journal of the ACM, 22(1), 155-171.",
+      "url": "https://doi.org/10.1145/321864.321877",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that if P != NP, then there exist NP-intermediate languages in NP \\ P that are not NP-complete."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "schaefer-1978-r5",
+      "title": "Schaefer, T. J. (1978). The complexity of satisfiability problems. Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC '78), 216-226.",
+      "url": "https://doi.org/10.1145/800133.804350",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved Schaefer's Dichotomy Theorem classifying every generalized Boolean satisfiability problem as either in P (including 2SAT, Horn-SAT, and affine linear-mod-2 equations) or NP-complete (including 3SAT and NAE-3SAT)."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "aspvall-plass-tarjan-1979",
+      "title": "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979). A linear-time algorithm for testing the truth of certain quantified boolean formulas. Information Processing Letters, 8(3), 121-123.",
+      "url": "https://doi.org/10.1016/0020-0190(79)90002-4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Gave a linear-time algorithm for 2CNFSAT (2SAT) using strongly connected components of the implication graph."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "garey-johnson-1979",
+      "title": "Garey, M. R., & Johnson, D. S. (1979). Computers and Intractability: A Guide to the Theory of NP-Completeness. W. H. Freeman and Company.",
+      "url": "https://dl.acm.org/doi/book/10.5555/578533",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Authored the first comprehensive textbook and compendium cataloging over 300 NP-complete problems.",
+        "Standardized core terminology including NP-completeness, NP-hardness, pseudo-polynomial time, and strong NP-completeness."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "trakhtenbrot-1984",
+      "title": "Trakhtenbrot, B. A. (1984). A survey of Russian approaches to perebor (brute-force searches) algorithms. Annals of the History of Computing, 6(4), 384-400.",
+      "url": "https://doi.org/10.1109/MAHC.1984.10036",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Documented the Soviet research tradition on perebor (brute-force search) and brought Leonid Levin's 1973 theorem to broad Western recognition."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "sipser-1992-history",
+      "title": "Sipser, M. (1992). The history and status of the P versus NP question. Proceedings of the 24th Annual ACM Symposium on Theory of Computing (STOC '92), 603-618.",
+      "url": "https://doi.org/10.1145/129712.129771",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Published the widely cited English translation of Kurt Godel's March 20, 1956 letter to John von Neumann anticipating the P versus NP problem.",
+        "Reviewed the historical development of complexity theory from Godel, Cobham, and Edmonds through Cook, Levin, and Karp."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "kaye-2000-minesweeper",
+      "title": "Kaye, R. (2000). Minesweeper is NP-complete. The Mathematical Intelligencer, 22(2), 9-15.",
+      "url": "https://doi.org/10.1007/BF03025367",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proved that the Minesweeper consistency problem is NP-complete via wire and logic-gate board gadgets (referenced on L15 Slides 5-6)."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "agrawal-kayal-saxena-2004",
+      "title": "Agrawal, M., Kayal, N., & Saxena, N. (2004). PRIMES is in P. Annals of Mathematics, 160(2), 781-793.",
+      "url": "https://doi.org/10.4007/annals.2004.160.781",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Presented the first unconditional deterministic polynomial-time algorithm for primality testing, proving PRIMES is in P (and hence COMPOSITES is in P)."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "fortnow-2009",
+      "title": "Fortnow, L. (2009). The status of the P versus NP problem. Communications of the ACM, 52(9), 78-86.",
+      "url": "https://doi.org/10.1145/1562164.1562186",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Surveyed the open status of P versus NP, the practical consequences of a resolution, and the three major proof barriers (relativization, natural proofs, and algebrization)."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "clay-p-vs-np",
+      "title": "Cook, S. A. (2000). The P versus NP Problem (Official Problem Description). Clay Mathematics Institute.",
+      "url": "https://www.claymath.org/millennium-problems/p-vs-np/",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Established P versus NP as one of the seven $1,000,000 Millennium Prize Problems in 2000 with an official problem statement authored by Stephen Cook."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "acm-turing-cook-1982",
+      "title": "Association for Computing Machinery (1982). Stephen A. Cook — A.M. Turing Award Laureate.",
+      "url": "https://amturing.acm.org/award_winners/cook_n991950.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Stephen A. Cook received the 1982 ACM A.M. Turing Award for his contributions to the theory of computational complexity, including NP-completeness."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "acm-turing-karp-1985",
+      "title": "Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award Laureate.",
+      "url": "https://amturing.acm.org/award_winners/karp_3256708.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Richard M. Karp received the 1985 ACM A.M. Turing Award for his contributions to the theory of algorithms, polynomial-time efficiency, and the theory of NP-completeness."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "acm-turing-hartmanis-1993",
+      "title": "Association for Computing Machinery (1993). Juris Hartmanis — A.M. Turing Award Laureate.",
+      "url": "https://amturing.acm.org/award_winners/hartmanis_1059260.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Juris Hartmanis jointly received the 1993 ACM A.M. Turing Award with Richard E. Stearns for their seminal 1965 paper establishing computational complexity theory."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "acm-turing-stearns-1993",
+      "title": "Association for Computing Machinery (1993). Richard E. Stearns — A.M. Turing Award Laureate.",
+      "url": "https://amturing.acm.org/award_winners/stearns_1081900.cfm",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Richard E. Stearns jointly received the 1993 ACM A.M. Turing Award with Juris Hartmanis for their seminal 1965 paper establishing computational complexity theory."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "sep-computational-complexity",
+      "title": "Dean, W. (2021). Computational Complexity Theory. Stanford Encyclopedia of Philosophy.",
+      "url": "https://plato.stanford.edu/entries/computational-complexity/",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documents Alan Cobham's 1964/1965 paper 'The Intrinsic Computational Difficulty of Functions' (Proceedings of the 1964 International Congress for Logic, Methodology and Philosophy of Science, North-Holland, pp. 24-30), his machine-independent characterization of P via limited recursion on notation, and the Cobham-Edmonds thesis.",
+        "Summarizes the Extended Church-Turing Thesis and the philosophical and mathematical foundations of P, NP, and complexity classes."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "kleinberg-tardos-slides",
+      "title": "Wayne, K., Kleinberg, J., & Tardos, E. (2005). Lecture Slides for Algorithm Design. Princeton University / Pearson.",
+      "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Source of Table 2.1 (L13 Slide 7) and the visual reduction diagrams for INDEPENDENT-SET, VERTEX-COVER, 3COLOR (6-node gadget), DIR-HAM-CYCLE (3k+3 rails), and SUBSET-SUM (dummies 1 & 2, target 4) used in L15."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "waterloo-tsp",
+      "title": "Applegate, D., Bixby, R., Chvatal, V., & Cook, W. (1998-present). Traveling Salesman Problem (USA13509 and Concorde). University of Waterloo.",
+      "url": "https://www.math.uwaterloo.ca/tsp/",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Documented the 1998 optimal branch-and-cut solution of the 13,509-city U.S. Traveling Salesman Problem instance (USA13509) illustrated on L15 Slides 26-27."
+      ],
+      "used_by": [
+        "R5"
+      ]
+    },
+    {
+      "id": "khachiyan-1979",
+      "title": "Leonid G. Khachiyan (1980; orig. Russian 1979). Polynomial algorithms in linear programming. USSR Computational Mathematics and Mathematical Physics, 20(1), 53-72.",
+      "url": "https://doi.org/10.1016/0041-5553(80)90061-0",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that Linear Programming is solvable in polynomial time (LP is in P) via the ellipsoid method, cited on L16 Slide 6."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "appel-haken-1977",
+      "title": "Kenneth Appel and Wolfgang Haken (1977). Every planar map is four colorable. Part I: Discharging. Illinois Journal of Mathematics, 21(3), 429-490.",
+      "url": "https://doi.org/10.1215/ijm/1256049011",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves the Four Color Theorem, establishing that every planar graph is 4-colorable and putting planar vertex coloring within an additive constant of optimal."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "misra-gries-1992",
+      "title": "Jayadev Misra and David Gries (1992). A constructive proof of Vizing's theorem. Information Processing Letters, 41(3), 131-133.",
+      "url": "https://doi.org/10.1016/0020-0190(92)90041-S",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Provides a constructive O(|V||E|) polynomial-time algorithm achieving Vizing's (Delta + 1)-edge-coloring bound, within an additive +1 of the max-degree lower bound."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "hochbaum-1982",
+      "title": "Dorit S. Hochbaum (1982). Approximation algorithms for the set covering and vertex cover problems. SIAM Journal on Computing, 11(3), 555-556.",
+      "url": "https://doi.org/10.1137/0211045",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces LP relaxation and half-threshold rounding for a polynomial-time 2-approximation to Weighted Vertex Cover and f-approximation to Set Cover with element frequency at most f."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "gonzalez-1985",
+      "title": "Teofilo F. Gonzalez (1985). Clustering to minimize the maximum intercluster distance. Theoretical Computer Science, 38, 293-306.",
+      "url": "https://doi.org/10.1016/0304-3975(85)90224-5",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Presents the O(kn) farthest-first traversal 2-approximation algorithm for metric k-clustering (min-max cluster diameter) shown on L16 Slides 21-23.",
+        "Proves that achieving a (2 - epsilon)-approximation for metric k-clustering is NP-hard."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "sahni-gonzalez-1976",
+      "title": "Sartaj Sahni and Teofilo Gonzalez (1976). P-complete approximation problems. Journal of the ACM, 23(3), 555-565.",
+      "url": "https://doi.org/10.1145/321958.321975",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that unless P = NP, general (non-metric) TSP admits no polynomial-time constant-factor approximation algorithm for any constant rho >= 1."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "khot-regev-2008",
+      "title": "Subhash Khot and Oded Regev (2008). Vertex cover might be hard to approximate to within 2 - epsilon. Journal of Computer and System Sciences, 74(3), 545-549.",
+      "url": "https://doi.org/10.1016/j.jcss.2007.06.019",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that under the Unique Games Conjecture, Vertex Cover is hard to approximate within any factor 2 - epsilon for epsilon > 0."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "edmonds-1965b",
+      "title": "Jack Edmonds (1965). Maximum matching and a polyhedron with 0,1-vertices. Journal of Research of the National Bureau of Standards Section B, 69B(1-2), 125-130.",
+      "url": "https://doi.org/10.6028/JRES.069B.013",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Provides the polynomial-time algorithm for minimum-weight perfect matching in general (non-bipartite) graphs required for Christofides' Metric TSP algorithm."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "christofides-1976",
+      "title": "Nicos Christofides (2022; orig. CMU GSIA Tech. Rep. 388, 1976). Worst-case analysis of a new heuristic for the travelling salesman problem. Operations Research Forum, 3, Article 20.",
+      "url": "https://doi.org/10.1007/s43069-021-00101-z",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces the polynomial-time 3/2-approximation algorithm for Metric TSP combining an MST with a minimum-weight perfect matching on its odd-degree vertices.",
+        "Originally circulated as CMU GSIA Technical Report 388 in 1976 and formally published posthumously in Operations Research Forum in 2022."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "karlin-klein-oveis-gharan-2021",
+      "title": "Anna R. Karlin, Nathan Klein, and Shayan Oveis Gharan (2021). A (slightly) improved approximation algorithm for metric TSP. Proceedings of the 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), pp. 32-45.",
+      "url": "https://doi.org/10.1145/3406325.3451009",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Breaks the 45-year 3/2 approximation barrier of Christofides (1976) and Serdyukov (1978) for Metric TSP with a randomized (3/2 - epsilon)-approximation for constant epsilon > 10^-36."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "johnson-1974",
+      "title": "David S. Johnson (1974). Approximation algorithms for combinatorial problems. Journal of Computer and System Sciences, 9(3), 256-278.",
+      "url": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Analyzes greedy Set Cover (proving the H_n bound for unweighted Set Cover), MAX-SAT approximation guarantees (1/2 and 7/8 for 3-CNF), and early approximate graph coloring."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "lovasz-1975",
+      "title": "Laszlo Lovasz (1975). On the ratio of optimal integral and fractional covers. Discrete Mathematics, 13(4), 383-390.",
+      "url": "https://doi.org/10.1016/0012-365X(75)90058-8",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Independently proves the H_d bound (at most H_n) relating the greedy/integral set cover to the fractional LP relaxation optimum."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "chvatal-1979",
+      "title": "Vasek Chvatal (1979). A greedy heuristic for the set-covering problem. Mathematics of Operations Research, 4(3), 233-235.",
+      "url": "https://doi.org/10.1287/moor.4.3.233",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Extends the H_n greedy approximation analysis from unweighted Set Cover to arbitrary positive set weights via the cost-effectiveness charging/pricing argument exercised in PS6-1 Problem 1."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "wigderson-1983",
+      "title": "Avi Wigderson (1983). Improving the performance guarantee for approximate graph coloring. Journal of the ACM, 30(4), 729-735.",
+      "url": "https://doi.org/10.1145/2157.2158",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces the polynomial-time O(sqrt(n))-coloring algorithm for 3-colorable graphs (and O(n^(1 - 1/(k-1))) for k-colorable graphs) by exploiting 2-colorable neighborhoods of high-degree vertices."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "raghavan-thompson-1987",
+      "title": "Prabhakar Raghavan and Clark D. Thompson (1987). Randomized rounding: a technique for provably good algorithms and algorithmic proofs. Combinatorica, 7(4), 365-374.",
+      "url": "https://doi.org/10.1007/BF02579324",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces randomized rounding of LP relaxations, the algorithmic paradigm applied to Weighted Set Cover on L17 Slides 37-41."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "arora-et-al-1998",
+      "title": "Sanjeev Arora, Carsten Lund, Rajeev Motwani, Madhu Sudan, and Mario Szegedy (1998). Proof verification and the hardness of approximation problems. Journal of the ACM, 45(3), 501-555.",
+      "url": "https://doi.org/10.1145/278298.278306",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Establishes the PCP Theorem (NP = PCP(log n, O(1))), proving MAX-3SAT and MAX-SNP-hard problems admit no PTAS unless P = NP."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "feige-1998",
+      "title": "Uriel Feige (1998). A threshold of ln n for approximating set cover. Journal of the ACM, 45(4), 634-652.",
+      "url": "https://doi.org/10.1145/285055.285059",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves Set Cover cannot be approximated within (1 - epsilon) ln n unless NP is contained in DTIME(n^(O(log log n)))."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "hastad-2001",
+      "title": "Johan Hastad (2001). Some optimal inapproximability results. Journal of the ACM, 48(4), 798-859.",
+      "url": "https://doi.org/10.1145/502090.502098",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that approximating MAX-E3SAT (MAX-3CNF) within 7/8 + epsilon is NP-hard for every epsilon > 0, matching the random-assignment bound on L17 Slide 36."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "dinur-steurer-2014",
+      "title": "Irit Dinur and David Steurer (2014). Analytical approach to parallel repetition. Proceedings of the 46th Annual ACM Symposium on Theory of Computing (STOC 2014), pp. 624-633.",
+      "url": "https://doi.org/10.1145/2591796.2591884",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Strengthens Feige (1998) to prove that approximating Set Cover within (1 - epsilon) ln n is NP-hard for every epsilon > 0."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "vazirani-2001",
+      "title": "Vijay V. Vazirani (2001). Approximation Algorithms. Springer-Verlag, Berlin/Heidelberg.",
+      "url": "https://doi.org/10.1007/978-3-662-04565-7",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Standard reference textbook covering Vertex Cover (2-approx via matching and LP rounding), Metric TSP (Double Tree and Christofides), Greedy Set Cover (Chvatal pricing), and LP randomized rounding."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "williamson-shmoys-2011",
+      "title": "David P. Williamson and David B. Shmoys (2011). The Design of Approximation Algorithms. Cambridge University Press.",
+      "url": "https://doi.org/10.1017/CBO9780511921735",
+      "source_type": "authority",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Standard reference textbook detailing Vertex Cover, Gonzalez k-center/k-cluster, Double Tree and Christofides Metric TSP, general TSP inapproximability, MAX-3SAT conditional expectations, and Set Cover randomized rounding."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "savitch-1970",
+      "title": "Walter J. Savitch (1970). Relationships between nondeterministic and deterministic tape complexities. Journal of Computer and System Sciences, 4(2), 177-192.",
+      "url": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves Savitch's Theorem: NSPACE(f(n)) is contained in SPACE(f^2(n)) for space-constructible f(n) >= log n, implying PSPACE = NPSPACE."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "stockmeyer-meyer-1973",
+      "title": "Larry J. Stockmeyer and Albert R. Meyer (1973). Word problems requiring exponential time: preliminary report. Proceedings of the 5th Annual ACM Symposium on Theory of Computing (STOC 1973), pp. 1-9.",
+      "url": "https://doi.org/10.1145/800125.804029",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that TQBF (True Quantified Boolean Formulas) is PSPACE-complete via the universal-quantifier folding construction.",
+        "Proves that regular-expression / NFA universality (ALL_NFA) is PSPACE-complete."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "schaefer-1978-r6",
+      "title": "Thomas J. Schaefer (1978). On the complexity of some two-person perfect-information games. Journal of Computer and System Sciences, 16(2), 185-225.",
+      "url": "https://doi.org/10.1016/0022-0000(78)90045-4",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduces Generalized Geography (GG) and proves it PSPACE-complete by polynomial-time reduction from TQBF / Formula Game."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "lichtenstein-sipser-1980",
+      "title": "David Lichtenstein and Michael Sipser (1980). Go is polynomial-space hard. Journal of the ACM, 27(2), 393-401.",
+      "url": "https://doi.org/10.1145/322186.322201",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves Planar Generalized Geography is PSPACE-complete and uses it to prove generalized n x n Go is PSPACE-hard."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "fraenkel-lichtenstein-1981",
+      "title": "Aviezri S. Fraenkel and David Lichtenstein (1981). Computing a perfect strategy for n x n chess requires time exponential in n. Journal of Combinatorial Theory, Series A, 31(2), 199-214.",
+      "url": "https://doi.org/10.1016/0097-3165(81)90016-9",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Proves that deciding winning positions in generalized n x n chess (without a polynomial move cap) is EXPTIME-complete, contextualizing L19 Slide 4."
+      ],
+      "used_by": [
+        "R6"
+      ]
+    },
+    {
+      "id": "computation-theory-app",
+      "title": "Tiran Dagan (2026). Automata: An Interactive Theory of Computation Course (computation-theory-app). Live app and source.",
+      "url": "https://computation-theory-app.vercel.app",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-06-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Companion app with DFA/NFA, subset construction, minimization, regex, pumping, CFG, CYK, PDA, Turing machine, halting, PCP, SAT and 3SAT-to-CLIQUE labs.",
+        "Topics deep-link as /learn?topic=<id>; source at https://github.com/tirandagan/computation-theory-app."
+      ],
+      "used_by": [
+        "lead"
+      ]
+    },
+    {
+      "id": "stearns-hartmanis-lewis-1965",
+      "title": "Stearns, R. E., Hartmanis, J., & Lewis, P. M. II (1965). Hierarchies of memory limited computations. 6th Annual Symposium on Switching Circuit Theory and Logical Design (SWCT/FOCS 1965), 179-190.",
+      "url": "https://doi.org/10.1109/FOCS.1965.11",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Introduced tape (space) complexity classes for Turing machines and proved a space hierarchy: more space decides strictly more languages."
+      ],
+      "used_by": [
+        "lead",
+        "L18"
+      ]
+    },
+    {
+      "id": "lewis-stearns-hartmanis-1965",
+      "title": "Lewis, P. M. II, Stearns, R. E., & Hartmanis, J. (1965). Memory bounds for recognition of context-free and context-sensitive languages. 6th Annual Symposium on Switching Circuit Theory and Logical Design (SWCT/FOCS 1965), 191-202.",
+      "url": "https://doi.org/10.1109/FOCS.1965.14",
+      "source_type": "primary",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Every context-free language can be recognized by a deterministic Turing machine in O(log^2 n) space."
+      ],
+      "used_by": [
+        "lead",
+        "L18"
+      ]
+    },
+    {
+      "id": "stevens-graduate-academic-integrity",
+      "title": "Stevens Institute of Technology. Graduate Study: Academic Integrity (Graduate Student Code of Academic Integrity).",
+      "url": "https://www.stevens.edu/academics/graduate-study/academic-integrity",
+      "source_type": "official",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-06-10",
+      "evergreen": false,
+      "confidence": "high",
+      "claims": [
+        "Graduate students, and undergraduates in courses at level 600 or higher, are governed by the Graduate Student Code of Academic Integrity rather than the undergraduate Honor System.",
+        "The brain's coaching notes give hint ladders, not solutions, to stay within this code."
+      ],
+      "used_by": [
+        "lead"
+      ]
+    },
+    {
+      "id": "jflap",
+      "title": "JFLAP: Java Formal Languages and Automata Package (Rodger et al.).",
+      "url": "https://www.jflap.org",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": false,
+      "confidence": "medium",
+      "claims": [
+        "Interactive simulator for finite automata, pushdown automata, Turing machines and grammars used widely in automata courses."
+      ],
+      "used_by": [
+        "lead"
+      ]
+    },
+    {
+      "id": "alur-et-al-2015-automata-tutor",
+      "title": "Alur, R., D'Antoni, L., Gulwani, S., Kini, D., & Viswanathan, M. (2015). Automata Tutor and what we learned from building an online teaching tool. Bulletin of the EATCS.",
+      "url": "https://www.cis.upenn.edu/~alur/BEATCS15.pdf",
+      "source_type": "supporting",
+      "retrieved": "2026-12-10",
+      "refresh_due": "2027-12-10",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Automata Tutor auto-grades automaton and regular-expression exercises with feedback and had been used at 14 universities by over 3,000 students."
+      ],
+      "used_by": [
+        "lead"
+      ]
+    }
+  ],
+  "notes": "Merged from six Gemini 4 Neon researcher packs (R1-R6, 2026-12-10). DOIs verified against Crossref on 2026-12-10; four wrong DOIs corrected (Ehrenfeucht-Zeiger 1976, Ehrenfeucht-Karhumaki-Rozenberg 1982, Senizergues 2001, Szelepcsenyi 1988). used_by lists the research clusters citing each source."
+}

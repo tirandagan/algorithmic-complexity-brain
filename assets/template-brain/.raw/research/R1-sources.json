@@ -1,0 +1,371 @@
+[
+  {
+    "id": "mcculloch-pitts-1943",
+    "title": "McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. The Bulletin of Mathematical Biophysics, 5(4), 115-133.",
+    "url": "https://doi.org/10.1007/BF02478259",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Warren S. McCulloch and Walter Pitts published 'A logical calculus of the ideas immanent in nervous activity' in The Bulletin of Mathematical Biophysics in 1943.",
+      "Their nerve-net model of all-or-none threshold neurons with discrete time delays provided the earliest mathematical abstraction that led to finite automata theory."
+    ]
+  },
+  {
+    "id": "kleene-1951-rand",
+    "title": "Kleene, S. C. (1951). Representation of Events in Nerve Nets and Finite Automata. Project RAND Research Memorandum RM-704 (December 15, 1951).",
+    "url": "https://www.rand.org/pubs/research_memoranda/RM704.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Stephen C. Kleene first formulated regular events and their equivalence to McCulloch-Pitts nerve nets and finite automata in RAND Research Memorandum RM-704, dated December 15, 1951 (102 pages, based on August 1951 research)."
+    ]
+  },
+  {
+    "id": "huffman-1954",
+    "title": "Huffman, D. A. (1954). The synthesis of sequential switching circuits. Journal of the Franklin Institute, 257(3-4), 161-190, 275-303.",
+    "url": "https://doi.org/10.1016/0016-0032(54)90574-8",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "David A. Huffman (1954) analyzed sequential switching circuits using state flow tables and introduced early techniques for merging equivalent internal states."
+    ]
+  },
+  {
+    "id": "mealy-1955",
+    "title": "Mealy, G. H. (1955). A method for synthesizing sequential circuits. The Bell System Technical Journal, 34(5), 1045-1079.",
+    "url": "https://doi.org/10.1002/j.1538-7305.1955.tb03788.x",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "George H. Mealy (1955) formalized transition-output finite-state sequential machines (Mealy machines) and state-reduction methods in The Bell System Technical Journal."
+    ]
+  },
+  {
+    "id": "kleene-1956",
+    "title": "Kleene, S. C. (1956). Representation of events in nerve nets and finite automata. In C. E. Shannon & J. McCarthy (Eds.), Automata Studies (Annals of Mathematics Studies, No. 34, pp. 3-41). Princeton University Press.",
+    "url": "https://doi.org/10.1515/9781400882618-002",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Kleene's 1956 chapter in Automata Studies (edited by Claude Shannon and John McCarthy) proved Kleene's theorem: regular events (describable by regular expressions) are precisely the events representable by finite automata.",
+      "Kleene introduced the algebraic operations union, concatenation, and iteration (leading to the Kleene star) to characterize finite-automaton behavior."
+    ]
+  },
+  {
+    "id": "moore-1956",
+    "title": "Moore, E. F. (1956). Gedanken-experiments on sequential machines. In C. E. Shannon & J. McCarthy (Eds.), Automata Studies (Annals of Mathematics Studies, No. 34, pp. 129-153). Princeton University Press.",
+    "url": "https://doi.org/10.1515/9781400882618-006",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Edward F. Moore (1956) studied finite-state machines from a black-box experimental perspective, introducing Moore machines, state distinguishability, and partition-based state minimization."
+    ]
+  },
+  {
+    "id": "nerode-1958",
+    "title": "Nerode, A. (1958). Linear automaton transformations. Proceedings of the American Mathematical Society, 9(4), 541-544.",
+    "url": "https://doi.org/10.1090/S0002-9939-1958-0135681-9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Anil Nerode published 'Linear automaton transformations' in Proceedings of the American Mathematical Society (Vol. 9, No. 4, pp. 541-544, 1958).",
+      "Nerode introduced the right-invariant equivalence relation characterization of finite-automaton realizability that forms half of the Myhill-Nerode theorem."
+    ]
+  },
+  {
+    "id": "rabin-scott-1959",
+    "title": "Rabin, M. O., & Scott, D. (1959). Finite automata and their decision problems. IBM Journal of Research and Development, 3(2), 114-125.",
+    "url": "https://doi.org/10.1147/rd.32.0114",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Michael O. Rabin and Dana Scott introduced nondeterministic finite automata (NFAs) and proved their equivalence to DFAs via the subset construction with a 2^n state upper bound.",
+      "Presented Myhill's 1957 congruence-relation characterization (Theorem 1) and Nerode's 1958 right-invariant equivalence characterization (Theorem 2) of regular languages.",
+      "Established the repeated-state / pumping argument for finite automata (Lemma 8) and proved decidability of emptiness, finiteness, and equivalence for finite automata."
+    ]
+  },
+  {
+    "id": "mcnaughton-yamada-1960",
+    "title": "McNaughton, R., & Yamada, H. (1960). Regular expressions and state graphs for automata. IRE Transactions on Electronic Computers, EC-9(1), 39-47.",
+    "url": "https://doi.org/10.1109/TEC.1960.5221603",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Robert McNaughton and Hisao Yamada (1960) gave direct constructive algorithms converting regular expressions to state graphs and state graphs to regular expressions via path-induction recurrences."
+    ]
+  },
+  {
+    "id": "bar-hillel-perles-shamir-1961",
+    "title": "Bar-Hillel, Y., Perles, M., & Shamir, E. (1961). On formal properties of simple phrase structure grammars. Zeitschrift fur Phonetik, Sprachwissenschaft und Kommunikationsforschung, 14, 143-172.",
+    "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Yehoshua Bar-Hillel, Micha Perles, and Eli Shamir (1961) formulated the pumping lemma for context-free grammars, popularizing the 'pumping lemma' methodology across formal language theory."
+    ]
+  },
+  {
+    "id": "brzozowski-mccluskey-1963",
+    "title": "Brzozowski, J. A., & McCluskey, E. J. (1963). Signal flow graph techniques for sequential circuit state diagrams. IEEE Transactions on Electronic Computers, EC-12(2), 67-76.",
+    "url": "https://doi.org/10.1109/PGEC.1963.263416",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Janusz A. Brzozowski and Edward J. McCluskey (1963) introduced the state-elimination technique on regular-expression-labeled state graphs, the direct ancestor of Sipser's GNFA conversion algorithm."
+    ]
+  },
+  {
+    "id": "brzozowski-1964",
+    "title": "Brzozowski, J. A. (1964). Derivatives of regular expressions. Journal of the ACM, 11(4), 481-494.",
+    "url": "https://doi.org/10.1145/321239.321249",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Janusz A. Brzozowski (1964) introduced derivatives of regular expressions, providing a direct algebraic construction from regular expressions (including extended REs with intersection and complement) to deterministic finite automata."
+    ]
+  },
+  {
+    "id": "thompson-1968",
+    "title": "Thompson, K. (1968). Programming techniques: Regular expression search algorithm. Communications of the ACM, 11(6), 419-422.",
+    "url": "https://doi.org/10.1145/363347.363387",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Ken Thompson (June 1968) published an algorithm compiling regular expressions into linear-size NFAs (via IBM 7094 machine code) and simulating all active NFA states simultaneously in O(|R| * |w|) worst-case time."
+    ]
+  },
+  {
+    "id": "hopcroft-1971",
+    "title": "Hopcroft, J. E. (1971). An n log n algorithm for minimizing states in a finite automaton. In Z. Kohavi & A. Paz (Eds.), Theory of Machines and Computations (pp. 189-196). Academic Press.",
+    "url": "https://doi.org/10.1016/B978-0-12-417750-5.50022-1",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "John E. Hopcroft (1971, initially Stanford CS Technical Report STAN-CS-71-190) proved that DFA state minimization can be performed in O(|Sigma| * n log n) worst-case time by always refining partitions using the smaller half of split blocks."
+    ]
+  },
+  {
+    "id": "meyer-fischer-1971",
+    "title": "Meyer, A. R., & Fischer, M. J. (1971). Economy of description by automata, grammars, and formal systems. Proceedings of the 12th Annual IEEE Symposium on Switching and Automata Theory (SWAT 1971), 188-191.",
+    "url": "https://doi.org/10.1109/SWAT.1971.11",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Albert R. Meyer and Michael J. Fischer (1971) proved that the 2^n exponential state blowup in converting an n-state NFA to an equivalent DFA is tight even over a binary alphabet."
+    ]
+  },
+  {
+    "id": "moore-1971",
+    "title": "Moore, F. R. (1971). On the bounds for state-set size in the proofs of equivalence between deterministic, nondeterministic, and two-way finite automata. IEEE Transactions on Computers, C-20(10), 1211-1214.",
+    "url": "https://doi.org/10.1109/T-C.1971.223108",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Frank R. Moore (1971) independently established tight exponential state-complexity lower bounds (2^n) for determinizing n-state nondeterministic finite automata."
+    ]
+  },
+  {
+    "id": "aho-corasick-1975",
+    "title": "Aho, A. V., & Corasick, M. J. (1975). Efficient string matching: An aid to bibliographic search. Communications of the ACM, 18(6), 333-340.",
+    "url": "https://doi.org/10.1145/360825.360855",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Alfred V. Aho and Margaret J. Corasick (1975) showed how to compile a finite dictionary of pattern strings into a finite-state pattern-matching automaton that locates all occurrences in linear time O(n + m + z)."
+    ]
+  },
+  {
+    "id": "ehrenfeucht-zeiger-1976",
+    "title": "Ehrenfeucht, A., & Zeiger, H. P. (1976). Complexity measures for regular expressions. Journal of Computer and System Sciences, 12(2), 134-146.",
+    "url": "https://doi.org/10.1016/S0022-0000(76)80034-7",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Andrzej Ehrenfeucht and H. Paul Zeiger (1976, originally STOC 1974) proved that converting an n-state DFA to an equivalent regular expression can incur an unavoidable exponential blowup in expression size."
+    ]
+  },
+  {
+    "id": "jaffe-1978",
+    "title": "Jaffe, J. M. (1978). A necessary and sufficient pumping lemma for regular languages. ACM SIGACT News, 10(2), 48-49.",
+    "url": "https://doi.org/10.1145/990524.990528",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Jeffrey M. Jaffe (1978) formulated a strengthened pumping lemma that is both necessary and sufficient for regularity, overcoming the insufficiency of the standard pumping lemma."
+    ]
+  },
+  {
+    "id": "gruber-holzer-2008",
+    "title": "Gruber, H., & Holzer, M. (2008). Finite automata, digraph connectivity, and regular expression size. In Automata, Languages and Programming (ICALP 2008, LNCS Vol. 5126, pp. 39-50). Springer.",
+    "url": "https://doi.org/10.1007/978-3-540-70583-3_4",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Hermann Gruber and Markus Holzer (2008) proved an unavoidable 2^Omega(n) exponential size blowup when converting n-state DFAs to regular expressions even over a binary alphabet."
+    ]
+  },
+  {
+    "id": "vazquez-de-parga-garcia-lopez-2013",
+    "title": "Vazquez-de-Parga, M., Garcia, P., & Lopez, D. (2013). A polynomial double reversal minimization algorithm for deterministic finite automata. Theoretical Computer Science, 487, 17-22.",
+    "url": "https://doi.org/10.1016/j.tcs.2013.03.005",
+    "source_type": "supporting",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Documents and analyzes Brzozowski's double-reversal DFA minimization algorithm (reverse, determinize, reverse, determinize) and relates its algebraic structure to polynomial-time minimization."
+    ]
+  },
+  {
+    "id": "brzozowski-tamm-2014",
+    "title": "Brzozowski, J., & Tamm, H. (2014). Theory of atomata. Theoretical Computer Science, 539, 13-27.",
+    "url": "https://doi.org/10.1016/j.tcs.2014.04.016",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Janusz Brzozowski and Hellis Tamm (2014) characterize the structural foundations underlying Brzozowski's 1962/1963 double-reversal minimization algorithm via atoms of regular languages."
+    ]
+  },
+  {
+    "id": "sipser-2012",
+    "title": "Sipser, M. (2012). Introduction to the Theory of Computation (3rd ed.). Cengage Learning.",
+    "url": "http://www-math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Standard CS 601 textbook defining DFAs (Definition 1.5), regular languages (Definition 1.16), regular operations (Definition 1.23), union closure (Theorem 1.25), NFAs (Definition 1.37), NFA-DFA equivalence (Theorem 1.39), regular expressions (Definition 1.52), Kleene's theorem (Theorem 1.54), GNFAs (Definition 1.64, Claim 1.65), the Pumping Lemma (Theorem 1.70), and Myhill-Nerode (Problems 1.51-1.52)."
+    ]
+  },
+  {
+    "id": "acm-turing-scott-1976",
+    "title": "Association for Computing Machinery (1976). Dana S. Scott — A.M. Turing Award Laureate Citation (shared with Michael O. Rabin).",
+    "url": "https://amturing.acm.org/award_winners/scott_1193622.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Michael O. Rabin and Dana S. Scott jointly received the 1976 ACM A.M. Turing Award for their 1959 paper 'Finite Automata and Their Decision Problems' introducing nondeterministic machines."
+    ]
+  },
+  {
+    "id": "acm-turing-thompson-1983",
+    "title": "Association for Computing Machinery (1983). Kenneth Lane Thompson — A.M. Turing Award Laureate Citation (shared with Dennis M. Ritchie).",
+    "url": "https://amturing.acm.org/award_winners/thompson_4588371.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Ken Thompson jointly received the 1983 ACM A.M. Turing Award with Dennis Ritchie for developing generic operating systems theory and implementing the UNIX operating system."
+    ]
+  },
+  {
+    "id": "acm-turing-hopcroft-1986",
+    "title": "Association for Computing Machinery (1986). John E. Hopcroft — A.M. Turing Award Laureate Citation (shared with Robert E. Tarjan).",
+    "url": "https://amturing.acm.org/award_winners/hopcroft_1053917.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "John E. Hopcroft jointly received the 1986 ACM A.M. Turing Award with Robert E. Tarjan for fundamental achievements in the design and analysis of algorithms and data structures."
+    ]
+  },
+  {
+    "id": "mactutor-kleene",
+    "title": "O'Connor, J. J., & Robertson, E. F. (MacTutor History of Mathematics). Stephen Cole Kleene (1909-1994) Biography. University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kleene/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Stephen Cole Kleene earned his PhD at Princeton University in 1934 under Alonzo Church, spent most of his career at the University of Wisconsin-Madison, founded recursion theory alongside Church and Turing, and received the National Medal of Science in 1990."
+    ]
+  },
+  {
+    "id": "cox-2007",
+    "title": "Cox, R. (2007). Regular Expression Matching Can Be Simple And Fast (but is slow in Java, Perl, PHP, Python, Ruby, ...).",
+    "url": "https://swtch.com/~rsc/regexp/regexp1.html",
+    "source_type": "supporting",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Contrasts Ken Thompson's O(|R| * |w|) NFA state-set simulation against exponential-time backtracking regex engines (Perl, Python, PHP, Java) and motivated Google's RE2 regular expression engine."
+    ]
+  }
+]

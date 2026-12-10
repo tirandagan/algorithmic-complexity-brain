@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <style>
+    .cap { opacity: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; font-weight: 700; }
+    .cap1 { animation: c1 12s infinite; }
+    .cap2 { animation: c2 12s infinite; }
+    .cap3 { animation: c3 12s infinite; }
+    .cap4 { animation: c4 12s infinite; }
+    .dfs-dot { animation: dfsMove 12s infinite; }
+    .bfs-ring { animation: bfsPulse 12s infinite; }
+    .n1 { animation: hi1 12s infinite; }
+    .n2 { animation: hi2 12s infinite; }
+    .n3 { animation: hi3 12s infinite; }
+    .n31 { animation: hi31 12s infinite; }
+    .n312 { animation: hi312 12s infinite; }
+    .t3a { animation: showA 12s infinite; opacity: 0; }
+    .t3b { animation: showB 12s infinite; opacity: 0; }
+    .t3c { animation: showC 12s infinite; opacity: 0; }
+    .t3d { animation: showD 12s infinite; opacity: 0; }
+    @keyframes c1 { 0%,24% { opacity: 1; } 26%,100% { opacity: 0; } }
+    @keyframes c2 { 0%,25% { opacity: 0; } 27%,49% { opacity: 1; } 51%,100% { opacity: 0; } }
+    @keyframes c3 { 0%,50% { opacity: 0; } 52%,73% { opacity: 1; } 75%,100% { opacity: 0; } }
+    @keyframes c4 { 0%,74% { opacity: 0; } 76%,100% { opacity: 1; } }
+
+    @keyframes dfsMove {
+      0% { transform: translate(0px, 0px); opacity: 1; }
+      8% { transform: translate(-80px, 72px); opacity: 1; }
+      16% { transform: translate(-115px, 144px); opacity: 1; }
+      23% { transform: translate(-130px, 216px); opacity: 1; }
+      25%,100% { transform: translate(-130px, 216px); opacity: 0.25; }
+    }
+    @keyframes hi1 { 27%,36% { fill: #d3e3fd; stroke: #1a73e8; stroke-width: 3; } 0%,26%,37%,100% { fill: #ffffff; stroke: #5f6368; stroke-width: 2; } }
+    @keyframes hi2 { 36%,43% { fill: #d3e3fd; stroke: #1a73e8; stroke-width: 3; } 0%,35%,44%,100% { fill: #ffffff; stroke: #5f6368; stroke-width: 2; } }
+    @keyframes hi3 { 43%,52% { fill: #d3e3fd; stroke: #1a73e8; stroke-width: 3; } 0%,42%,53%,100% { fill: #ffffff; stroke: #5f6368; stroke-width: 2; } }
+    @keyframes hi31 { 54%,72% { fill: #feefc3; stroke: #b06000; stroke-width: 3; } 0%,53%,73%,100% { fill: #ffffff; stroke: #5f6368; stroke-width: 2; } }
+    @keyframes hi312 { 75%,100% { fill: #ceead6; stroke: #188038; stroke-width: 4; } 0%,74% { fill: #e6f4ea; stroke: #188038; stroke-width: 2; } }
+
+    @keyframes showA { 0%,25% { opacity: 1; } 26%,100% { opacity: 0; } }
+    @keyframes showB { 0%,25% { opacity: 0; } 26%,51% { opacity: 1; } 52%,100% { opacity: 0; } }
+    @keyframes showC { 0%,51% { opacity: 0; } 52%,74% { opacity: 1; } 75%,100% { opacity: 0; } }
+    @keyframes showD { 0%,74% { opacity: 0; } 75%,100% { opacity: 1; } }
+  </style>
+
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L08 · Animated: Why NTM Simulation Needs BFS (Sipser Theorem 3.16)</text>
+  <text x="32" y="64" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">DFS dives forever down an infinite branch; 3-tape DTM BFS enumerates addresses in shortlex order and finds q_accept</text>
+
+  <!-- LEFT PANEL: NTM Computation Tree -->
+  <rect x="28" y="80" width="484" height="392" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">NTM Computation Tree (Branching Factor b = 3)</text>
+
+  <!-- Depth guidelines -->
+  <line x1="48" y1="210" x2="492" y2="210" stroke="#e8e6df" stroke-dasharray="4 4"/>
+  <line x1="48" y1="282" x2="492" y2="282" stroke="#e8e6df" stroke-dasharray="4 4"/>
+  <line x1="48" y1="354" x2="492" y2="354" stroke="#e8e6df" stroke-dasharray="4 4"/>
+  <text x="448" y="205" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">d=1</text>
+  <text x="448" y="277" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">d=2</text>
+  <text x="448" y="349" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">d=3</text>
+
+  <!-- Edges -->
+  <g stroke="#5f6368" stroke-width="2">
+    <!-- root (250, 138) to d=1: (170,210), (250,210), (340,210) -->
+    <line x1="250" y1="138" x2="170" y2="210" stroke="#d93025" stroke-width="2.5"/>
+    <line x1="250" y1="138" x2="250" y2="210"/>
+    <line x1="250" y1="138" x2="340" y2="210"/>
+    <!-- d=1 to d=2 -->
+    <line x1="170" y1="210" x2="135" y2="282" stroke="#d93025" stroke-width="2.5"/>
+    <line x1="170" y1="210" x2="195" y2="282"/>
+    <line x1="250" y1="210" x2="250" y2="282"/>
+    <line x1="340" y1="210" x2="340" y2="282"/>
+    <!-- d=2 to d=3 -->
+    <line x1="135" y1="282" x2="120" y2="354" stroke="#d93025" stroke-width="2.5"/>
+    <line x1="120" y1="354" x2="112" y2="418" stroke="#d93025" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <line x1="340" y1="282" x2="305" y2="354"/>
+    <line x1="340" y1="282" x2="380" y2="354" stroke="#188038" stroke-width="2.5"/>
+  </g>
+
+  <!-- Nodes -->
+  <circle cx="250" cy="138" r="16" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/>
+  <text x="250" y="143" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">ε</text>
+
+  <circle class="n1" cx="170" cy="210" r="15"/>
+  <text x="170" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">1</text>
+
+  <circle class="n2" cx="250" cy="210" r="15"/>
+  <text x="250" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">2</text>
+
+  <circle class="n3" cx="340" cy="210" r="15"/>
+  <text x="340" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">3</text>
+
+  <circle cx="135" cy="282" r="15" fill="#fad2cf" stroke="#d93025" stroke-width="2"/>
+  <text x="135" y="287" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">11</text>
+
+  <circle cx="195" cy="282" r="15" fill="#ffffff" stroke="#5f6368" stroke-width="2"/>
+  <text x="195" y="287" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">12</text>
+
+  <circle cx="250" cy="282" r="15" fill="#ffffff" stroke="#5f6368" stroke-width="2"/>
+  <text x="250" y="287" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">21</text>
+
+  <circle class="n31" cx="340" cy="282" r="15"/>
+  <text x="340" y="287" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">31</text>
+
+  <circle cx="120" cy="354" r="16" fill="#fad2cf" stroke="#d93025" stroke-width="2"/>
+  <text x="120" y="359" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">111</text>
+  <text x="112" y="444" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">∞ LOOP!</text>
+
+  <circle cx="305" cy="354" r="16" fill="#ffffff" stroke="#5f6368" stroke-width="2"/>
+  <text x="305" y="359" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">311</text>
+
+  <circle class="n312" cx="380" cy="354" r="20"/>
+  <text x="380" y="359" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">312</text>
+  <text x="380" y="394" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">q_accept ✓</text>
+
+  <!-- Animated DFS red probe -->
+  <circle class="dfs-dot" cx="250" cy="138" r="8" fill="#d93025"/>
+
+  <!-- RIGHT PANEL: 3-Tape DTM Simulator D -->
+  <rect x="528" y="80" width="404" height="392" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="544" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">3-Tape Deterministic Simulator D</text>
+
+  <!-- Tape 1 -->
+  <text x="544" y="140" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Tape 1: Fixed Input w</text>
+  <rect x="544" y="150" width="372" height="36" rx="6" fill="#f7f6f2" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="560" y="174" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#1d1d1f">0  |  0  |  1  |  0  |  ␣  ...</text>
+
+  <!-- Tape 2 -->
+  <text x="544" y="216" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Tape 2: Fresh Simulation Workspace</text>
+  <rect x="544" y="226" width="372" height="36" rx="6" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text class="t3a" x="560" y="250" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">DFS stuck on 1 → 11 → 111 → ...</text>
+  <text class="t3b" x="560" y="250" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">Simulating depth-1 paths: 1, 2, 3</text>
+  <text class="t3c" x="560" y="250" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#b06000">Depth-2 done; re-simulating 3 → 1</text>
+  <text class="t3d" x="560" y="250" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">Path 3→1→2 hits q_accept! ACCEPT ✓</text>
+
+  <!-- Tape 3 -->
+  <text x="544" y="292" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Tape 3: Shortlex Address Counter</text>
+  <rect x="544" y="302" width="372" height="40" rx="6" fill="#feefc3" stroke="#b06000" stroke-width="1.8"/>
+  <text class="t3a" x="560" y="328" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#d93025">DFS: 1 1 1 1 1 1 ... (trapped!)</text>
+  <text class="t3b" x="560" y="328" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#b06000">BFS Tape 3: ε → 1 → 2 → 3</text>
+  <text class="t3c" x="560" y="328" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#b06000">BFS Tape 3: 11, 12, ..., 33</text>
+  <text class="t3d" x="560" y="328" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">BFS Tape 3: ... → 3 1 2 ✓</text>
+
+  <!-- Synced Step Caption Box -->
+  <rect x="544" y="366" width="372" height="86" rx="8" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="560" y="390" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#5f6368">CURRENT STEP</text>
+  <text class="cap cap1" x="560" y="416" fill="#d93025">Step 1: Naive DFS follows branch 1→11→111→∞.</text>
+  <text class="cap cap1" x="560" y="438" fill="#5f6368">It never backtracks to discover accepting node 312.</text>
+
+  <text class="cap cap2" x="560" y="416" fill="#1a73e8">Step 2: Switch to BFS! Test depth-1 nodes 1, 2, 3.</text>
+  <text class="cap cap2" x="560" y="438" fill="#5f6368">Each simulation runs ≤ |address| steps, so it halts.</text>
+
+  <text class="cap cap3" x="560" y="416" fill="#b06000">Step 3: Sweep depth-2 (11, 12, 21, 31) cleanly.</text>
+  <text class="cap cap3" x="560" y="438" fill="#5f6368">Branch 11… is cut off at 2 steps, never followed.</text>
+
+  <text class="cap cap4" x="560" y="416" fill="#188038">Step 4: Depth-3 reaches address 312 → q_accept!</text>
+  <text class="cap cap4" x="560" y="438" fill="#188038">Time is exponential O(t·bᵗ), but completeness holds.</text>
+
+  <!-- Footer Takeaway -->
+  <rect x="28" y="488" width="904" height="52" rx="10" fill="#ceead6"/>
+  <text x="480" y="510" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Takeaway: Every finite accepting path has a finite shortlex address α ∈ {1,...,b}*. Re-simulating from the root</text>
+  <text x="480" y="530" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">guarantees D reaches α in finite time - proving NTM-recognizable = TM-recognizable (Sipser Theorem 3.16).</text>
+</svg>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multitape → Single-Tape Simulation Lab — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stat { font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+    .stat b { color: var(--accent); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--line); }
+    .hist { max-height: 160px; overflow: auto; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L08 · Sipser Theorem 3.13</span>
+    <h1>Multitape → Single-Tape Simulation</h1>
+  </header>
+  <p class="lab-goal">Watch a single-tape machine S simulate a 2-tape machine M: both tapes live on one tape between <code>#</code> delimiters, each virtual head is a dotted symbol, and every step of M costs S a full read sweep, an update sweep, and sometimes a shift. Count steps and see the O(t(n)²) bound appear.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>Machine and input</h2>
+      <label for="preset">Preset</label>
+      <select id="preset"></select>
+      <label for="machine">2-tape machine M</label>
+      <select id="machine"></select>
+      <label for="input">Input w (Tape 1)</label>
+      <input type="text" id="input" value="01#01" autocomplete="off" spellcheck="false">
+      <p class="muted" id="machine-desc" style="font-size:13px; margin:6px 0 0;"></p>
+      <div class="row">
+        <button id="btn-load" class="primary">Load</button>
+        <button id="btn-micro">Step (1 cell)</button>
+        <button id="btn-macro">Step (1 move of M)</button>
+      </div>
+      <div class="row">
+        <button id="btn-play">Play</button>
+        <button id="btn-run">Run to halt</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div class="stat-row" id="stats"></div>
+      <div id="status" class="status note" role="status" aria-live="polite">Load a machine to begin.</div>
+      <h3>Per-step cost log</h3>
+      <div class="hist">
+        <table class="grid-table" id="hist">
+          <thead><tr><th>t (M steps)</th><th>s (S steps)</th><th>|packed tape|</th><th>s / t²</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization">
+      <h2>What M sees (2 tapes) and what S does (1 tape)</h2>
+      <svg id="stage-svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="Two virtual tapes and the packed single tape"></svg>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--gold-soft);border-color:var(--gold)"></span># delimiter</span>
+        <span><span class="sw" style="background:var(--accent-soft);border-color:var(--accent)"></span>dotted head (Tape 1)</span>
+        <span><span class="sw" style="background:var(--violet-soft);border-color:var(--violet)"></span>dotted head (Tape 2)</span>
+        <span>▲ = physical head of S</span>
+      </div>
+      <h3>Growth: S steps versus M steps</h3>
+      <svg id="chart-svg" viewBox="0 0 720 200" width="720" height="200" role="img" aria-label="Chart of single-tape steps against simulated steps"></svg>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch1"><span class="check">✓</span><div>Run <code>{w#w}</code> on an input it accepts all the way to ACCEPT.</div></div>
+    <div class="challenge" id="ch2"><span class="check">✓</span><div>Make the simulation REJECT (try a mismatched second half).</div></div>
+    <div class="challenge" id="ch3"><span class="check">✓</span><div>Trigger at least 3 delimiter shifts in one run (a virtual head walks onto a <code>#</code>). Hint: binary +1.</div></div>
+    <div class="challenge" id="ch4"><span class="check">✓</span><div>Use <em>Step (1 cell)</em> to watch one full READ sweep and UPDATE sweep of a single move of M.</div></div>
+    <div class="challenge" id="ch5"><span class="check">✓</span><div>Finish a run with t ≥ 12 simulated steps and check that s / t² stays below a small constant (≤ 6).</div></div>
+  </section>
+
+  <section class="panel notice" aria-label="What to notice">
+    <h2>What to notice</h2>
+    <p><strong>Locality is the whole trick.</strong> S cannot see both heads at once, so each move of M becomes: sweep right reading the two dotted symbols (the finite control remembers them, which needs only |Γ|² extra states), then sweep left writing new symbols and moving the dots. That is Sipser's proof of Theorem 3.13.</p>
+    <p><strong>Where t² comes from.</strong> After t moves, each tape of M has used at most n + t cells, so the packed tape has length O(n + t). Each simulated move costs one or two sweeps of that length, plus an occasional shift of the suffix when a head walks onto <code>#</code>. Summing O(n + t) over t moves gives O(t(n)²) when t(n) ≥ n. The table's s / t² column stays bounded while s / t keeps growing.</p>
+    <p><strong>Power versus speed.</strong> The simulation proves the two models recognize the same languages; it says nothing about equal speed. Hennie and Stearns (1966) improved the overhead to O(t log t) using two tapes, and the quadratic gap for one tape is real for some languages (for example palindromes).</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture: <code>../wiki/lectures/L08 Turing Machines.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=tm-variants" target="_blank" rel="noopener">Variants of Turing machines</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=tm-lab" target="_blank" rel="noopener">Run a Turing machine</a>
+  </footer>
+</main>
+
+<script src="engines/multitape-simulation.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Lab_multitapeSimulation;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var sim = null;
+  var timer = null;
+  var sawRead = false, sawUpdate = false, microOnly = true, microStartT = -1;
+  var done = { ch1: false, ch2: false, ch3: false, ch4: false, ch5: false };
+
+  var presetSel = document.getElementById('preset');
+  var machineSel = document.getElementById('machine');
+  var inputEl = document.getElementById('input');
+  var statusEl = document.getElementById('status');
+
+  E.PRESETS.forEach(function (p) {
+    var o = document.createElement('option'); o.value = p.id; o.textContent = p.label; presetSel.appendChild(o);
+  });
+  Object.keys(E.MACHINES).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = E.MACHINES[k].name; machineSel.appendChild(o);
+  });
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function validInput(machineId, w) {
+    var ok = machineId === 'binary_inc' ? /^[01]*$/ : /^[01#]*$/;
+    return ok.test(w) && w.length <= 14;
+  }
+
+  function load() {
+    stop();
+    var mid = machineSel.value;
+    var w = inputEl.value.trim();
+    if (!validInput(mid, w)) {
+      statusEl.className = 'status bad';
+      statusEl.textContent = 'Input must use ' + (mid === 'binary_inc' ? '0 and 1' : '0, 1 and #') + ' and have at most 14 symbols.';
+      return;
+    }
+    sim = E.createSimulation(mid, w);
+    sawRead = false; sawUpdate = false; microOnly = true; microStartT = 0;
+    document.getElementById('machine-desc').textContent = E.MACHINES[mid].description;
+    render();
+  }
+
+  function applyPreset() {
+    var p = E.PRESETS.filter(function (x) { return x.id === presetSel.value; })[0];
+    machineSel.value = p.machineId;
+    inputEl.value = p.input;
+    load();
+  }
+
+  function micro() {
+    if (!sim || sim.halted) return;
+    var before = sim.multiSteps;
+    sim = E.microStep(sim);
+    if (sim.phase === 'READ_PASS') sawRead = true;
+    if (sim.phase === 'UPDATE_PASS') sawUpdate = true;
+    if (sim.multiSteps > before) {
+      if (microOnly && sawRead && sawUpdate && before === microStartT) done.ch4 = true;
+      microOnly = true; microStartT = sim.multiSteps; sawRead = false; sawUpdate = false;
+    }
+    render();
+  }
+
+  function macro() {
+    if (!sim || sim.halted) return;
+    microOnly = false;
+    sim = E.macroStep(sim);
+    microOnly = true; microStartT = sim.multiSteps; sawRead = false; sawUpdate = false;
+    render();
+  }
+
+  function runAll() {
+    if (!sim) return;
+    stop();
+    microOnly = false;
+    sim = E.runToCompletion(sim);
+    render();
+  }
+
+  function play() {
+    if (timer) { stop(); return; }
+    document.getElementById('btn-play').textContent = 'Pause';
+    timer = setInterval(function () {
+      if (!sim || sim.halted) { stop(); return; }
+      micro();
+    }, 140);
+  }
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    document.getElementById('btn-play').textContent = 'Play';
+  }
+
+  function drawTape(svg, label, cells, head, x0, y0, color, soft) {
+    svg.appendChild(el('text', { x: x0, y: y0 - 8, 'class': 'svg-small' }, label));
+    var w = 34;
+    cells.forEach(function (c, i) {
+      var isHead = i === head;
+      svg.appendChild(el('rect', { x: x0 + i * w, y: y0, width: w, height: 32, rx: 4,
+        fill: isHead ? soft : 'var(--panel)', stroke: isHead ? color : 'var(--line)', 'stroke-width': isHead ? 2.5 : 1 }));
+      svg.appendChild(el('text', { x: x0 + i * w + w / 2, y: y0 + 21, 'text-anchor': 'middle', 'class': 'svg-label' }, c));
+    });
+    if (head >= 0) {
+      svg.appendChild(el('path', { d: 'M ' + (x0 + head * w + w / 2) + ' ' + (y0 + 38) + ' l -6 10 h 12 z', fill: color }));
+    }
+  }
+
+  function render() {
+    var svg = document.getElementById('stage-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (!sim) return;
+    var maxLen = Math.max(sim.packed.length, 12);
+    var cw = Math.min(34, Math.floor(700 / maxLen));
+
+    drawTape(svg, 'Tape 1 of M (state ' + sim.state + ')', sim.tape1, sim.head1, 10, 26, 'var(--accent)', 'var(--accent-soft)');
+    drawTape(svg, 'Tape 2 of M', sim.tape2, sim.head2, 10, 112, 'var(--violet)', 'var(--violet-soft)');
+
+    var y = 222;
+    svg.appendChild(el('text', { x: 10, y: y - 10, 'class': 'svg-small' }, 'Single tape of S  ·  phase: ' + sim.phase));
+    sim.packed.forEach(function (c, i) {
+      var fill = 'var(--panel)', stroke = 'var(--line)', sw = 1;
+      if (c.isDelim) { fill = 'var(--gold-soft)'; stroke = 'var(--gold)'; sw = 1.5; }
+      else if (c.dotted && c.seg === 1) { fill = 'var(--accent-soft)'; stroke = 'var(--accent)'; sw = 2.5; }
+      else if (c.dotted && c.seg === 2) { fill = 'var(--violet-soft)'; stroke = 'var(--violet)'; sw = 2.5; }
+      svg.appendChild(el('rect', { x: 10 + i * cw, y: y, width: cw, height: 34, rx: 3, fill: fill, stroke: stroke, 'stroke-width': sw }));
+      svg.appendChild(el('text', { x: 10 + i * cw + cw / 2, y: y + 22, 'text-anchor': 'middle', 'class': 'svg-label' }, E.formatCell(c)));
+    });
+    var hx = 10 + sim.sHead * cw + cw / 2;
+    svg.appendChild(el('path', { d: 'M ' + hx + ' ' + (y + 40) + ' l -8 14 h 16 z', fill: 'var(--gold)' }));
+    svg.appendChild(el('text', { x: hx, y: y + 72, 'text-anchor': 'middle', 'class': 'svg-small' }, 'S'));
+
+    // Stats
+    var t = sim.multiSteps, s = sim.singleSteps;
+    var ratio = t > 0 ? (s / (t * t)).toFixed(2) : '–';
+    document.getElementById('stats').innerHTML =
+      '<span class="stat">t = <b>' + t + '</b></span>' +
+      '<span class="stat">s = <b>' + s + '</b></span>' +
+      '<span class="stat">shifts = <b>' + sim.shiftsCount + '</b></span>' +
+      '<span class="stat">|tape| = <b>' + sim.packed.length + '</b></span>' +
+      '<span class="stat">s/t² = <b>' + ratio + '</b></span>';
+
+    statusEl.textContent = sim.lastAction;
+    statusEl.className = 'status ' + (sim.verdict === 'ACCEPT' ? 'ok' : sim.verdict === 'REJECT' ? 'bad' : 'note');
+
+    // History table
+    var tb = document.querySelector('#hist tbody');
+    tb.innerHTML = '';
+    sim.history.forEach(function (h) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + h.t + '</td><td>' + h.s + '</td><td>' + h.packedLen + '</td><td>' + (h.s / (h.t * h.t)).toFixed(2) + '</td>';
+      tb.appendChild(tr);
+    });
+
+    drawChart();
+    checkChallenges();
+  }
+
+  function drawChart() {
+    var svg = document.getElementById('chart-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var H = sim.history;
+    var L = 50, B = 170, W = 640, Ht = 150;
+    svg.appendChild(el('line', { x1: L, y1: B, x2: L + W, y2: B, 'class': 'svg-edge' }));
+    svg.appendChild(el('line', { x1: L, y1: B, x2: L, y2: B - Ht, 'class': 'svg-edge' }));
+    svg.appendChild(el('text', { x: L + W, y: B + 22, 'text-anchor': 'end', 'class': 'svg-small' }, 't (moves of M)'));
+    svg.appendChild(el('text', { x: L - 6, y: B - Ht - 6, 'class': 'svg-small' }, 's'));
+    if (!H.length) {
+      svg.appendChild(el('text', { x: L + 20, y: B - 70, 'class': 'svg-small' }, 'Step the simulation to plot s against t.'));
+      return;
+    }
+    var tMax = H[H.length - 1].t, sMax = H[H.length - 1].s;
+    var k = 0;
+    H.forEach(function (h) { k = Math.max(k, h.s / (h.t * h.t)); });
+    var yMax = Math.max(sMax, k * tMax * tMax);
+    function X(t) { return L + (t / tMax) * W; }
+    function Y(s) { return B - (s / yMax) * Ht; }
+    var d = '';
+    for (var i = 0; i <= 40; i++) {
+      var tt = tMax * i / 40;
+      d += (i ? ' L ' : 'M ') + X(tt).toFixed(1) + ' ' + Y(k * tt * tt).toFixed(1);
+    }
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+    var pts = H.map(function (h) { return X(h.t).toFixed(1) + ',' + Y(h.s).toFixed(1); }).join(' ');
+    svg.appendChild(el('polyline', { points: pts, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 }));
+    H.forEach(function (h) { svg.appendChild(el('circle', { cx: X(h.t), cy: Y(h.s), r: 3, fill: 'var(--accent)' })); });
+    svg.appendChild(el('text', { x: L + 10, y: B - Ht + 6, 'class': 'svg-small' }, 'blue: actual s(t)   gold dashed: ' + k.toFixed(2) + '·t² envelope'));
+  }
+
+  function mark(id, ok) {
+    if (ok) done[id] = true;
+    document.getElementById(id).classList.toggle('done', !!done[id]);
+  }
+
+  function checkChallenges() {
+    mark('ch1', sim.machineId === 'w_hash_w' && sim.verdict === 'ACCEPT');
+    mark('ch2', sim.verdict === 'REJECT');
+    mark('ch3', sim.shiftsCount >= 3);
+    mark('ch4', done.ch4);
+    mark('ch5', sim.halted && sim.multiSteps >= 12 && sim.singleSteps / (sim.multiSteps * sim.multiSteps) <= 6);
+  }
+
+  presetSel.addEventListener('change', applyPreset);
+  machineSel.addEventListener('change', function () { document.getElementById('machine-desc').textContent = E.MACHINES[machineSel.value].description; });
+  document.getElementById('btn-load').addEventListener('click', load);
+  document.getElementById('btn-micro').addEventListener('click', micro);
+  document.getElementById('btn-macro').addEventListener('click', macro);
+  document.getElementById('btn-run').addEventListener('click', runAll);
+  document.getElementById('btn-play').addEventListener('click', play);
+  document.getElementById('btn-reset').addEventListener('click', load);
+  inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+
+  applyPreset();
+})();
+</script>
+</body>
+</html>

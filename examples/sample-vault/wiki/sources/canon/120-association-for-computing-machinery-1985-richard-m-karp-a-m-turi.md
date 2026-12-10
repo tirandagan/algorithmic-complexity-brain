@@ -1,0 +1,36 @@
+---
+generated_by: "brainstein"
+type: "canon"
+title: "120. Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award"
+domain: "Theory of computation and computational complexity at the PhD core-course level, following Stevens CS 601 Algorithmic Complexity (Fall 2026, instructor Sandeep Bhatt) and Michael Sipser's Introduction to the Theory of Computation (3rd edition): finite automata, nondeterminism, regular expressions and Kleene's theorem, the pumping lemma and DFA minimization; context-free grammars, Chomsky normal form, pushdown automata, the CFG-PDA equivalence and the CFL pumping lemma; Turing machines and their variants, the Church-Turing thesis, recognizable versus decidable languages, diagonalization and the halting problem; undecidability by reduction, mapping reducibility, Rice's theorem, the recursion theorem, the computation-history method, linear bounded automata and the Post Correspondence Problem; time complexity, P, NP, the Cook-Levin theorem and NP-completeness reductions; approximation algorithms for NP-hard optimization problems; and space complexity, Savitch's theorem, PSPACE-completeness, TQBF, formula games and generalized geography; taught through story-driven notes, illustrations, animated infographics, visual concept maps and interactive labs, grounded in Sipser and the original primary-source papers"
+status: "active"
+created: "2026-05-16"
+updated: "2026-05-16"
+tags:
+  - "domain/theory-of-computation-and-computational-complexity-at-the-phd-co"
+  - "type/canon"
+  - "confidence/evidence-based"
+confidence: "evidence-based"
+related:
+  - "[[Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award]]"
+source_urls:
+  - "https://amturing.acm.org/award_winners/karp_3256708.cfm"
+---
+
+# 120. Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award
+
+Ledger: 120 | source: Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award | confidence: evidence-based | fold: [[Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award]] | status: captured.
+
+## What It Says
+
+- Richard M. Karp received the 1985 ACM A.M. Turing Award for his contributions to the theory of algorithms, polynomial-time efficiency, and the theory of NP-completeness.
+
+## Source
+
+Source: [Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award](https://amturing.acm.org/award_winners/karp_3256708.cfm); type official; retrieved 2026-12-10; refresh_due 2027-12-10.
+
+## Brain Hooks
+
+- Folded concept: [[Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award]]
+- Source ledger: `references/source-ledger.json`
+- Verification path: [[Claim Verification Flow]]

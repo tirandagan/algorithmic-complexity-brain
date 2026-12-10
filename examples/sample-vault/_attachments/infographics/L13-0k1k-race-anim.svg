@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610">
+  <style>
+    .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #1d1d1f; }
+    .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; fill: #5f6368; }
+    .h2 { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; font-weight: 700; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 600; }
+    .cap { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 15px; font-weight: 700; fill: #1d1d1f; }
+    .s1 { opacity: 0; animation: show1 12s infinite; }
+    .s2 { opacity: 0; animation: show2 12s infinite; }
+    .s3 { opacity: 0; animation: show3 12s infinite; }
+    .s4 { opacity: 0; animation: show4 12s infinite; }
+    @keyframes show1 { 0%,20%{opacity:1} 23%,100%{opacity:0} }
+    @keyframes show2 { 0%,22%{opacity:0} 25%,45%{opacity:1} 48%,100%{opacity:0} }
+    @keyframes show3 { 0%,47%{opacity:0} 50%,70%{opacity:1} 73%,100%{opacity:0} }
+    @keyframes show4 { 0%,72%{opacity:0} 75%,100%{opacity:1} }
+    .bar-n2 { animation: growN2 12s infinite; }
+    .bar-nlogn { animation: growNlogN 12s infinite; }
+    .bar-2tape { animation: grow2T 12s infinite; }
+    @keyframes growN2 { 0%{width:40px} 25%{width:150px} 50%{width:270px} 75%,100%{width:390px} }
+    @keyframes growNlogN { 0%{width:40px} 25%{width:115px} 50%{width:190px} 75%,100%{width:215px} }
+    @keyframes grow2T { 0%{width:36px} 25%{width:110px} 50%,100%{width:110px} }
+  </style>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="610" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="480" y="42" text-anchor="middle" class="title">L13 Animated Race: Deciding {0ᵏ1ᵏ} on Input 00001111 (n = 8)</text>
+  <text x="480" y="65" text-anchor="middle" class="sub">Compare head travel across 1-tape O(n²) pairing, 1-tape O(n log n) halving, and 2-tape O(n) copying</text>
+
+  <!-- Synced Step Caption Banner -->
+  <rect x="32" y="82" width="896" height="36" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.2"/>
+  <text x="480" y="105" text-anchor="middle" class="cap s1">Pass 1: A crosses one (X,Y) pair; B checks parity and halves; C copies the 0s to tape 2.</text>
+  <text x="480" y="105" text-anchor="middle" class="cap s2">Pass 2: A crosses a 2nd pair; B halves again to one 0 and one 1; C matches and ACCEPTS.</text>
+  <text x="480" y="105" text-anchor="middle" class="cap s3">Pass 3: A crosses a 3rd pair; B crosses the last pair and ACCEPTS (log₂ k + 1 = 3 passes).</text>
+  <text x="480" y="105" text-anchor="middle" class="cap s4">Final: A needs n/2 = 4 passes, B needs 3, C needs one sweep. Watch the step bars.</text>
+
+  <!-- TRACK 1: 1-Tape O(n^2) -->
+  <rect x="32" y="132" width="896" height="114" rx="12" fill="#ffffff" stroke="#d93025" stroke-width="1.5"/>
+  <text x="52" y="160" class="h2" fill="#d93025">Track A: 1-Tape Naive Pairing - TIME(n²)</text>
+  <text x="52" y="180" class="sub">1 leftmost 0 + 1 leftmost 1 per round trip</text>
+  <!-- Tape cells -->
+  <g transform="translate(52, 194)" class="mono" text-anchor="middle">
+    <rect x="0" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="19" y="23" fill="#d93025">X</text>
+    <rect x="38" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="76" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="114" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="152" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="171" y="23" fill="#d93025">Y</text>
+    <rect x="190" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="228" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="266" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <!-- Dynamic overlays per phase -->
+    <g class="s1">
+      <text x="57" y="23" fill="#1d1d1f">0</text><text x="95" y="23" fill="#1d1d1f">0</text><text x="133" y="23" fill="#1d1d1f">0</text>
+      <text x="209" y="23" fill="#1d1d1f">1</text><text x="247" y="23" fill="#1d1d1f">1</text><text x="285" y="23" fill="#1d1d1f">1</text>
+    </g>
+    <g class="s2">
+      <rect x="38" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="57" y="23" fill="#d93025">X</text>
+      <text x="95" y="23" fill="#1d1d1f">0</text><text x="133" y="23" fill="#1d1d1f">0</text>
+      <rect x="190" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="209" y="23" fill="#d93025">Y</text>
+      <text x="247" y="23" fill="#1d1d1f">1</text><text x="285" y="23" fill="#1d1d1f">1</text>
+    </g>
+    <g class="s3">
+      <rect x="38" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="57" y="23" fill="#d93025">X</text>
+      <rect x="76" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="95" y="23" fill="#d93025">X</text>
+      <text x="133" y="23" fill="#1d1d1f">0</text>
+      <rect x="190" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="209" y="23" fill="#d93025">Y</text>
+      <rect x="228" y="0" width="38" height="34" fill="#fad2cf" stroke="#d93025"/><text x="247" y="23" fill="#d93025">Y</text>
+      <text x="285" y="23" fill="#1d1d1f">1</text>
+    </g>
+    <g class="s4">
+      <rect x="38" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="57" y="23" fill="#188038">X</text>
+      <rect x="76" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="95" y="23" fill="#188038">X</text>
+      <rect x="114" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="133" y="23" fill="#188038">X</text>
+      <rect x="190" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="209" y="23" fill="#188038">Y</text>
+      <rect x="228" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="247" y="23" fill="#188038">Y</text>
+      <rect x="266" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="285" y="23" fill="#188038">Y</text>
+    </g>
+  </g>
+  <!-- Step progress bar -->
+  <text x="410" y="182" class="sub">Cumulative steps (n²/2 + 7n/2)</text>
+  <rect x="410" y="194" width="492" height="34" rx="6" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <rect x="410" y="194" width="390" height="34" rx="6" fill="#d93025" class="bar-n2"/>
+  <text x="890" y="216" text-anchor="end" class="mono" fill="#1d1d1f">O(n²)</text>
+
+  <!-- TRACK 2: 1-Tape O(n log n) -->
+  <rect x="32" y="260" width="896" height="114" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="52" y="288" class="h2" fill="#1a73e8">Track B: 1-Tape Parity + Halving - TIME(n log₂ n)</text>
+  <text x="52" y="308" class="sub">Parity check, then cross every other 0 and 1</text>
+  <g transform="translate(52, 322)" class="mono" text-anchor="middle">
+    <rect x="0" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="19" y="23" fill="#1a73e8">X</text>
+    <rect x="38" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="76" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="95" y="23" fill="#1a73e8">X</text>
+    <rect x="114" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="152" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="171" y="23" fill="#1a73e8">Y</text>
+    <rect x="190" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <rect x="228" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="247" y="23" fill="#1a73e8">Y</text>
+    <rect x="266" y="0" width="38" height="34" fill="#fbfaf7" stroke="#1d1d1f"/>
+    <g class="s1">
+      <text x="57" y="23" fill="#1d1d1f">0</text><text x="133" y="23" fill="#1d1d1f">0</text>
+      <text x="209" y="23" fill="#1d1d1f">1</text><text x="285" y="23" fill="#1d1d1f">1</text>
+    </g>
+    <g class="s2">
+      <rect x="38" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="57" y="23" fill="#1a73e8">X</text>
+      <text x="133" y="23" fill="#1d1d1f">0</text>
+      <rect x="190" y="0" width="38" height="34" fill="#d3e3fd" stroke="#1a73e8"/><text x="209" y="23" fill="#1a73e8">Y</text>
+      <text x="285" y="23" fill="#1d1d1f">1</text>
+    </g>
+    <g class="s3">
+      <rect x="38" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="57" y="23" fill="#188038">X</text>
+      <rect x="114" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="133" y="23" fill="#188038">X</text>
+      <rect x="190" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="209" y="23" fill="#188038">Y</text>
+      <rect x="266" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="285" y="23" fill="#188038">Y</text>
+    </g>
+    <g class="s4">
+      <rect x="38" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="57" y="23" fill="#188038">X</text>
+      <rect x="114" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="133" y="23" fill="#188038">X</text>
+      <rect x="190" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="209" y="23" fill="#188038">Y</text>
+      <rect x="266" y="0" width="38" height="34" fill="#ceead6" stroke="#188038"/><text x="285" y="23" fill="#188038">Y</text>
+    </g>
+  </g>
+  <text x="410" y="310" class="sub">Cumulative steps (4n(1 + log₂ n))</text>
+  <rect x="410" y="322" width="492" height="34" rx="6" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <rect x="410" y="322" width="215" height="34" rx="6" fill="#1a73e8" class="bar-nlogn"/>
+  <text x="890" y="344" text-anchor="end" class="mono" fill="#1d1d1f">O(n log n)</text>
+
+  <!-- TRACK 3: 2-Tape O(n) -->
+  <rect x="32" y="388" width="896" height="122" rx="12" fill="#ffffff" stroke="#188038" stroke-width="1.5"/>
+  <text x="52" y="416" class="h2" fill="#188038">Track C: 2-Tape Copy &amp; Match - O(n) on 2 tapes</text>
+  <text x="52" y="436" class="sub">Copy 0s to tape 2, then match against the 1s</text>
+  <g transform="translate(52, 448)" class="mono" text-anchor="middle">
+    <text x="-4" y="20" text-anchor="start" font-size="14" fill="#5f6368">T1:</text>
+    <rect x="36" y="0" width="132" height="24" fill="#ceead6" stroke="#188038"/><text x="102" y="17" fill="#188038">0 0 0 0</text>
+    <rect x="168" y="0" width="132" height="24" fill="#ceead6" stroke="#188038"/><text x="234" y="17" fill="#188038">1 1 1 1</text>
+    <text x="-4" y="50" text-anchor="start" font-size="14" fill="#5f6368">T2:</text>
+    <rect x="36" y="30" width="132" height="24" fill="#feefc3" stroke="#b06000"/><text x="102" y="47" fill="#b06000">0 0 0 0</text>
+    <g class="s2">
+      <rect x="180" y="30" width="120" height="24" rx="6" fill="#188038"/><text x="240" y="47" fill="#ffffff">ACCEPT!</text>
+    </g>
+    <g class="s3">
+      <rect x="180" y="30" width="120" height="24" rx="6" fill="#188038"/><text x="240" y="47" fill="#ffffff">ACCEPT!</text>
+    </g>
+    <g class="s4">
+      <rect x="180" y="30" width="120" height="24" rx="6" fill="#188038"/><text x="240" y="47" fill="#ffffff">ACCEPT!</text>
+    </g>
+  </g>
+  <text x="410" y="438" class="sub">Cumulative steps (~3n)</text>
+  <rect x="410" y="450" width="492" height="34" rx="6" fill="#fbfaf7" stroke="#d9d6cf"/>
+  <rect x="410" y="450" width="110" height="34" rx="6" fill="#188038" class="bar-2tape"/>
+  <text x="890" y="472" text-anchor="end" class="mono" fill="#188038">O(n) 2-tape</text>
+
+  <!-- Takeaway -->
+  <rect x="32" y="526" width="896" height="66" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.2"/>
+  <text x="480" y="551" text-anchor="middle" class="cap">Takeaway: halving removes half the remaining symbols per pass (n log n, not n²),</text>
+  <text x="480" y="576" text-anchor="middle" class="cap">while a second tape removes the shuttling altogether (linear time on 2 tapes).</text>
+</svg>

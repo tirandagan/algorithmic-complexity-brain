@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Breaking Circularity: SELF = AB, R = ABT, and the Recursion Theorem Proof Factory">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#d93025"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#188038"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#b06000"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#7b1fa2"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque light-paper background -->
+  <rect x="0" y="0" width="960" height="640" rx="14" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L11 · How the Recursion Theorem Breaks Circularity</text>
+  <text x="32" y="66" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Compile-time definitions form a strict DAG; runtime uses q'(·) to turn passive data &lt;BT&gt; into code &lt;A&gt;</text>
+
+  <!-- LEFT TOP PANEL: Naive Circular Failure -->
+  <rect x="28" y="84" width="320" height="238" rx="10" fill="#ffffff" stroke="#d93025" stroke-width="1.8"/>
+  <rect x="28" y="84" width="320" height="34" rx="10" fill="#fad2cf"/>
+  <text x="44" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025">Naive Attempt: Circular (Fails)</text>
+
+  <rect x="52" y="142" width="106" height="62" rx="8" fill="#fbfaf7" stroke="#d93025" stroke-width="1.6"/>
+  <text x="105" y="168" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d1d1f">A = P_&lt;B&gt;</text>
+  <text x="105" y="190" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">needs &lt;B&gt;</text>
+
+  <rect x="218" y="142" width="106" height="62" rx="8" fill="#fbfaf7" stroke="#d93025" stroke-width="1.6"/>
+  <text x="271" y="168" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d1d1f">B = P_&lt;A&gt;</text>
+  <text x="271" y="190" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">needs &lt;A&gt;</text>
+
+  <path d="M158 156 Q188 132 216 156" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+  <path d="M218 190 Q188 214 160 190" fill="none" stroke="#d93025" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+
+  <rect x="46" y="226" width="284" height="80" rx="8" fill="#fad2cf"/>
+  <text x="188" y="250" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Infinite Regress at Definition Time</text>
+  <text x="188" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">|&lt;A&gt;| &gt; |&lt;B&gt;| &gt; |&lt;A&gt;|</text>
+  <text x="188" y="294" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">No finite string can encode both.</text>
+
+  <!-- RIGHT TOP PANEL: Kleene's Non-Circular Pipeline R = ABT -->
+  <rect x="364" y="84" width="568" height="238" rx="10" fill="#ffffff" stroke="#188038" stroke-width="1.8"/>
+  <rect x="364" y="84" width="568" height="34" rx="10" fill="#ceead6"/>
+  <text x="380" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">Sipser's Construction (after Kleene 1938): R = ABT</text>
+
+  <!-- Compile-time row -->
+  <text x="380" y="142" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">1. Definition Order (Acyclic):</text>
+  <rect x="380" y="152" width="114" height="44" rx="7" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="437" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">1. Fix T</text>
+
+  <line x1="494" y1="174" x2="514" y2="174" stroke="#188038" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="518" y="152" width="136" height="44" rx="7" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="586" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">2. Fix B (q')</text>
+
+  <line x1="654" y1="174" x2="674" y2="174" stroke="#188038" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="678" y="152" width="122" height="44" rx="7" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="739" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">3. A=P'_&lt;BT&gt;</text>
+
+  <line x1="800" y1="174" x2="820" y2="174" stroke="#188038" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="824" y="152" width="94" height="44" rx="7" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="871" y="179" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">4. R=ABT</text>
+
+  <!-- Runtime tape flow -->
+  <text x="380" y="224" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">2. Runtime Tape Flow on Input w:</text>
+
+  <rect x="380" y="236" width="84" height="44" rx="6" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="422" y="263" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">w</text>
+
+  <line x1="464" y1="258" x2="500" y2="258" stroke="#b06000" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <text x="482" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">A</text>
+
+  <rect x="504" y="236" width="114" height="44" rx="6" fill="#feefc3" stroke="#b06000" stroke-width="1.6"/>
+  <text x="561" y="263" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">w, &lt;BT&gt;</text>
+
+  <line x1="618" y1="258" x2="656" y2="258" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="637" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">B</text>
+
+  <rect x="660" y="236" width="114" height="44" rx="6" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.6"/>
+  <text x="717" y="263" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">&lt;R&gt;, w</text>
+
+  <line x1="774" y1="258" x2="810" y2="258" stroke="#7b1fa2" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <text x="792" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">T</text>
+
+  <rect x="814" y="236" width="104" height="44" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.8"/>
+  <text x="866" y="263" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">t(&lt;R&gt;,w)</text>
+
+  <text x="380" y="306" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">B: q'(&lt;BT&gt;) = &lt;A&gt;; &lt;A&gt;&lt;BT&gt; = &lt;R&gt;; give (&lt;R&gt;,w) to T</text>
+
+  <!-- BOTTOM PANEL: 4-in-1 Proof Factory -->
+  <rect x="28" y="340" width="904" height="238" rx="10" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.6"/>
+  <rect x="28" y="340" width="904" height="34" rx="10" fill="#f3e5f5"/>
+  <text x="44" y="362" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#7b1fa2">The Recursion Theorem Proof Factory (Obtain &lt;Self&gt; → Query Oracle → Sabotage Claim)</text>
+
+  <!-- Column headers -->
+  <text x="44" y="398" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Theorem</text>
+  <text x="220" y="398" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Assumed Tool</text>
+  <text x="412" y="398" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Self-Aware Sabotage Move</text>
+  <text x="720" y="398" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Contradiction</text>
+  <line x1="40" y1="408" x2="920" y2="408" stroke="#d9d6cf" stroke-width="1.2"/>
+
+  <!-- Row 1: A_TM -->
+  <text x="44" y="434" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">A_TM undec.</text>
+  <text x="220" y="434" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Decider H(&lt;M,w&gt;)</text>
+  <text x="412" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">D runs H(&lt;D,w&gt;) and flips verdict</text>
+  <text x="720" y="434" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">D(w) != H(&lt;D,w&gt;)</text>
+  <line x1="40" y1="448" x2="920" y2="448" stroke="#eceae4" stroke-width="1"/>
+
+  <!-- Row 2: REGULAR_TM -->
+  <text x="44" y="474" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">REG_TM undec.</text>
+  <text x="220" y="474" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Decider H(&lt;M&gt;)</text>
+  <text x="412" y="474" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">If H(&lt;D&gt;) accepts: {0^n 1^n}; else Sigma*</text>
+  <text x="720" y="474" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">Reg &lt;=&gt; Nonreg</text>
+  <line x1="40" y1="488" x2="920" y2="488" stroke="#eceae4" stroke-width="1"/>
+
+  <!-- Row 3: MIN_TM -->
+  <text x="44" y="514" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">MIN_TM not RE</text>
+  <text x="220" y="514" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Enumerator E</text>
+  <text x="412" y="514" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">C waits for |&lt;D&gt;| &gt; |&lt;C&gt;|, simulates D</text>
+  <text x="720" y="514" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">L(C)=L(D), |C|&lt;|D|</text>
+  <line x1="40" y1="528" x2="920" y2="528" stroke="#eceae4" stroke-width="1"/>
+
+  <!-- Row 4: Godel phi_U -->
+  <text x="44" y="554" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">Godel phi_U</text>
+  <text x="220" y="554" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Proof checker V</text>
+  <text x="412" y="554" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">R accepts 0 iff V finds proof of phi_U</text>
+  <text x="720" y="554" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">phi_U true, unprov.</text>
+
+  <!-- Takeaway footer -->
+  <rect x="28" y="592" width="904" height="34" rx="8" fill="#d3e3fd"/>
+  <text x="480" y="614" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Takeaway: any TM may compute its own fixed encoding &lt;R&gt; at run time.</text>
+</svg>

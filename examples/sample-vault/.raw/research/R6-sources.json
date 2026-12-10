@@ -1,0 +1,397 @@
+[
+  {
+    "id": "sipser-2012",
+    "title": "Michael Sipser (2012). Introduction to the Theory of Computation (3rd ed.). Cengage Learning.",
+    "url": "https://math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Defines SPACE(f(n)), NSPACE(f(n)), PSPACE, and PSPACE-completeness in Chapter 8 (Definitions 8.1, 8.2, 8.6, 8.8).",
+      "Proves Savitch's Theorem (Theorem 8.5), TQBF PSPACE-completeness (Theorem 8.9), FORMULA-GAME PSPACE-completeness (Theorem 8.11), Generalized Geography PSPACE-completeness (Theorem 8.14), and NL = coNL (Theorem 8.27)."
+    ]
+  },
+  {
+    "id": "karp-1972",
+    "title": "Richard M. Karp (1972). Reducibility Among Combinatorial Problems. In Complexity of Computer Computations, pp. 85-103. Plenum Press.",
+    "url": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Establishes NP-completeness of 21 fundamental combinatorial problems including Vertex Cover, Set Cover, 0-1 Integer Programming, Chromatic Number, and Hamiltonian Cycle.",
+      "Introduces polynomial-time reducibility chains from 3-SAT that underpin the L16 reduction tree."
+    ]
+  },
+  {
+    "id": "khachiyan-1979",
+    "title": "Leonid G. Khachiyan (1980; orig. Russian 1979). Polynomial algorithms in linear programming. USSR Computational Mathematics and Mathematical Physics, 20(1), 53-72.",
+    "url": "https://doi.org/10.1016/0041-5553(80)90061-0",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that Linear Programming is solvable in polynomial time (LP is in P) via the ellipsoid method, cited on L16 Slide 6."
+    ]
+  },
+  {
+    "id": "appel-haken-1977",
+    "title": "Kenneth Appel and Wolfgang Haken (1977). Every planar map is four colorable. Part I: Discharging. Illinois Journal of Mathematics, 21(3), 429-490.",
+    "url": "https://doi.org/10.1215/ijm/1256049011",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves the Four Color Theorem, establishing that every planar graph is 4-colorable and putting planar vertex coloring within an additive constant of optimal."
+    ]
+  },
+  {
+    "id": "misra-gries-1992",
+    "title": "Jayadev Misra and David Gries (1992). A constructive proof of Vizing's theorem. Information Processing Letters, 41(3), 131-133.",
+    "url": "https://doi.org/10.1016/0020-0190(92)90041-S",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Provides a constructive O(|V||E|) polynomial-time algorithm achieving Vizing's (Delta + 1)-edge-coloring bound, within an additive +1 of the max-degree lower bound."
+    ]
+  },
+  {
+    "id": "hochbaum-1982",
+    "title": "Dorit S. Hochbaum (1982). Approximation algorithms for the set covering and vertex cover problems. SIAM Journal on Computing, 11(3), 555-556.",
+    "url": "https://doi.org/10.1137/0211045",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduces LP relaxation and half-threshold rounding for a polynomial-time 2-approximation to Weighted Vertex Cover and f-approximation to Set Cover with element frequency at most f."
+    ]
+  },
+  {
+    "id": "gonzalez-1985",
+    "title": "Teofilo F. Gonzalez (1985). Clustering to minimize the maximum intercluster distance. Theoretical Computer Science, 38, 293-306.",
+    "url": "https://doi.org/10.1016/0304-3975(85)90224-5",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Presents the O(kn) farthest-first traversal 2-approximation algorithm for metric k-clustering (min-max cluster diameter) shown on L16 Slides 21-23.",
+      "Proves that achieving a (2 - epsilon)-approximation for metric k-clustering is NP-hard."
+    ]
+  },
+  {
+    "id": "sahni-gonzalez-1976",
+    "title": "Sartaj Sahni and Teofilo Gonzalez (1976). P-complete approximation problems. Journal of the ACM, 23(3), 555-565.",
+    "url": "https://doi.org/10.1145/321958.321975",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that unless P = NP, general (non-metric) TSP admits no polynomial-time constant-factor approximation algorithm for any constant rho >= 1."
+    ]
+  },
+  {
+    "id": "khot-regev-2008",
+    "title": "Subhash Khot and Oded Regev (2008). Vertex cover might be hard to approximate to within 2 - epsilon. Journal of Computer and System Sciences, 74(3), 545-549.",
+    "url": "https://doi.org/10.1016/j.jcss.2007.06.019",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that under the Unique Games Conjecture, Vertex Cover is hard to approximate within any factor 2 - epsilon for epsilon > 0."
+    ]
+  },
+  {
+    "id": "edmonds-1965b",
+    "title": "Jack Edmonds (1965). Maximum matching and a polyhedron with 0,1-vertices. Journal of Research of the National Bureau of Standards Section B, 69B(1-2), 125-130.",
+    "url": "https://doi.org/10.6028/JRES.069B.013",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Provides the polynomial-time algorithm for minimum-weight perfect matching in general (non-bipartite) graphs required for Christofides' Metric TSP algorithm."
+    ]
+  },
+  {
+    "id": "christofides-1976",
+    "title": "Nicos Christofides (2022; orig. CMU GSIA Tech. Rep. 388, 1976). Worst-case analysis of a new heuristic for the travelling salesman problem. Operations Research Forum, 3, Article 20.",
+    "url": "https://doi.org/10.1007/s43069-021-00101-z",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduces the polynomial-time 3/2-approximation algorithm for Metric TSP combining an MST with a minimum-weight perfect matching on its odd-degree vertices.",
+      "Originally circulated as CMU GSIA Technical Report 388 in 1976 and formally published posthumously in Operations Research Forum in 2022."
+    ]
+  },
+  {
+    "id": "karlin-klein-oveis-gharan-2021",
+    "title": "Anna R. Karlin, Nathan Klein, and Shayan Oveis Gharan (2021). A (slightly) improved approximation algorithm for metric TSP. Proceedings of the 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), pp. 32-45.",
+    "url": "https://doi.org/10.1145/3406325.3451009",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Breaks the 45-year 3/2 approximation barrier of Christofides (1976) and Serdyukov (1978) for Metric TSP with a randomized (3/2 - epsilon)-approximation for constant epsilon > 10^-36."
+    ]
+  },
+  {
+    "id": "johnson-1974",
+    "title": "David S. Johnson (1974). Approximation algorithms for combinatorial problems. Journal of Computer and System Sciences, 9(3), 256-278.",
+    "url": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Analyzes greedy Set Cover (proving the H_n bound for unweighted Set Cover), MAX-SAT approximation guarantees (1/2 and 7/8 for 3-CNF), and early approximate graph coloring."
+    ]
+  },
+  {
+    "id": "lovasz-1975",
+    "title": "Laszlo Lovasz (1975). On the ratio of optimal integral and fractional covers. Discrete Mathematics, 13(4), 383-390.",
+    "url": "https://doi.org/10.1016/0012-365X(75)90058-8",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proves the H_d bound (at most H_n) relating the greedy/integral set cover to the fractional LP relaxation optimum."
+    ]
+  },
+  {
+    "id": "chvatal-1979",
+    "title": "Vasek Chvatal (1979). A greedy heuristic for the set-covering problem. Mathematics of Operations Research, 4(3), 233-235.",
+    "url": "https://doi.org/10.1287/moor.4.3.233",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Extends the H_n greedy approximation analysis from unweighted Set Cover to arbitrary positive set weights via the cost-effectiveness charging/pricing argument exercised in PS6-1 Problem 1."
+    ]
+  },
+  {
+    "id": "wigderson-1983",
+    "title": "Avi Wigderson (1983). Improving the performance guarantee for approximate graph coloring. Journal of the ACM, 30(4), 729-735.",
+    "url": "https://doi.org/10.1145/2157.2158",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduces the polynomial-time O(sqrt(n))-coloring algorithm for 3-colorable graphs (and O(n^(1 - 1/(k-1))) for k-colorable graphs) by exploiting 2-colorable neighborhoods of high-degree vertices."
+    ]
+  },
+  {
+    "id": "raghavan-thompson-1987",
+    "title": "Prabhakar Raghavan and Clark D. Thompson (1987). Randomized rounding: a technique for provably good algorithms and algorithmic proofs. Combinatorica, 7(4), 365-374.",
+    "url": "https://doi.org/10.1007/BF02579324",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduces randomized rounding of LP relaxations, the algorithmic paradigm applied to Weighted Set Cover on L17 Slides 37-41."
+    ]
+  },
+  {
+    "id": "arora-et-al-1998",
+    "title": "Sanjeev Arora, Carsten Lund, Rajeev Motwani, Madhu Sudan, and Mario Szegedy (1998). Proof verification and the hardness of approximation problems. Journal of the ACM, 45(3), 501-555.",
+    "url": "https://doi.org/10.1145/278298.278306",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Establishes the PCP Theorem (NP = PCP(log n, O(1))), proving MAX-3SAT and MAX-SNP-hard problems admit no PTAS unless P = NP."
+    ]
+  },
+  {
+    "id": "feige-1998",
+    "title": "Uriel Feige (1998). A threshold of ln n for approximating set cover. Journal of the ACM, 45(4), 634-652.",
+    "url": "https://doi.org/10.1145/285055.285059",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves Set Cover cannot be approximated within (1 - epsilon) ln n unless NP is contained in DTIME(n^(O(log log n)))."
+    ]
+  },
+  {
+    "id": "hastad-2001",
+    "title": "Johan Hastad (2001). Some optimal inapproximability results. Journal of the ACM, 48(4), 798-859.",
+    "url": "https://doi.org/10.1145/502090.502098",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that approximating MAX-E3SAT (MAX-3CNF) within 7/8 + epsilon is NP-hard for every epsilon > 0, matching the random-assignment bound on L17 Slide 36."
+    ]
+  },
+  {
+    "id": "dinur-steurer-2014",
+    "title": "Irit Dinur and David Steurer (2014). Analytical approach to parallel repetition. Proceedings of the 46th Annual ACM Symposium on Theory of Computing (STOC 2014), pp. 624-633.",
+    "url": "https://doi.org/10.1145/2591796.2591884",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Strengthens Feige (1998) to prove that approximating Set Cover within (1 - epsilon) ln n is NP-hard for every epsilon > 0."
+    ]
+  },
+  {
+    "id": "vazirani-2001",
+    "title": "Vijay V. Vazirani (2001). Approximation Algorithms. Springer-Verlag, Berlin/Heidelberg.",
+    "url": "https://doi.org/10.1007/978-3-662-04565-7",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Standard reference textbook covering Vertex Cover (2-approx via matching and LP rounding), Metric TSP (Double Tree and Christofides), Greedy Set Cover (Chvatal pricing), and LP randomized rounding."
+    ]
+  },
+  {
+    "id": "williamson-shmoys-2011",
+    "title": "David P. Williamson and David B. Shmoys (2011). The Design of Approximation Algorithms. Cambridge University Press.",
+    "url": "https://doi.org/10.1017/CBO9780511921735",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Standard reference textbook detailing Vertex Cover, Gonzalez k-center/k-cluster, Double Tree and Christofides Metric TSP, general TSP inapproximability, MAX-3SAT conditional expectations, and Set Cover randomized rounding."
+    ]
+  },
+  {
+    "id": "savitch-1970",
+    "title": "Walter J. Savitch (1970). Relationships between nondeterministic and deterministic tape complexities. Journal of Computer and System Sciences, 4(2), 177-192.",
+    "url": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves Savitch's Theorem: NSPACE(f(n)) is contained in SPACE(f^2(n)) for space-constructible f(n) >= log n, implying PSPACE = NPSPACE."
+    ]
+  },
+  {
+    "id": "stockmeyer-meyer-1973",
+    "title": "Larry J. Stockmeyer and Albert R. Meyer (1973). Word problems requiring exponential time: preliminary report. Proceedings of the 5th Annual ACM Symposium on Theory of Computing (STOC 1973), pp. 1-9.",
+    "url": "https://doi.org/10.1145/800125.804029",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that TQBF (True Quantified Boolean Formulas) is PSPACE-complete via the universal-quantifier folding construction.",
+      "Proves that regular-expression / NFA universality (ALL_NFA) is PSPACE-complete."
+    ]
+  },
+  {
+    "id": "schaefer-1978",
+    "title": "Thomas J. Schaefer (1978). On the complexity of some two-person perfect-information games. Journal of Computer and System Sciences, 16(2), 185-225.",
+    "url": "https://doi.org/10.1016/0022-0000(78)90045-4",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduces Generalized Geography (GG) and proves it PSPACE-complete by polynomial-time reduction from TQBF / Formula Game."
+    ]
+  },
+  {
+    "id": "lichtenstein-sipser-1980",
+    "title": "David Lichtenstein and Michael Sipser (1980). Go is polynomial-space hard. Journal of the ACM, 27(2), 393-401.",
+    "url": "https://doi.org/10.1145/322186.322201",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves Planar Generalized Geography is PSPACE-complete and uses it to prove generalized n x n Go is PSPACE-hard."
+    ]
+  },
+  {
+    "id": "fraenkel-lichtenstein-1981",
+    "title": "Aviezri S. Fraenkel and David Lichtenstein (1981). Computing a perfect strategy for n x n chess requires time exponential in n. Journal of Combinatorial Theory, Series A, 31(2), 199-214.",
+    "url": "https://doi.org/10.1016/0097-3165(81)90016-9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proves that deciding winning positions in generalized n x n chess (without a polynomial move cap) is EXPTIME-complete, contextualizing L19 Slide 4."
+    ]
+  },
+  {
+    "id": "immerman-1988",
+    "title": "Neil Immerman (1988). Nondeterministic space is closed under complementation. SIAM Journal on Computing, 17(5), 935-938.",
+    "url": "https://doi.org/10.1137/0217058",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proves NSPACE(f(n)) = coNSPACE(f(n)) for f(n) >= log n (and hence NL = coNL) via inductive counting; co-recipient of the 1995 Godel Prize."
+    ]
+  },
+  {
+    "id": "szelepcsenyi-1988",
+    "title": "Robert Szelepcsenyi (1988; preprint Bulletin of the EATCS, 1987). The method of forced enumeration for nondeterministic automata. Acta Informatica, 26(3), 279-284.",
+    "url": "https://doi.org/10.1007/BF00299636",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proves closure of nondeterministic space classes (NL = coNL and context-sensitive languages) under complementation; co-recipient of the 1995 Godel Prize."
+    ]
+  }
+]

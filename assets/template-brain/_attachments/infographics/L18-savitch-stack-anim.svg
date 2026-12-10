@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <style>
+    .s1 { animation: st1 14s infinite; }
+    .s2 { animation: st2 14s infinite; }
+    .s3 { animation: st3 14s infinite; }
+    .s4 { animation: st4 14s infinite; }
+    .s5 { animation: st5 14s infinite; }
+    .k1 { animation: ca1 14s infinite; }
+    .k2 { animation: ca2 14s infinite; }
+    .k3 { animation: ca3 14s infinite; }
+    .k4 { animation: ca4 14s infinite; }
+    .k5 { animation: ca5 14s infinite; }
+    @keyframes st1 { 0%,100%{opacity:1} }
+    @keyframes st2 { 0%,14%{opacity:0} 18%,54%{opacity:1} 58%,100%{opacity:0} }
+    @keyframes st3 { 0%,30%{opacity:0} 34%,46%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes st4 { 0%,56%{opacity:0} 60%,100%{opacity:1} }
+    @keyframes st5 { 0%,70%{opacity:0} 74%,100%{opacity:1} }
+    @keyframes ca1 { 0%,16%{opacity:1} 18%,100%{opacity:0} }
+    @keyframes ca2 { 0%,16%{opacity:0} 18%,32%{opacity:1} 34%,100%{opacity:0} }
+    @keyframes ca3 { 0%,32%{opacity:0} 34%,56%{opacity:1} 58%,100%{opacity:0} }
+    @keyframes ca4 { 0%,56%{opacity:0} 58%,72%{opacity:1} 74%,100%{opacity:0} }
+    @keyframes ca5 { 0%,72%{opacity:0} 74%,100%{opacity:1} }
+  </style>
+  <rect x="8" y="8" width="944" height="524" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L18 Animated: Savitch's CANYIELD Stack Reuse - O(f(n)^2) Space</text>
+  <text x="480" y="65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Testing c0 -&gt; c7 in &lt;= 8 steps: left and right recursive halves overwrite the EXACT SAME stack slots</text>
+
+  <!-- Left panel: Path & Midpoint Halving -->
+  <rect x="26" y="84" width="444" height="328" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="248" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Configuration Path (b = 8 steps)</text>
+
+  <!-- Horizontal path c0 -> c7 -->
+  <g stroke="#5f6368" stroke-width="2.5">
+    <line x1="60" y1="180" x2="438" y2="180"/>
+  </g>
+  <!-- Left half highlight -->
+  <rect x="44" y="150" width="218" height="60" rx="10" fill="#d3e3fd" fill-opacity="0.55" stroke="#1a73e8" stroke-width="2" class="s2"/>
+  <!-- Right half highlight -->
+  <rect x="234" y="150" width="220" height="60" rx="10" fill="#ceead6" fill-opacity="0.55" stroke="#188038" stroke-width="2" class="s4"/>
+
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <circle cx="60" cy="180" r="16" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/><text x="60" y="185" fill="#1d1d1f">c0</text>
+    <circle cx="114" cy="180" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="114" y="185" fill="#1d1d1f">c1</text>
+    <circle cx="168" cy="180" r="16" fill="#feefc3" stroke="#b06000" stroke-width="2.5"/><text x="168" y="185" fill="#1d1d1f">c2</text>
+    <circle cx="222" cy="180" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="222" y="185" fill="#1d1d1f">c3</text>
+    <circle cx="276" cy="180" r="16" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5"/><text x="276" y="185" fill="#7b1fa2">c4</text>
+    <circle cx="330" cy="180" r="16" fill="#fbfaf7" stroke="#5f6368" stroke-width="2"/><text x="330" y="185" fill="#1d1d1f">c5</text>
+    <circle cx="384" cy="180" r="16" fill="#feefc3" stroke="#b06000" stroke-width="2.5"/><text x="384" y="185" fill="#1d1d1f">c6</text>
+    <circle cx="438" cy="180" r="16" fill="#ceead6" stroke="#188038" stroke-width="2.5"/><text x="438" y="185" fill="#188038">c7</text>
+  </g>
+  <text x="276" y="230" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">c_mid = c4</text>
+
+  <!-- Complexity comparison box -->
+  <rect x="44" y="254" width="408" height="140" rx="10" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="58" y="280" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Space Budget Analysis</text>
+  <text x="58" y="306" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">Naive DFS stack:  2^O(f(n))  (too huge!)</text>
+  <text x="58" y="332" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">Savitch depth:    log2(t) = O(f(n))</text>
+  <text x="58" y="356" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">Frame width:      1 config = O(f(n))</text>
+  <text x="58" y="382" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">Total Space:      O(f(n)) * O(f(n)) = O(f^2(n))</text>
+
+  <!-- Right panel: Reusable Call Stack Slots -->
+  <rect x="488" y="84" width="444" height="328" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="710" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#7b1fa2">Reusable Call Stack (slots for b = 8, 4, 2)</text>
+
+  <!-- Slot 1 (always active) -->
+  <rect x="512" y="132" width="396" height="66" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5" class="s1"/>
+  <text x="528" y="156" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">Slot 1 (depth 1): CANYIELD(c0, c7, b=8)</text>
+  <text x="528" y="182" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Testing c_mid = c4   [O(f(n)) cells]</text>
+
+  <!-- Slot 2: Left half vs Right half (SAME PHYSICAL SLOT!) -->
+  <rect x="512" y="214" width="396" height="66" rx="10" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="710" y="252" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#9aa0a6">Slot 2 (depth 2): [empty]</text>
+
+  <g class="s2">
+    <rect x="512" y="214" width="396" height="66" rx="10" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.5"/>
+    <text x="528" y="238" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">Slot 2 (LEFT):  CANYIELD(c0, c4, b=4)</text>
+    <text x="528" y="264" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Trying c_mid = c2</text>
+  </g>
+  <g class="s4">
+    <rect x="512" y="214" width="396" height="66" rx="10" fill="#ceead6" stroke="#188038" stroke-width="2.5"/>
+    <text x="528" y="238" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">Slot 2 (REUSED!): CANYIELD(c4, c7, b=4)</text>
+    <text x="528" y="264" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Left popped! Same cells test c_mid = c6</text>
+  </g>
+
+  <!-- Slot 3: Left leaf vs Right leaf (SAME PHYSICAL SLOT!) -->
+  <rect x="512" y="296" width="396" height="66" rx="10" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="710" y="334" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#9aa0a6">Slot 3 (depth 3): [empty]</text>
+
+  <g class="s3">
+    <rect x="512" y="296" width="396" height="66" rx="10" fill="#feefc3" stroke="#b06000" stroke-width="2.5"/>
+    <text x="528" y="320" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">Slot 3 (LEFT):  CANYIELD(c0, c2, b=2)</text>
+    <text x="528" y="346" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">b=1 calls c0-&gt;c1, c1-&gt;c2 OK! TRUE &amp; POP</text>
+  </g>
+  <g class="s5">
+    <rect x="512" y="296" width="396" height="66" rx="10" fill="#ceead6" stroke="#188038" stroke-width="3"/>
+    <text x="528" y="320" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">Slot 3 (REUSED!): CANYIELD(c6, c7, b=2)</text>
+    <text x="528" y="346" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">Both halves TRUE =&gt; ACCEPT! Peak = 4 levels</text>
+  </g>
+
+  <text x="710" y="394" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Notice: Stack height NEVER exceeds log2(b) + 1</text>
+
+  <!-- Synced caption bar -->
+  <rect x="26" y="426" width="908" height="44" rx="10" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="480" y="454" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" class="k1">Step 1: Call CANYIELD(c0, c7, 8). Pick midpoint c4 (uses Slot 1).</text>
+  <text x="480" y="454" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8" class="k2">Step 2: Recurse on LEFT half CANYIELD(c0, c4, 4) in Slot 2.</text>
+  <text x="480" y="454" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000" class="k3">Step 3: Finish c0-&gt;c2-&gt;c4 in Slot 3. Left half TRUE -&gt; ERASE Slots 2 &amp; 3!</text>
+  <text x="480" y="454" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038" class="k4">Step 4: Recurse on RIGHT half CANYIELD(c4, c7, 4) REUSING Slot 2!</text>
+  <text x="480" y="454" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038" class="k5">Step 5: Right half TRUE reusing Slot 3 -&gt; ACCEPT using only O(f(n)^2) space!</text>
+
+  <text x="480" y="508" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#5f6368">Takeaway: Exponentially many calls execute over time, yet only O(f(n)) frames ever coexist on the stack at once.</text>
+</svg>

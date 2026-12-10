@@ -1,0 +1,59 @@
+Chapter 0	math-foundations	Mathematical Foundations
+Chapter 0	math-prelims	Sets, sequences & functions
+Chapter 0	math-proofs	Proof techniques
+Chapter 1.1	finite-automata	Finite Automata
+Chapter 1.1	fa-intro	What is a finite automaton?
+Chapter 1.1	fa-formal	Formal definition
+Chapter 1.1	fa-lab	Lab: Build & run a DFA
+Chapter 1.1	fa-builder	Lab: Design your own machine
+Chapter 1.2	nondeterminism	Nondeterminism
+Chapter 1.2	nfa-intro	Nondeterministic computation
+Chapter 1.2	nfa-equiv	NFAs = DFAs
+Chapter 1.2	nfa-lab	Lab: Explore an NFA
+Chapter 1.2	nfa-subset	Lab: NFA → DFA conversion
+Chapter 1.3	regular-expressions	Regular Expressions
+Chapter 1.3	re-intro	The regular operations
+Chapter 1.3	re-equiv	Equivalence with finite automata
+Chapter 1.3	re-lab	Lab: Regex playground
+Chapter 1 · Minimization	minimization	DFA Minimization
+Chapter 1 · Minimization	min-intro	Distinguishable states
+Chapter 1 · Minimization	min-lab	Lab: Minimize a DFA
+Chapter 1.4	nonregular	Nonregular Languages
+Chapter 1.4	pl-intro	The pumping lemma
+Chapter 1.4	pl-lab	Lab: Pump a string
+Chapter 2	context-free	Context-Free Languages
+Chapter 2	cfg-intro	Context-free grammars
+Chapter 2	cfg-lab	Lab: Derive with a grammar
+Chapter 2	pda-intro	Pushdown automata
+Chapter 2	pda-lab	Lab: Run a pushdown automaton
+Chapter 2	cnf-intro	Chomsky normal form
+Chapter 2	cyk-lab	Lab: CYK parsing
+Chapter 2	cfl-pumping	Pumping lemma for CFLs
+Chapter 3	turing-machines	Turing Machines
+Chapter 3	tm-intro	The Turing machine model
+Chapter 3	tm-lab	Lab: Run a Turing machine
+Chapter 3	tm-variants	Variants of Turing machines
+Chapter 4	decidability	Decidability
+Chapter 4	dec-intro	Decidable languages
+Chapter 4	dec-halting	The halting problem
+Chapter 4	dec-reduction	Lab: The halting argument
+Chapter 5	reducibility	Reducibility
+Chapter 5	red-mapping	Mapping reducibility
+Chapter 5	rice	Rice’s theorem
+Chapter 5	pcp-intro	The Post Correspondence Problem
+Chapter 5	pcp-lab	Lab: PCP puzzle
+Chapter 6	advanced-computability	Advanced Computability
+Chapter 6	recursion-thm	The recursion theorem
+Chapter 6	kolmogorov	Kolmogorov complexity
+Chapter 7	complexity	Time Complexity
+Chapter 7	p-np	P and NP
+Chapter 7	np-complete	NP-completeness
+Chapter 7	np-lab	Lab: SAT & the P vs NP gap
+Chapter 7	redmap-lab	Lab: Reduction map (3SAT → CLIQUE)
+Chapter 8	space-complexity	Space Complexity
+Chapter 8	space-intro	Space, PSPACE & games
+Chapter 8	savitch	Savitch’s theorem
+Chapter 8	l-nl	L, NL, and NL = coNL
+Chapter 9	intractability	Intractability
+Chapter 9	hierarchy-thm	The hierarchy theorems
+Chapter 9	beyond	The wider landscape

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/>
+    </marker>
+    <style>
+      .n { font: 600 13px ui-monospace, Menlo, monospace; fill: #1d1d1f; }
+      .e { stroke: #5f6368; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .g { font: 12px system-ui, -apple-system, sans-serif; fill: #5f6368; }
+      .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="620" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">Reduction Atlas: arrows point toward the problem being proved hard</text>
+  <text x="480" y="64" text-anchor="middle" font-size="14" fill="#5f6368">A → B means A ≤ B: a solver for B would solve A, so hardness flows along the arrow</text>
+
+  <!-- Column 1: undecidability -->
+  <rect x="20" y="84" width="296" height="476" rx="14" fill="#fff" stroke="#1a73e8" stroke-width="1.6"/>
+  <text x="168" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#1a73e8">Undecidable (≤m)</text>
+  <g>
+    <rect x="108" y="124" width="120" height="34" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/><text x="168" y="146" text-anchor="middle" class="n">A_TM</text>
+    <text x="168" y="174" text-anchor="middle" class="g">root: diagonalization (L10)</text>
+    <rect x="36" y="210" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="92" y="231" text-anchor="middle" class="n">HALT_TM</text>
+    <rect x="188" y="210" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="244" y="231" text-anchor="middle" class="n">co-E_TM</text>
+    <rect x="36" y="290" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="92" y="311" text-anchor="middle" class="n">REGULAR_TM</text>
+    <rect x="188" y="290" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="244" y="311" text-anchor="middle" class="n">EQ_TM</text>
+    <rect x="36" y="380" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="92" y="401" text-anchor="middle" class="n">co-E_LBA</text>
+    <rect x="188" y="380" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="244" y="401" text-anchor="middle" class="n">co-ALL_CFG</text>
+    <rect x="112" y="476" width="112" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="168" y="497" text-anchor="middle" class="n">MPCP → PCP</text>
+    <text x="168" y="440" text-anchor="middle" class="g">computation histories (L12)</text>
+  </g>
+  <path class="e flow" d="M140 182 L100 208"/>
+  <path class="e flow" d="M196 182 L236 208"/>
+  <path class="e flow" d="M124 182 C 60 220 60 250 84 288"/>
+  <path class="e" d="M244 242 L244 288"/>
+  <text x="238" y="270" class="g" text-anchor="end">E_TM ≤ EQ_TM</text>
+  <path class="e flow" d="M150 182 C 40 260 40 330 80 378"/>
+  <path class="e flow" d="M186 182 C 300 260 300 330 252 378"/>
+  <path class="e flow" d="M168 182 C 168 300 168 420 168 474"/>
+
+  <!-- Column 2: NP -->
+  <rect x="332" y="84" width="356" height="476" rx="14" fill="#fff" stroke="#d93025" stroke-width="1.6"/>
+  <text x="510" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#d93025">NP-complete (≤p)</text>
+  <rect x="450" y="124" width="120" height="34" rx="8" fill="#fad2cf" stroke="#d93025" stroke-width="2"/><text x="510" y="146" text-anchor="middle" class="n">SAT</text>
+  <text x="576" y="146" class="g">Cook-Levin (L14)</text>
+  <rect x="460" y="190" width="100" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="510" y="211" text-anchor="middle" class="n">3SAT</text>
+  <rect x="344" y="270" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="396" y="291" text-anchor="middle" class="n">INDEP-SET</text>
+  <rect x="460" y="270" width="100" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="510" y="291" text-anchor="middle" class="n">DIR-HAM</text>
+  <rect x="572" y="270" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="624" y="291" text-anchor="middle" class="n">SUBSET-SUM</text>
+  <rect x="344" y="350" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="396" y="371" text-anchor="middle" class="n">VERTEX-COV</text>
+  <rect x="460" y="350" width="100" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="510" y="371" text-anchor="middle" class="n">HAM-CYCLE</text>
+  <rect x="572" y="350" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="624" y="371" text-anchor="middle" class="n">KNAPSACK</text>
+  <rect x="344" y="430" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="396" y="451" text-anchor="middle" class="n">SET-COVER</text>
+  <rect x="460" y="430" width="100" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="510" y="451" text-anchor="middle" class="n">TSP</text>
+  <rect x="572" y="430" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="624" y="451" text-anchor="middle" class="n">3-COLOR</text>
+  <rect x="344" y="500" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="396" y="521" text-anchor="middle" class="n">CLIQUE</text>
+  <rect x="572" y="500" width="104" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="624" y="521" text-anchor="middle" class="n">CLUSTERING</text>
+  <path class="e flow" d="M510 158 L510 188"/>
+  <path class="e flow" d="M490 222 L410 268"/>
+  <path class="e flow" d="M510 222 L510 268"/>
+  <path class="e flow" d="M530 222 L610 268"/>
+  <path class="e" d="M396 302 L396 348"/>
+  <text x="402" y="330" class="g">≡ (complement)</text>
+  <path class="e" d="M510 302 L510 348"/>
+  <path class="e" d="M624 302 L624 348"/>
+  <path class="e" d="M396 382 L396 428"/>
+  <path class="e" d="M510 382 L510 428"/>
+  <path class="e flow" d="M560 214 C 700 260 700 400 652 428"/>
+  <path class="e" d="M624 462 L624 498"/>
+  <path class="e" d="M372 302 C 330 380 330 460 372 498"/>
+  <text x="352" y="548" class="g">IS ≡ CLIQUE on the complement graph</text>
+
+  <!-- Column 3: PSPACE -->
+  <rect x="704" y="84" width="236" height="476" rx="14" fill="#fff" stroke="#7b1fa2" stroke-width="1.6"/>
+  <text x="822" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#7b1fa2">PSPACE-complete (≤p)</text>
+  <rect x="762" y="124" width="120" height="34" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/><text x="822" y="146" text-anchor="middle" class="n">TQBF</text>
+  <text x="822" y="174" text-anchor="middle" class="g">root: ∀ reuses space (L19)</text>
+  <rect x="752" y="230" width="140" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="822" y="251" text-anchor="middle" class="n">FORMULA-GAME</text>
+  <rect x="752" y="330" width="140" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="822" y="351" text-anchor="middle" class="n">GEN-GEOGRAPHY</text>
+  <rect x="752" y="430" width="140" height="32" rx="8" fill="#fff" stroke="#1d1d1f"/><text x="822" y="451" text-anchor="middle" class="n">Go (n×n)</text>
+  <path class="e flow" d="M822 182 L822 228"/>
+  <path class="e flow" d="M822 262 L822 328"/>
+  <path class="e flow" d="M822 362 L822 428"/>
+  <text x="830" y="300" class="g">diamond per variable</text>
+  <text x="830" y="400" class="g">Lichtenstein-Sipser</text>
+
+  <rect x="20" y="572" width="920" height="36" rx="10" fill="#feefc3" stroke="#b06000"/>
+  <text x="480" y="596" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Takeaway: to prove NEW is hard, show KNOWN ≤ NEW. Then prove both directions of the iff, and the reduction's own cost.</text>
+</svg>

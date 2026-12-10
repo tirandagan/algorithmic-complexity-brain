@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="GNFA bypass rule and a full state-elimination run on Sipser's three-state DFA">
+<defs><marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d1d1f"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/></marker><marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b06000"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/></marker></defs><rect x="4" y="4" width="952" height="712" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+<text x="480.0" y="40.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >L04 · GNFA State Elimination: Rip One State, Reroute Every Pair</text>
+<text x="480.0" y="64.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >Kleene's theorem, part II (Lemma 1.60): DFA → GNFA → regular expression (L04 slides 6-12)</text>
+<rect x="24" y="84" width="450" height="290" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="249.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >The bypass rule for one ordered pair (qᵢ, qⱼ)</text>
+<ellipse cx="84" cy="156" rx="26" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="84.0" y="161.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >qᵢ</text>
+<ellipse cx="414" cy="156" rx="26" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="414.0" y="161.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >qⱼ</text>
+<ellipse cx="249" cy="252" rx="38" ry="22" fill="#fce8e6" stroke="#d93025" stroke-width="2.0" />
+<text x="249.0" y="257.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >q_rip</text>
+<path d="M 111.0 156.0 Q 249.0 156.0 385.0 156.0" fill="none" stroke="#5f6368" stroke-width="2.2" marker-end="url(#arr-muted)" />
+<text x="248.5" y="147.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >R₄</text>
+<path d="M 108.9 164.8 Q 175.6 188.4 225.4 231.6" fill="none" stroke="#1a73e8" stroke-width="2.4" marker-end="url(#arr-blue)" />
+<text x="178.4" y="186.5" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1a73e8" text-anchor="middle" xml:space="preserve" >R₁</text>
+<path d="M 271.0 233.0 Q 322.4 188.4 387.2 165.5" fill="none" stroke="#188038" stroke-width="2.4" marker-end="url(#arr-green)" />
+<text x="318.7" y="187.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#188038" text-anchor="middle" xml:space="preserve" >R₃</text>
+<path d="M 260.7 273.9 C 277.0 303.8 220.1 305.6 236.4 275.8" fill="none" stroke="#d93025" stroke-width="2.4" marker-end="url(#arr-red)" />
+<text x="249.0" y="313.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#d93025" text-anchor="middle" xml:space="preserve" >R₂</text>
+<text x="249.0" y="342.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >new label on (qᵢ, qⱼ) after ripping q_rip:</text>
+<text x="249.0" y="364.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" xml:space="preserve"><tspan fill="#5f6368">R₄</tspan><tspan fill="#1d1d1f"> ∪ </tspan><tspan fill="#1a73e8">R₁</tspan><tspan fill="#1d1d1f">(</tspan><tspan fill="#d93025">R₂</tspan><tspan fill="#1d1d1f">)*</tspan><tspan fill="#188038">R₃</tspan></text>
+<rect x="486" y="84" width="450" height="290" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="711.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Do it for every pair, then simplify</text>
+<text x="506.0" y="140.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >For all qᵢ ≠ q_accept, qⱼ ≠ q_start in Q − {q_rip}:</text>
+<text x="506.0" y="163.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >• both (qᵢ, qⱼ) and (qⱼ, qᵢ)</text>
+<text x="506.0" y="186.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >• self-loops (qᵢ, qᵢ) via qᵢ → q_rip → qᵢ</text>
+<text x="506.0" y="209.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >• pairs that touch q_start or q_accept</text>
+<text x="506.0" y="232.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Algebra that keeps labels short:</text>
+<text x="506.0" y="256.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >∅ ∪ R = R     R∅ = ∅R = ∅</text>
+<text x="506.0" y="279.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >∅* = ε        εR = Rε = R</text>
+<text x="506.0" y="302.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >R₁ = ∅ or R₃ = ∅ ⇒ label stays R₄</text>
+<text x="506.0" y="325.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038" text-anchor="start" xml:space="preserve" >Claim 1.65: L(G′) = L(G); induct on |Q|.</text>
+<text x="506.0" y="348.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#188038" text-anchor="start" xml:space="preserve" >Stop at 2 states: the label on (s, a) is the answer.</text>
+<rect x="24" y="386" width="912" height="300" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="480.0" y="410.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Sipser's DFA (Example 1.68; L04 slides 6-9) as a GNFA, ripped in the order 3, 2, 1</text>
+<ellipse cx="58" cy="500" rx="18" ry="18" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="58.0" y="505.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >s</text>
+<ellipse cx="150" cy="500" rx="20" ry="20" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="150.0" y="505.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+<ellipse cx="310" cy="500" rx="20" ry="20" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="310.0" y="505.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >2</text>
+<ellipse cx="396" cy="612" rx="18" ry="18" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="396.0" y="617.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >a</text>
+<ellipse cx="230" cy="612" rx="20" ry="20" fill="#fce8e6" stroke="#d93025" stroke-width="2.0" />
+<text x="230.0" y="617.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >3</text>
+<path d="M 77.0 500.0 Q 104.0 500.0 127.0 500.0" fill="none" stroke="#7b1fa2" stroke-width="1.8" marker-end="url(#arr-violet)" />
+<text x="103.0" y="492.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε</text>
+<path d="M 170.6 495.9 Q 230.0 484.0 287.4 495.5" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="229.5" y="483.1" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 289.4 504.1 Q 230.0 516.0 172.6 504.5" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="230.5" y="527.4" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 158.6 519.2 Q 178.6 564.1 213.2 596.3" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="172.5" y="573.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 221.4 592.8 Q 201.4 547.9 166.8 515.7" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="207.5" y="549.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 239.1 593.1 Q 260.2 549.0 293.6 516.1" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="253.5" y="550.1" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 300.1 481.5 C 283.8 451.6 337.1 449.9 320.8 479.7" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="310.0" y="451.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 322.8 516.7 Q 353.0 556.0 383.2 595.3" fill="none" stroke="#7b1fa2" stroke-width="1.8" marker-end="url(#arr-violet)" />
+<text x="343.5" y="568.6" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε</text>
+<path d="M 251.0 612.0 Q 313.0 612.0 375.0 612.0" fill="none" stroke="#7b1fa2" stroke-width="1.8" marker-end="url(#arr-violet)" />
+<text x="313.0" y="604.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε</text>
+<text x="230.0" y="656.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >missing pairs carry ∅ (not drawn)</text>
+<text x="440.0" y="432.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#d93025">rip 3</tspan><tspan fill="#5f6368">  (R₂ = ∅, so R₂* = ε)</tspan></text>
+<text x="440.0" y="456.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#1d1d1f">(1,1) ← bb   (1,2) ← a ∪ ba   (1,a) ← b</tspan></text>
+<text x="440.0" y="490.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#d93025">rip 2</tspan><tspan fill="#5f6368">  (R₂ = b)</tspan></text>
+<text x="440.0" y="514.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#1d1d1f">(1,1) ← bb ∪ (a∪ba)b*a</tspan></text>
+<text x="440.0" y="536.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#1d1d1f">(1,a) ← b ∪ (a∪ba)b*</tspan></text>
+<text x="440.0" y="570.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#d93025">rip 1</tspan><tspan fill="#5f6368">  (R₂ = bb ∪ (a∪ba)b*a)</tspan></text>
+<text x="440.0" y="594.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#1d1d1f">(s,a) ← </tspan><tspan fill="#188038">(bb∪(a∪ba)b*a)*(b∪(a∪ba)b*)</tspan></text>
+<text x="440.0" y="618.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" text-anchor="start" xml:space="preserve"><tspan fill="#188038">27 symbols</tspan></text>
+<text x="44.0" y="676.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#b06000" text-anchor="start" xml:space="preserve" >Order 1, 2, 3 (Sipser):</text>
+<text x="222.0" y="676.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >a(b∪aa)*∪(b∪a(b∪aa)*ab)(bb∪(a∪ba)(b∪aa)*ab)*(ε∪(a∪ba)(b∪aa)*)</text>
+<text x="916.0" y="676.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#b06000" text-anchor="end" xml:space="preserve" >61 symbols</text>
+<text x="480.0" y="708.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Takeaway: every elimination order gives the same language; only the size changes, and the blow-up can be exponential.</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <style>
+    .case-no { animation: showNo 10s infinite; opacity: 0; }
+    .case-yes { animation: showYes 10s infinite; opacity: 0; }
+    .knob { animation: moveKnob 10s infinite; }
+    @keyframes showNo { 0%,46% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes showYes { 0%,48% { opacity: 0; } 52%,100% { opacity: 1; } }
+    @keyframes moveKnob {
+      0%,46% { transform: translateX(0px); fill: #d93025; }
+      52%,100% { transform: translateX(64px); fill: #188038; }
+    }
+  </style>
+  <defs>
+    <marker id="arr10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L10 · Animated: The Auxiliary-Machine Switch (A_TM ≤ REGULAR_TM)</text>
+  <text x="32" y="64" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">How ⟨M₁⟩ converts a single bit ("does M accept w?") into a global language property ("is L(M₁) regular?")</text>
+
+  <!-- TOP: Toggle Switch Banner -->
+  <rect x="28" y="82" width="904" height="72" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="52" y="124" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">Hidden Truth: Does M accept w?</text>
+
+  <!-- Switch track -->
+  <text x="336" y="124" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">NO</text>
+  <rect x="372" y="102" width="104" height="34" rx="17" fill="#f0eee9" stroke="#5f6368" stroke-width="2"/>
+  <circle class="knob" cx="392" cy="119" r="13"/>
+  <text x="488" y="124" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">YES</text>
+
+  <!-- Synced Banner State -->
+  <text class="case-no" x="560" y="124" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">Case A: M does not accept w</text>
+  <text class="case-yes" x="560" y="124" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">Case B: M accepts w</text>
+
+  <!-- MIDDLE LEFT: Code of M1 -->
+  <rect x="28" y="170" width="380" height="296" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+  <text x="44" y="198" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1a73e8">Constructed Source Code ⟨M₁⟩</text>
+  <rect x="44" y="212" width="348" height="148" rx="8" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.2"/>
+  <text x="58" y="238" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">M₁(x):</text>
+  <text x="72" y="264" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#7b1fa2">1. If x has form 0ⁿ1ⁿ:</text>
+  <text x="96" y="286" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">ACCEPT</text>
+  <text x="72" y="314" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">2. Else run M(w):</text>
+  <text x="96" y="336" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">if M accepts w → ACCEPT</text>
+
+  <rect x="44" y="376" width="348" height="72" rx="8" fill="#feefc3" fill-opacity="0.55" stroke="#b06000" stroke-width="1.2"/>
+  <text x="58" y="400" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b06000">Same exact template for E_TM:</text>
+  <text x="58" y="424" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">M₁(x): if x≠w REJ; else M(w)</text>
+  <text x="58" y="442" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">L(M₁) = ∅  or  {w}</text>
+
+  <!-- Arrow to L(M1) -->
+  <line x1="414" y1="318" x2="452" y2="318" stroke="#5f6368" stroke-width="2.5" marker-end="url(#arr10)"/>
+
+  <!-- MIDDLE RIGHT: Resulting Language L(M1) + Verdict of R -->
+  <rect x="458" y="170" width="474" height="296" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="474" y="198" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Resulting Language L(M₁) &amp; Decider Verdict</text>
+
+  <!-- Case A visual (Non-regular {0^n 1^n}) -->
+  <g class="case-no">
+    <polygon points="560,240 620,224 670,256 710,230 740,290 695,336 625,322 555,342 520,290" fill="#fad2cf" stroke="#d93025" stroke-width="2.5"/>
+    <text x="630" y="282" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#d93025">L(M₁) = {0ⁿ1ⁿ}</text>
+    <text x="630" y="306" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">NON-REGULAR (L4 Pumping)</text>
+
+    <rect x="476" y="362" width="438" height="86" rx="8" fill="#fad2cf" fill-opacity="0.55" stroke="#d93025" stroke-width="1.8"/>
+    <text x="492" y="388" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">R(⟨M₁⟩) outputs REJECT</text>
+    <text x="492" y="414" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">→ Decider S outputs REJECT (correctly: ⟨M, w⟩ ∉ A_TM).</text>
+    <text x="492" y="436" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Step 2 of M₁ never accepted any non-0ⁿ1ⁿ string!</text>
+  </g>
+
+  <!-- Case B visual (Regular Σ*) -->
+  <g class="case-yes">
+    <rect x="488" y="220" width="414" height="126" rx="14" fill="#ceead6" stroke="#188038" stroke-width="2.5"/>
+    <text x="695" y="276" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#188038">L(M₁) = Σ*  (ALL strings!)</text>
+    <text x="695" y="304" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">REGULAR (1-state DFA accepts everything!)</text>
+
+    <rect x="476" y="362" width="438" height="86" rx="8" fill="#ceead6" fill-opacity="0.65" stroke="#188038" stroke-width="1.8"/>
+    <text x="492" y="388" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">R(⟨M₁⟩) outputs ACCEPT</text>
+    <text x="492" y="414" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">→ Decider S outputs ACCEPT (correctly: ⟨M, w⟩ ∈ A_TM).</text>
+    <text x="492" y="436" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">So S decides A_TM: contradiction!</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="28" y="484" width="904" height="58" rx="10" fill="#f3e5f5"/>
+  <text x="480" y="508" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2">Takeaway: L(M₁) is regular ⇔ ⟨M, w⟩ ∈ A_TM. Because any nontrivial semantic property can host a two-way switch</text>
+  <text x="480" y="530" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2">like this, Rice's Theorem (1953) generalizes the trick to EVERY nontrivial property of L(M) at once!</text>
+</svg>

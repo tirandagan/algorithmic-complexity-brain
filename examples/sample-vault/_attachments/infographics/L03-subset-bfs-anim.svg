@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Animated breadth-first subset construction on the L03 NFA, ending with five reachable DFA states">
+<defs><marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d1d1f"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/></marker><marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b06000"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/></marker><style>@keyframes only0 { 0%, 10.93% { opacity: 1; } 10.94%, 100% { opacity: 0; } }
+@keyframes from0 { 0%, 99.99% { opacity: 1; } 100.00%, 100% { opacity: 0; } }
+.o0 { animation: only0 32.0s linear infinite; }
+.a0 { animation: from0 32.0s linear infinite; }
+@keyframes only1 { 0%, 10.93% { opacity: 0; } 10.94%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+@keyframes from1 { 0%, 10.93% { opacity: 0; } 10.94%, 100% { opacity: 1; } }
+.o1 { animation: only1 32.0s linear infinite; }
+.a1 { animation: from1 32.0s linear infinite; }
+@keyframes only2 { 0%, 24.99% { opacity: 0; } 25.00%, 40.62% { opacity: 1; } 40.62%, 100% { opacity: 0; } }
+@keyframes from2 { 0%, 24.99% { opacity: 0; } 25.00%, 100% { opacity: 1; } }
+.o2 { animation: only2 32.0s linear infinite; }
+.a2 { animation: from2 32.0s linear infinite; }
+@keyframes only3 { 0%, 40.62% { opacity: 0; } 40.62%, 56.24% { opacity: 1; } 56.25%, 100% { opacity: 0; } }
+@keyframes from3 { 0%, 40.62% { opacity: 0; } 40.62%, 100% { opacity: 1; } }
+.o3 { animation: only3 32.0s linear infinite; }
+.a3 { animation: from3 32.0s linear infinite; }
+@keyframes only4 { 0%, 56.24% { opacity: 0; } 56.25%, 68.74% { opacity: 1; } 68.75%, 100% { opacity: 0; } }
+@keyframes from4 { 0%, 56.24% { opacity: 0; } 56.25%, 100% { opacity: 1; } }
+.o4 { animation: only4 32.0s linear infinite; }
+.a4 { animation: from4 32.0s linear infinite; }
+@keyframes only5 { 0%, 68.74% { opacity: 0; } 68.75%, 82.80% { opacity: 1; } 82.81%, 100% { opacity: 0; } }
+@keyframes from5 { 0%, 68.74% { opacity: 0; } 68.75%, 100% { opacity: 1; } }
+.o5 { animation: only5 32.0s linear infinite; }
+.a5 { animation: from5 32.0s linear infinite; }
+@keyframes only6 { 0%, 82.80% { opacity: 0; } 82.81%, 100% { opacity: 1; } }
+@keyframes from6 { 0%, 82.80% { opacity: 0; } 82.81%, 100% { opacity: 1; } }
+.o6 { animation: only6 32.0s linear infinite; }
+.a6 { animation: from6 32.0s linear infinite; }
+</style></defs><rect x="4" y="4" width="952" height="592" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+<text x="480.0" y="40.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >L03 · Subset Construction, Live: BFS Builds Only Reachable Subsets</text>
+<text x="480.0" y="64.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >NFA N (left), worklist (middle), DFA M growing (right); δ′(R, a) = E(⋃ δ(r, a)) over all r in R</text>
+<rect x="24" y="84" width="420" height="196" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="234.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >NFA N: Q = {A, B, C, D}, F = {D}</text>
+<ellipse cx="74" cy="186" rx="22" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="74.0" y="191.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >A</text>
+<ellipse cx="174" cy="186" rx="22" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="174.0" y="191.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B</text>
+<ellipse cx="274" cy="186" rx="22" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="274.0" y="191.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >C</text>
+<ellipse cx="374" cy="186" rx="22" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<ellipse cx="374" cy="186" rx="18" ry="18" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="374.0" y="191.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >D</text>
+<path d="M 74.0 235.0 L 74.0 211.0" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arr-ink)"/>
+<path d="M 63.2 165.7 C 46.9 135.9 102.0 134.1 85.7 163.9" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="74.0" y="135.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >0,1</text>
+<path d="M 97.0 186.0 Q 124.0 186.0 149.0 186.0" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="123.5" y="177.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >1</text>
+<path d="M 197.0 186.0 Q 224.0 186.0 249.0 186.0" fill="none" stroke="#7b1fa2" stroke-width="1.8" marker-end="url(#arr-violet)" />
+<text x="223.5" y="177.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >0,1,ε</text>
+<path d="M 297.0 186.0 Q 324.0 186.0 349.0 186.0" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="323.5" y="177.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >0,1</text>
+<text x="234.0" y="262.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >ε-closure E(R): add every state reachable by ε-moves</text>
+<g class="o1"><ellipse cx="74" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/></g>
+<g class="o2"><ellipse cx="74" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="174" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="274" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/></g>
+<g class="o3"><ellipse cx="74" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="274" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="374" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/></g>
+<g class="o4"><ellipse cx="74" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="174" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="274" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="374" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/></g>
+<g class="o5"><ellipse cx="74" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/><ellipse cx="374" cy="186" rx="27" ry="27" fill="none" stroke="#b06000" stroke-width="3"/></g>
+<g class="o1"><path d="M 198 186 L 250 186" stroke="#7b1fa2" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/><text x="224.0" y="226.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε adds C</text>
+</g>
+<g class="o3"><path d="M 198 186 L 250 186" stroke="#7b1fa2" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/><text x="224.0" y="226.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε adds C</text>
+</g>
+<g class="o5"><path d="M 198 186 L 250 186" stroke="#7b1fa2" stroke-width="7" stroke-opacity="0.35" stroke-linecap="round"/><text x="224.0" y="226.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2" text-anchor="middle" xml:space="preserve" >ε adds C</text>
+</g>
+<rect x="24" y="292" width="420" height="150" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="234.0" y="316.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Worklist (BFS queue)</text>
+<g class="o0"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ {A} ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 1 of 16</text>
+</g>
+<g class="o1"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ {A,B,C} ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 2 of 16</text>
+<text x="48.0" y="414.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >popped: {A}</text>
+</g>
+<g class="o2"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ {A,C,D}, {A,B,C,D} ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 4 of 16</text>
+<text x="48.0" y="414.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >popped: {A,B,C}</text>
+</g>
+<g class="o3"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ {A,B,C,D}, {A,D} ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 5 of 16</text>
+<text x="48.0" y="414.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >popped: {A,C,D}</text>
+</g>
+<g class="o4"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ {A,D} ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 5 of 16</text>
+<text x="48.0" y="414.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >popped: {A,B,C,D}</text>
+</g>
+<g class="o5"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ ]</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 5 of 16</text>
+<text x="48.0" y="414.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#b06000" text-anchor="start" xml:space="preserve" >popped: {A,D}</text>
+</g>
+<g class="o6"><text x="48.0" y="352.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" fill="#1a73e8" text-anchor="start" xml:space="preserve" >queue [ ]  done</text>
+<text x="48.0" y="384.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >built: 5 of 16 · 11 never created</text>
+</g>
+<rect x="456" y="84" width="480" height="358" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="696.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >DFA M (reachable part of ℘(Q))</text>
+<g class="a0"><ellipse cx="526" cy="200" rx="46" ry="18" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2.2" />
+<text x="526.0" y="205.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >{A}</text>
+<path d="M 526.0 247.0 L 526.0 221.0" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arr-ink)"/>
+</g>
+<g class="a1"><ellipse cx="690" cy="200" rx="46" ry="18" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2.2" />
+<text x="690.0" y="205.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >{A,B,C}</text>
+</g>
+<g class="a2"><ellipse cx="862" cy="200" rx="50" ry="18" fill="#e6f4ea" stroke="#188038" stroke-width="2.2" />
+<ellipse cx="862" cy="200" rx="46" ry="14" fill="none" stroke="#188038" stroke-width="1.5"/>
+<text x="862.0" y="205.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >{A,B,C,D}</text>
+</g>
+<g class="a2"><ellipse cx="862" cy="372" rx="46" ry="18" fill="#e6f4ea" stroke="#188038" stroke-width="2.2" />
+<ellipse cx="862" cy="372" rx="42" ry="14" fill="none" stroke="#188038" stroke-width="1.5"/>
+<text x="862.0" y="377.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >{A,C,D}</text>
+</g>
+<g class="a3"><ellipse cx="690" cy="372" rx="46" ry="18" fill="#e6f4ea" stroke="#188038" stroke-width="2.2" />
+<ellipse cx="690" cy="372" rx="42" ry="14" fill="none" stroke="#188038" stroke-width="1.5"/>
+<text x="690.0" y="377.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >{A,D}</text>
+</g>
+<g class="o1"><ellipse cx="526" cy="200" rx="53" ry="25" fill="none" stroke="#b06000" stroke-width="3.5"/></g>
+<g class="o2"><ellipse cx="690" cy="200" rx="53" ry="25" fill="none" stroke="#b06000" stroke-width="3.5"/></g>
+<g class="o3"><ellipse cx="862" cy="372" rx="53" ry="25" fill="none" stroke="#b06000" stroke-width="3.5"/></g>
+<g class="o4"><ellipse cx="862" cy="200" rx="57" ry="25" fill="none" stroke="#b06000" stroke-width="3.5"/></g>
+<g class="o5"><ellipse cx="690" cy="372" rx="53" ry="25" fill="none" stroke="#b06000" stroke-width="3.5"/></g>
+<g class="a1"><path d="M 516.1 181.4 C 499.8 151.6 553.2 149.7 536.9 179.5" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="526.0" y="153.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >0</text>
+</g>
+<g class="a1"><path d="M 573.0 200.0 Q 608.0 200.0 641.0 200.0" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="607.5" y="191.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+</g>
+<g class="a2"><path d="M 707.6 217.6 Q 776.0 286.0 842.7 352.7" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="785.5" y="280.9" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >0</text>
+</g>
+<g class="a2"><path d="M 737.0 200.0 Q 776.0 200.0 809.0 200.0" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="774.5" y="191.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+</g>
+<g class="a3"><path d="M 815.0 372.0 Q 776.0 372.0 739.0 372.0" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="776.5" y="391.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >0</text>
+</g>
+<g class="a3"><path d="M 866.8 353.1 Q 884.0 286.0 867.3 220.9" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="889.5" y="291.7" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+</g>
+<g class="a4"><path d="M 857.2 218.9 Q 840.0 286.0 856.7 351.1" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="834.5" y="290.8" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >0</text>
+</g>
+<g class="a4"><path d="M 852.1 181.4 C 835.8 151.5 889.2 149.6 872.9 179.5" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="862.0" y="153.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+</g>
+<g class="a5"><path d="M 673.1 354.3 Q 608.0 286.0 544.5 219.4" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="618.5" y="282.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >0</text>
+</g>
+<g class="a5"><path d="M 690.0 353.0 Q 690.0 286.0 690.0 221.0" fill="none" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#arr-ink)" />
+<text x="678.0" y="291.7" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+</g>
+<rect x="24" y="454" width="912" height="100" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<g class="o0"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 0 · start state q₀′ = E({A}) = {A}, because A has no ε-moves. Enqueue {A}.</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Accept states of M will be exactly the subsets R with R ∩ F ≠ ∅, i.e. the subsets that contain D.</text>
+</g>
+<g class="o1"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 1 · pop {A}. On 0: A → A gives {A} (self-loop). On 1: A → {A, B},</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >then the ε-closure adds C (B →ε C): new subset {A,B,C}. Enqueue it.</text>
+</g>
+<g class="o2"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 2 · pop {A,B,C}. On 0: A → A, B → C, C → D gives {A,C,D} (accepting, contains D).</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >On 1: A → {A,B}, B → C, C → D gives {A,B,C,D} (accepting). Two new subsets enqueued.</text>
+</g>
+<g class="o3"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 3 · pop {A,C,D}. On 0: A → A, C → D, D has no move: {A,D} (new, accepting).</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >On 1: {A,B,D}, then ε adds C: {A,B,C,D}, already built. Enqueue {A,D}.</text>
+</g>
+<g class="o4"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 4 · pop {A,B,C,D}. On 0: {A,C,D} (built). On 1: {A,B,C,D} again (self-loop).</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >No new subsets.</text>
+</g>
+<g class="o5"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Step 5 · pop {A,D}. On 0: A → A and D dies: {A} (built). On 1: {A,B}, ε adds C: {A,B,C} (built).</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >No new subsets, and the queue is empty.</text>
+</g>
+<g class="o6"><text x="44.0" y="492.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Done · 5 of the 16 subsets are reachable; the other 11 are never created.</text>
+<text x="44.0" y="524.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >This 5-state DFA is already minimal: every pair of its states is distinguished by some suffix.</text>
+</g>
+<text x="480.0" y="584.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Takeaway: the DFA state after reading u is exactly the set of NFA states some clone can occupy after u.</text>
+</svg>

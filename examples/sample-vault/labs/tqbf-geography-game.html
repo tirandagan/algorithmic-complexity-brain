@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TQBF and Generalized Geography Arena — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--ink); }
+    .check-row input { width: auto; margin: 0; }
+    .check-row label { margin: 0; color: var(--ink); font-size: 14px; }
+    .moves { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 36px; }
+    .moves button { font-family: var(--mono); }
+    .moves button.win { border-color: var(--accept); background: var(--accept-soft); }
+    .moves button.lose { border-color: var(--reject); background: var(--reject-soft); }
+    .turn { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
+    .pill.p1 { background: var(--accent-soft); color: var(--accent); }
+    .pill.p2 { background: var(--gold-soft); color: var(--gold); }
+    .pill.over { background: var(--accept-soft); color: var(--accept); }
+    .path { font: 13px/1.5 var(--mono); color: var(--muted); word-break: break-word; }
+    ol.log { font: 13px/1.5 var(--mono); padding-left: 22px; margin: 6px 0 0; max-height: 210px; overflow: auto; }
+    ol.log li { margin-bottom: 4px; }
+    .stage h2 + svg { margin-top: 4px; }
+    .tree-wrap { overflow-x: auto; }
+    .gg-node { cursor: default; }
+    .gg-node.legal { cursor: pointer; }
+    .gg-node:focus { outline: none; }
+    .gg-node:focus-visible circle, .gg-node:focus-visible rect { stroke: var(--accent); stroke-width: 4; }
+    .n-shape { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+    .n-shape.visited { fill: var(--line); stroke: var(--muted); }
+    .n-shape.current { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3.5; }
+    .n-shape.legal { stroke: var(--accent); stroke-dasharray: 5 3; stroke-width: 2.5; }
+    .n-shape.win { fill: var(--accept-soft); stroke: var(--accept); }
+    .n-shape.lose { fill: var(--reject-soft); stroke: var(--reject); }
+    .n-shape.stuck { stroke: var(--reject); stroke-width: 4; }
+    .n-text { fill: var(--ink); font: 600 13px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .n-kind { fill: var(--muted); font: 11px var(--sans); text-anchor: middle; pointer-events: none; }
+    .e-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+    .e-line.used { stroke: var(--accent); stroke-width: 3; }
+    .e-line.back { stroke: var(--violet); stroke-dasharray: 4 3; }
+    .e-line.red { stroke: var(--reject); stroke-width: 3; }
+    .t-node { stroke-width: 1.5; }
+    .t-node.tt { fill: var(--accept-soft); stroke: var(--accept); }
+    .t-node.ff { fill: var(--reject-soft); stroke: var(--reject); }
+    .t-edge { stroke: var(--line); stroke-width: 1.5; }
+    .t-edge.strat { stroke: var(--gold); stroke-width: 3.5; }
+    .t-text { fill: var(--ink); font: 600 12px var(--mono); text-anchor: middle; dominant-baseline: central; }
+    .t-lab { fill: var(--muted); font: 11px var(--mono); text-anchor: middle; }
+    @media (prefers-reduced-motion: no-preference) {
+      .n-shape { transition: fill .25s, stroke .25s; }
+      .n-shape.current { animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse { 50% { stroke-width: 5; } }
+    }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L19 · Sipser 8.3</span>
+    <h1>TQBF and Generalized Geography Arena</h1>
+  </header>
+  <p class="lab-goal">Evaluate a quantified Boolean formula as a game between ∃ and ∀, compile it into Sipser's Generalized Geography graph, and play that graph against an optimal opponent: Player I can force a win exactly when the formula is TRUE.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>1 · Formula game (TQBF)</h2>
+      <label for="qbf-preset">Formula preset</label>
+      <select id="qbf-preset"></select>
+      <label for="qbf-text">QBF (prefix, then matrix; CNF needed for compiling)</label>
+      <input type="text" id="qbf-text" spellcheck="false" autocomplete="off">
+      <p class="muted" style="font-size:12px;margin:6px 0 0">Syntax: <code>A x E y : (x | y) &amp; (!x | !y)</code>. Also accepts ∀ ∃ ¬ ∧ ∨ → ↔.</p>
+      <div class="row">
+        <button id="btn-eval" class="primary" type="button">Evaluate</button>
+        <button id="btn-compile" type="button">Compile to GG</button>
+      </div>
+      <div id="qbf-status" class="status" role="status" aria-live="polite"></div>
+
+      <h2 style="margin-top:18px">2 · Geography arena</h2>
+      <label for="gg-preset">Graph</label>
+      <select id="gg-preset"></select>
+      <label for="role">You play</label>
+      <select id="role">
+        <option value="p1">Player I (the optimal computer plays Player II)</option>
+        <option value="p2">Player II (the optimal computer plays Player I)</option>
+        <option value="watch">Both sides yourself (no computer moves)</option>
+      </select>
+      <div class="check-row">
+        <input type="checkbox" id="show-wins">
+        <label for="show-wins">Show winning (green) and losing (red) moves</label>
+      </div>
+      <div class="row">
+        <button id="btn-step" type="button">Step</button>
+        <button id="btn-play" type="button">Play</button>
+        <button id="btn-reset" type="button">Reset</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin:6px 0 0">Step makes the optimal move for whoever is to move; Play does that until someone is stuck. Moves made by Step or Play do not count toward your challenges.</p>
+      <div id="gg-status" class="status note" role="status" aria-live="polite"></div>
+      <h3>Your legal moves</h3>
+      <div id="move-buttons" class="moves" aria-label="Legal moves"></div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization">
+      <h2>Game graph</h2>
+      <div class="turn" id="turn-bar"></div>
+      <svg id="gg-svg" viewBox="0 0 600 340" role="img" aria-label="Generalized Geography graph"></svg>
+      <div class="path" id="path-line"></div>
+      <h3>Move log</h3>
+      <ol class="log" id="log"></ol>
+      <h2 style="margin-top:16px">Formula game tree</h2>
+      <p class="muted" style="font-size:13px;margin:0">Green = TRUE subformula, red = FALSE. Gold edges are the winning player's strategy (one branch at the winner's nodes, both branches at the opponent's).</p>
+      <div class="tree-wrap"><svg id="tree-svg" viewBox="0 0 600 220" role="img" aria-label="Formula game tree"></svg></div>
+    </section>
+  </div>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch-1"><div class="check" aria-hidden="true"></div>
+      <div><strong>Win the slide 3 game.</strong> Choose <em>L19 slide 3 graph (no red edge)</em>, play as Player I, and beat the optimal Player II without using Step or Play.</div></div>
+    <div class="challenge" id="ch-2"><div class="check" aria-hidden="true"></div>
+      <div><strong>One edge flips the winner.</strong> Choose <em>Slide 3 graph + red edge 3→6</em>, play as Player II, and win against the optimal Player I.</div></div>
+    <div class="challenge" id="ch-3"><div class="check" aria-hidden="true"></div>
+      <div><strong>Formula to graph.</strong> Compile φ1 = ∀x∃y[(x∨y)∧(¬x∨¬y)] and, as Player I, beat the optimal ∀-player on the compiled graph without Step or Play.</div></div>
+    <div class="challenge" id="ch-4"><div class="check" aria-hidden="true"></div>
+      <div><strong>Catch a liar.</strong> On any compiled graph, as Player I, answer Player II's clause challenge with a literal that is FALSE under the assignment the diamonds recorded, and watch Player I get stuck.</div></div>
+    <div class="challenge" id="ch-5"><div class="check" aria-hidden="true"></div>
+      <div><strong>Parity padding.</strong> Compile the ∀x∀y∃z preset (or any formula whose quantifiers do not alternate ∃∀…∃) and find the dummy variables the compiler inserted.</div></div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>Quantifiers are moves.</strong> ∃x₁∀x₂∃x₃ reads "I pick, you reply, I pick". Player ∃ has a forced win in the formula game exactly when the QBF is TRUE, so FORMULA-GAME = TQBF (Sipser Theorem 8.11). The Evaluate button runs the slide 6 recursion: try both values, OR at ∃, AND at ∀. Its depth is the number of quantifiers, so it uses linear space even though it explores 2<sup>k</sup> leaves.</p>
+    <p><strong>The graph remembers the assignment.</strong> In the compiled graph each diamond has a forced path of length 3 from its top to the next top, so the turn flips at every diamond and the players set the variables in quantifier order. In the endgame Player II names a clause and Player I names a literal. That literal's only edge points back to the TRUE or FALSE vertex of its diamond. If the literal is true, that vertex was visited, so Player II is stuck. If Player I lied, Player II jumps there and Player I is stuck, because the diamond's bottom was visited. The rule "never revisit a vertex" stores the whole assignment for free (Sipser Theorem 8.14).</p>
+    <p><strong>Cycles carry the hardness.</strong> The slide 3 graph is a DAG, and on a DAG every directed path is already simple, so the visited set never matters and a single reverse-topological pass labels every vertex winning or losing in linear time. The compiled graphs are not DAGs: the literal back-edges create cycles, and that is where the PSPACE-hardness of GG comes from.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture: <code>../wiki/lectures/L19 PSPACE-Completeness.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=space-intro" target="_blank" rel="noopener">Space, PSPACE &amp; games</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=space-complexity" target="_blank" rel="noopener">Space complexity</a>
+  </footer>
+</main>
+
+<script src="engines/tqbf-geography-game.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Lab_tqbfGeographyGame;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var COMPILED = 'compiled';
+  var state = {
+    graphKey: 'slide3', graph: null, start: null, positions: null, labels: null, kinds: null, red: null,
+    visited: [], cur: null, mover: 1, over: false, winner: null, log: [],
+    humanOnly: true, liarMove: false, solver: null, timer: null, playing: false
+  };
+  var compiled = null;      // { red, qbf, text, presetKey }
+  var lastQBF = null;
+  var done = {};
+
+  /* ---------- helpers ---------- */
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function role() { return $('role').value; }
+  function playerName(p) { return p === 1 ? 'Player I' : 'Player II'; }
+  function quantName(p) { return state.red ? (p === 1 ? ' (∃)' : ' (∀)') : ''; }
+  function isHumanTurn() { var r = role(); return r === 'watch' || (r === 'p1' && state.mover === 1) || (r === 'p2' && state.mover === 2); }
+  function label(v) { return state.labels && state.labels[v] !== undefined && state.labels[v] !== '' ? state.labels[v] : v; }
+  function vname(v) {
+    if (!state.red) return v;
+    var k = state.kinds[v], i;
+    if (k === 'true' || k === 'false' || k === 'bottom' || k === 'topE' || k === 'topA') {
+      i = Number(v.slice(1));
+      var pv = state.red.prefix[i].v;
+      if (k === 'true') return 'T(' + pv + ')';
+      if (k === 'false') return 'F(' + pv + ')';
+      if (k === 'bottom') return 'b(' + pv + ')';
+      return 'top(' + pv + ')';
+    }
+    if (k === 'literal') return 'lit ' + state.labels[v];
+    return state.labels[v] || v;
+  }
+  function setStatus(id, text, cls) { var s = $(id); s.textContent = text; s.className = 'status' + (cls ? ' ' + cls : ''); }
+  function markDone(n) {
+    if (done[n]) return;
+    done[n] = true;
+    var c = $('ch-' + n);
+    c.classList.add('done');
+    c.querySelector('.check').textContent = '✓';
+  }
+
+  /* ---------- formula side ---------- */
+  function fillQbfPresets() {
+    var sel = $('qbf-preset');
+    Object.keys(E.QBF_PRESETS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = E.QBF_PRESETS[k].name; sel.appendChild(o);
+    });
+    var custom = document.createElement('option'); custom.value = 'custom'; custom.textContent = 'Custom (edit the box)'; sel.appendChild(custom);
+  }
+  function presetKeyForText(text) {
+    var norm = function (s) { return s.replace(/\s+/g, ''); };
+    var hit = null;
+    Object.keys(E.QBF_PRESETS).forEach(function (k) { if (norm(E.QBF_PRESETS[k].text) === norm(text)) hit = k; });
+    return hit;
+  }
+  function prefixString(prefix) {
+    return prefix.map(function (p) { return (p.q === 'E' ? '∃' : '∀') + p.v; }).join(' ');
+  }
+  function parseInput() {
+    try { return E.parseQBF($('qbf-text').value); }
+    catch (err) { setStatus('qbf-status', 'Parse error: ' + err.message, 'bad'); return null; }
+  }
+  function evaluate() {
+    var q = parseInput(); if (!q) return;
+    lastQBF = q;
+    var val = E.evaluateQBF(q);
+    var msg = prefixString(q.prefix) + ' [' + E.matrixToString(q.matrix) + ']\n' +
+      'Value: ' + (val ? 'TRUE, so Player ∃ has a forced win (φ ∈ TQBF).' : 'FALSE, so Player ∀ has a forced win (φ ∉ TQBF).') +
+      '\nRecursion depth = ' + q.prefix.length + ' quantifiers; leaves explored = 2^' + q.prefix.length + ' = ' + Math.pow(2, q.prefix.length) + '.';
+    setStatus('qbf-status', msg, val ? 'ok' : 'bad');
+    drawTree(q);
+  }
+  function compile() {
+    var q = parseInput(); if (!q) return;
+    var red;
+    try { red = E.qbfToGG(q); }
+    catch (err) { setStatus('qbf-status', 'Cannot compile: ' + err.message, 'bad'); return; }
+    var text = $('qbf-text').value;
+    compiled = { red: red, qbf: q, text: text, presetKey: presetKeyForText(text) };
+    lastQBF = q;
+    drawTree(q);
+    var dummies = red.prefix.filter(function (p) { return p.dummy; });
+    var val = E.evaluateQBF(q);
+    var ggWin = E.ggPlayer1Wins(red.graph, red.start);
+    var msg = 'Padded prefix: ' + prefixString(red.prefix) +
+      (dummies.length ? '\nDummy variables inserted: ' + dummies.map(function (d) { return (d.q === 'E' ? '∃' : '∀') + d.v; }).join(', ') + ' (they do not occur in the matrix, so the value is unchanged).' : '\nNo dummies needed: the prefix already alternates ∃∀…∃.') +
+      '\nGraph: ' + red.graph.nodes.length + ' vertices = 4·' + red.prefix.length + ' diamond vertices + hub + ' + red.clauses.length + ' clause + ' +
+      red.clauses.reduce(function (s, c) { return s + c.length; }, 0) + ' literal vertices; ' + red.graph.edges.length + ' edges.' +
+      '\nφ is ' + (val ? 'TRUE' : 'FALSE') + ' and the solver says Player I ' + (ggWin ? 'wins' : 'loses') + ' on the graph' + (val === ggWin ? ' (they agree).' : ' (MISMATCH).');
+    setStatus('qbf-status', msg, val === ggWin ? 'ok' : 'bad');
+    if (dummies.length) markDone(5);
+    var opt = $('gg-preset').querySelector('option[value="' + COMPILED + '"]');
+    opt.disabled = false;
+    opt.textContent = 'Compiled from: ' + prefixString(q.prefix) + ' …';
+    $('gg-preset').value = COMPILED;
+    loadGraph(COMPILED);
+  }
+
+  function drawTree(q) {
+    var svg = $('tree-svg'); clear(svg);
+    if (q.prefix.length > 4) {
+      svg.setAttribute('viewBox', '0 0 600 60');
+      svg.appendChild(el('text', { x: 300, y: 30, 'class': 't-lab' }, 'Tree drawing shown for up to 4 variables (this one has ' + q.prefix.length + ').'));
+      return;
+    }
+    var tree = E.buildGameTree(q, 4);
+    var depth = q.prefix.length;
+    var leaves = Math.pow(2, depth);
+    var W = Math.max(600, leaves * 44), H = 60 + depth * 62;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    var strat = {};
+    tree.inStrategy.forEach(function (id) { strat[id] = true; });
+    var pos = {}, leafIdx = 0;
+    (function place(id) {
+      var n = tree.nodes[id];
+      if (n.leaf) { pos[id] = { x: (leafIdx + 0.5) * (W / leaves), y: 30 + n.depth * 62 }; leafIdx++; return; }
+      place(n.children[0]); place(n.children[1]);
+      pos[id] = { x: (pos[n.children[0]].x + pos[n.children[1]].x) / 2, y: 30 + n.depth * 62 };
+    })(0);
+    tree.nodes.forEach(function (n) {
+      if (n.parent === null) return;
+      var a = pos[n.parent], b = pos[n.id];
+      var hot = strat[n.id] && strat[n.parent];
+      svg.appendChild(el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, 'class': 't-edge' + (hot ? ' strat' : '') }));
+      var p = tree.nodes[n.parent];
+      svg.appendChild(el('text', { x: (a.x + b.x) / 2 + (n.branch ? 12 : -12), y: (a.y + b.y) / 2, 'class': 't-lab' }, p.var + '=' + n.branch));
+    });
+    tree.nodes.forEach(function (n) {
+      var c = pos[n.id];
+      svg.appendChild(el('circle', { cx: c.x, cy: c.y, r: 15, 'class': 't-node ' + (n.value ? 'tt' : 'ff') }));
+      svg.appendChild(el('text', { x: c.x, y: c.y, 'class': 't-text' }, n.leaf ? (n.value ? 'T' : 'F') : (n.quant === 'E' ? '∃' : '∀') + n.var));
+    });
+  }
+
+  /* ---------- geography side ---------- */
+  function fillGraphPresets() {
+    var sel = $('gg-preset');
+    Object.keys(E.GG_PRESETS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = E.GG_PRESETS[k].name; sel.appendChild(o);
+    });
+    var c = document.createElement('option'); c.value = COMPILED; c.textContent = 'Compiled formula (press Compile to GG first)'; c.disabled = true; sel.appendChild(c);
+  }
+
+  function loadGraph(key) {
+    stopPlay();
+    state.graphKey = key;
+    if (key === COMPILED && compiled) {
+      var r = compiled.red;
+      state.red = r; state.graph = r.graph; state.start = r.start; state.positions = r.positions;
+      state.labels = r.labels; state.kinds = r.kinds;
+    } else {
+      var p = E.GG_PRESETS[key];
+      state.red = null; state.graph = p.graph; state.start = p.start; state.positions = p.positions;
+      state.labels = null; state.kinds = null;
+    }
+    state.solver = E.createSolver(state.graph);
+    resetGame();
+  }
+
+  function resetGame() {
+    stopPlay();
+    state.visited = [state.start]; state.cur = state.start; state.mover = 1;
+    state.over = false; state.winner = null; state.log = []; state.humanOnly = true; state.liarMove = false;
+    var dag = E.isDAG(state.graph);
+    setStatus('gg-status', 'New game at ' + vname(state.start) + '. ' + playerName(1) + quantName(1) + ' moves first along an edge to an unvisited vertex; whoever cannot move loses.' +
+      (dag ? ' This graph is a DAG, so the visited set can never block a move.' : ' This graph has cycles, so the visited set matters.'), 'note');
+    checkEnd();
+    render();
+    scheduleComputer();
+  }
+
+  function legal() { return state.solver.legalMoves(state.cur, state.visited); }
+
+  function checkEnd() {
+    if (legal().length > 0) return false;
+    state.over = true;
+    state.winner = state.mover === 1 ? 2 : 1;
+    var stuck = state.cur, why = 'every successor of ' + vname(stuck) + ' is already visited (or it has none)';
+    if (state.red) {
+      var k = state.kinds[stuck];
+      if (k === 'literal') why = 'the literal ' + state.labels[stuck] + ' points back to ' + vname(E.literalTarget(state.red, stuck)) + ', which was visited in the diamond phase: the literal really is TRUE';
+      else if (k === 'true' || k === 'false') why = 'its only exit ' + vname('b' + stuck.slice(1)) + ' was visited in the diamond phase: Player I named a FALSE literal';
+    }
+    var msg = playerName(state.mover) + quantName(state.mover) + ' is stuck at ' + vname(stuck) + ': ' + why + '. ' + playerName(state.winner) + ' wins.';
+    setStatus('gg-status', msg, state.winner === 1 ? 'ok' : 'bad');
+    checkChallenges();
+    return true;
+  }
+
+  function checkChallenges() {
+    if (!state.over) return;
+    var r = role();
+    if (state.graphKey === 'slide3' && r === 'p1' && state.winner === 1 && state.humanOnly) markDone(1);
+    if (state.graphKey === 'slide3red' && r === 'p2' && state.winner === 2 && state.humanOnly) markDone(2);
+    if (state.graphKey === COMPILED && compiled && compiled.presetKey === 'phi1' && r === 'p1' && state.winner === 1 && state.humanOnly) markDone(3);
+    if (state.graphKey === COMPILED && state.liarMove && state.winner === 2) markDone(4);
+  }
+
+  function makeMove(to, byHuman) {
+    if (state.over) return;
+    if (legal().indexOf(to) < 0) return;
+    var from = state.cur, p = state.mover;
+    var cls = state.solver.classifyMoves(from, state.visited);
+    var info = cls.filter(function (c) { return c.move === to; })[0];
+    var text;
+    if (state.red) {
+      text = E.describeMove(state.red, from, to, state.visited);
+      if (byHuman && p === 1 && state.kinds[to] === 'literal' && !E.literalIsTrue(state.red, to, state.visited)) state.liarMove = true;
+    } else {
+      text = 'moves ' + from + ' → ' + to;
+    }
+    if (!byHuman && isHumanTurn()) state.humanOnly = false;
+    state.visited.push(to);
+    state.cur = to;
+    state.mover = p === 1 ? 2 : 1;
+    var quality = info ? (info.winning ? 'a winning move' : 'a losing move') : '';
+    state.log.push(playerName(p) + quantName(p) + ': ' + vname(from) + ' → ' + vname(to) + ' — ' + text + (byHuman ? '' : ' [computer]'));
+    if (!checkEnd()) {
+      var next = legal();
+      setStatus('gg-status', 'Move ' + state.log.length + ': ' + playerName(p) + quantName(p) + ' ' + text + '.' +
+        ($('show-wins').checked && quality ? ' That was ' + quality + '.' : '') +
+        '\nNow ' + playerName(state.mover) + quantName(state.mover) + ' must move from ' + vname(to) + ' (' + next.length + ' legal move' + (next.length === 1 ? '' : 's') + ': ' + next.map(vname).join(', ') + ').', 'note');
+    }
+    render();
+    scheduleComputer();
+  }
+
+  function optimalMove() {
+    var cls = state.solver.classifyMoves(state.cur, state.visited);
+    if (!cls.length) return null;
+    var w = cls.filter(function (c) { return c.winning; })[0];
+    return (w || cls[0]).move;
+  }
+
+  function scheduleComputer() {
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    if (state.over || state.playing || isHumanTurn()) return;
+    state.timer = setTimeout(function () { state.timer = null; var m = optimalMove(); if (m) makeMove(m, false); }, 600);
+  }
+
+  function stepOnce() { if (state.over) return; var m = optimalMove(); if (m) makeMove(m, false); }
+  function stopPlay() {
+    state.playing = false;
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    var b = $('btn-play'); if (b) b.textContent = 'Play';
+  }
+  function togglePlay() {
+    if (state.playing) { stopPlay(); scheduleComputer(); return; }
+    if (state.over) return;
+    state.playing = true; $('btn-play').textContent = 'Pause';
+    (function tick() {
+      if (!state.playing) return;
+      if (state.over) { stopPlay(); return; }
+      stepOnce();
+      state.timer = setTimeout(tick, 650);
+    })();
+  }
+
+  /* ---------- rendering ---------- */
+  function nodeBox(v) {
+    var lab = state.red ? label(v) : v;
+    var wide = !state.red && lab.length > 3;
+    var r = state.red ? (state.kinds[v] === 'bottom' ? 9 : 15) : 18;
+    return { wide: wide, w: wide ? lab.length * 8 + 18 : 2 * r, h: wide ? 26 : 2 * r, r: r, lab: lab };
+  }
+  function edgeEnd(p, q, box) {
+    var dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var t;
+    if (box.wide) t = Math.min((box.w / 2) / (Math.abs(dx) || 1e-9), (box.h / 2) / (Math.abs(dy) || 1e-9));
+    else t = box.r / len;
+    return { x: p.x + dx * Math.min(t, 0.45), y: p.y + dy * Math.min(t, 0.45) };
+  }
+
+  function render() {
+    var svg = $('gg-svg'); clear(svg);
+    var pos = state.positions;
+    var xs = state.graph.nodes.map(function (v) { return pos[v].x; });
+    var ys = state.graph.nodes.map(function (v) { return pos[v].y; });
+    var minX = Math.min.apply(null, xs) - 80, maxX = Math.max.apply(null, xs) + 80;
+    var minY = Math.min.apply(null, ys) - 34, maxY = Math.max.apply(null, ys) + (state.red ? 90 : 40);
+    svg.setAttribute('viewBox', minX + ' ' + minY + ' ' + (maxX - minX) + ' ' + (maxY - minY));
+
+    var defs = el('defs');
+    [['arr', 'var(--muted)'], ['arr-used', 'var(--accent)'], ['arr-back', 'var(--violet)'], ['arr-red', 'var(--reject)']].forEach(function (a) {
+      var m = el('marker', { id: a[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+      m.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:' + a[1] }));
+      defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+
+    var used = {};
+    for (var i = 1; i < state.visited.length; i++) used[state.visited[i - 1] + '>' + state.visited[i]] = true;
+    var edgeSet = {};
+    state.graph.edges.forEach(function (e) { edgeSet[e[0] + '>' + e[1]] = true; });
+
+    state.graph.edges.forEach(function (e) {
+      var u = e[0], v = e[1], a = pos[u], b = pos[v];
+      var s = edgeEnd(a, b, nodeBox(u)), t = edgeEnd(b, a, nodeBox(v));
+      var isUsed = used[u + '>' + v];
+      var isBack = state.red && state.kinds[u] === 'literal';
+      var isRed = state.graphKey === 'slide3red' && u === '3' && v === '6';
+      var cls = 'e-line' + (isUsed ? ' used' : isBack ? ' back' : isRed ? ' red' : '');
+      var marker = isUsed ? 'arr-used' : isBack ? 'arr-back' : isRed ? 'arr-red' : 'arr';
+      var d;
+      if (isBack) {
+        var dropY = Math.max(a.y, b.y) + 60;
+        d = 'M' + s.x + ',' + s.y + ' C' + a.x + ',' + dropY + ' ' + (b.x + 90) + ',' + (b.y + 40) + ' ' + t.x + ',' + t.y;
+      } else if (edgeSet[v + '>' + u]) {
+        var mx = (s.x + t.x) / 2, my = (s.y + t.y) / 2, nx = -(t.y - s.y), ny = t.x - s.x, nl = Math.sqrt(nx * nx + ny * ny) || 1;
+        d = 'M' + s.x + ',' + s.y + ' Q' + (mx + 16 * nx / nl) + ',' + (my + 16 * ny / nl) + ' ' + t.x + ',' + t.y;
+      } else {
+        d = 'M' + s.x + ',' + s.y + ' L' + t.x + ',' + t.y;
+      }
+      svg.appendChild(el('path', { d: d, 'class': cls, 'marker-end': 'url(#' + marker + ')' }));
+    });
+
+    var legalNow = state.over ? [] : legal();
+    var cls = {};
+    if (!state.over && $('show-wins').checked) {
+      state.solver.classifyMoves(state.cur, state.visited).forEach(function (c) { cls[c.move] = c.winning ? 'win' : 'lose'; });
+    }
+    var visited = {};
+    state.visited.forEach(function (v) { visited[v] = true; });
+    var humanCanMove = !state.over && isHumanTurn() && !state.playing;
+
+    state.graph.nodes.forEach(function (v) {
+      var p = pos[v], box = nodeBox(v);
+      var isLegal = legalNow.indexOf(v) >= 0;
+      var g = el('g', { 'class': 'gg-node' + (isLegal && humanCanMove ? ' legal' : '') });
+      var shapeCls = 'n-shape';
+      if (v === state.cur) shapeCls += state.over ? ' current stuck' : ' current';
+      else if (visited[v]) shapeCls += ' visited';
+      if (isLegal) shapeCls += ' legal' + (cls[v] ? ' ' + cls[v] : '');
+      var shape = box.wide
+        ? el('rect', { x: p.x - box.w / 2, y: p.y - box.h / 2, width: box.w, height: box.h, rx: 8, 'class': shapeCls })
+        : el('circle', { cx: p.x, cy: p.y, r: box.r, 'class': shapeCls });
+      g.appendChild(shape);
+      if (box.lab !== '') g.appendChild(el('text', { x: p.x, y: p.y, 'class': 'n-text' }, box.lab));
+      if (state.red && (state.kinds[v] === 'topE' || state.kinds[v] === 'topA')) {
+        g.appendChild(el('text', { x: p.x - 34, y: p.y + 4, 'class': 'n-kind' }, state.kinds[v] === 'topE' ? 'I moves' : 'II moves'));
+      }
+      var title = el('title', null, vname(v) + (visited[v] ? ' (visited)' : '') + (isLegal ? ' — legal move' : ''));
+      g.appendChild(title);
+      if (isLegal && humanCanMove) {
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', 'Move to ' + vname(v));
+        g.addEventListener('click', function () { makeMove(v, true); });
+        g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); makeMove(v, true); } });
+      }
+      svg.appendChild(g);
+    });
+
+    if (state.red) {
+      var cpos = pos.c;
+      svg.appendChild(el('text', { x: cpos.x, y: cpos.y - 24, 'class': 'n-kind' }, 'endgame hub: II picks a clause, I picks a literal'));
+    }
+
+    // turn bar
+    var bar = $('turn-bar'); clear(bar);
+    var pill = document.createElement('span');
+    if (state.over) { pill.className = 'pill over'; pill.textContent = playerName(state.winner) + ' wins'; }
+    else { pill.className = 'pill ' + (state.mover === 1 ? 'p1' : 'p2'); pill.textContent = playerName(state.mover) + quantName(state.mover) + ' to move at ' + vname(state.cur); }
+    bar.appendChild(pill);
+    if ($('show-wins').checked) {
+      var val = document.createElement('span');
+      val.className = 'muted'; val.style.fontSize = '13px';
+      if (!state.over) val.textContent = 'Value: the player to move ' + (state.solver.moverWins(state.cur, state.visited) ? 'has a forced win.' : 'loses against best play.');
+      bar.appendChild(val);
+    }
+    if (state.red) {
+      var asg = E.assignmentFromVisited(state.red, state.visited);
+      var keys = Object.keys(asg);
+      if (keys.length) {
+        var a = document.createElement('span');
+        a.className = 'mono muted'; a.style.fontSize = '13px';
+        a.textContent = 'Assignment so far: ' + keys.map(function (k) { return k + '=' + (asg[k] ? 'T' : 'F'); }).join(', ');
+        bar.appendChild(a);
+      }
+    }
+
+    $('path-line').textContent = 'Path: ' + state.visited.map(vname).join(' → ');
+    var log = $('log'); clear(log);
+    state.log.forEach(function (line) { var li = document.createElement('li'); li.textContent = line; log.appendChild(li); });
+
+    // move buttons
+    var mb = $('move-buttons'); clear(mb);
+    if (state.over) { var s = document.createElement('span'); s.className = 'muted'; s.textContent = 'Game over. Press Reset to play again.'; mb.appendChild(s); }
+    else if (!humanCanMove) { var w = document.createElement('span'); w.className = 'muted'; w.textContent = state.playing ? 'Playing…' : 'Waiting for the computer…'; mb.appendChild(w); }
+    else {
+      legalNow.forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = vname(v);
+        if (cls[v]) b.className = cls[v];
+        b.addEventListener('click', function () { makeMove(v, true); });
+        mb.appendChild(b);
+      });
+    }
+    $('btn-step').disabled = state.over;
+    $('btn-play').disabled = state.over && !state.playing;
+  }
+
+  /* ---------- wiring ---------- */
+  fillQbfPresets();
+  fillGraphPresets();
+  $('qbf-preset').addEventListener('change', function () {
+    var k = this.value;
+    if (k !== 'custom') { $('qbf-text').value = E.QBF_PRESETS[k].text; evaluate(); }
+  });
+  $('qbf-text').addEventListener('input', function () {
+    var k = presetKeyForText(this.value);
+    $('qbf-preset').value = k || 'custom';
+  });
+  $('qbf-text').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); evaluate(); } });
+  $('btn-eval').addEventListener('click', evaluate);
+  $('btn-compile').addEventListener('click', compile);
+  $('gg-preset').addEventListener('change', function () { loadGraph(this.value); });
+  $('role').addEventListener('change', resetGame);
+  $('show-wins').addEventListener('change', render);
+  $('btn-step').addEventListener('click', function () { stopPlay(); stepOnce(); });
+  $('btn-play').addEventListener('click', togglePlay);
+  $('btn-reset').addEventListener('click', resetGame);
+
+  $('qbf-preset').value = 'phi1';
+  $('qbf-text').value = E.QBF_PRESETS.phi1.text;
+  evaluate();
+  $('gg-preset').value = 'slide3';
+  loadGraph('slide3');
+})();
+</script>
+</body>
+</html>

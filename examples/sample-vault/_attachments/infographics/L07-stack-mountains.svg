@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="Stack-height mountains explaining the PDA to CFG construction: single arch gives A_pq to a A_rs b, touching ground gives A_pq to A_pr A_rq">
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; stroke: #d9d6cf; stroke-width: 2; }
+      .card { fill: #ffffff; stroke: #d9d6cf; stroke-width: 1.6; }
+      .title { font: 700 22px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+      .sub { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .muted { font: 500 14px system-ui, -apple-system, Segoe UI, sans-serif; fill: #5f6368; }
+      .mono { font: 600 14px ui-monospace, Menlo, monospace; }
+      .big { font: 700 17px ui-monospace, Menlo, monospace; }
+      .axis { stroke: #5f6368; stroke-width: 1.6; }
+      .ground { stroke: #1d1d1f; stroke-width: 2; }
+      .curve1 { fill: none; stroke: #7b1fa2; stroke-width: 3; stroke-linejoin: round; }
+      .curve2 { fill: none; stroke: #1a73e8; stroke-width: 3; stroke-linejoin: round; }
+      .dash { stroke: #b06000; stroke-width: 1.6; stroke-dasharray: 6 4; }
+      .takeaway { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="608" rx="16" class="bg"/>
+  <text x="32" y="42" class="title">L07 · PDA → CFG: Variables A_pq as Stack-Height Mountains</text>
+  <text x="32" y="66" class="muted">Normalized PDA P′: each move pushes one symbol or pops one. A_pq generates every x that takes</text>
+  <text x="32" y="86" class="muted">P′ from state p with empty stack to state q with empty stack.</text>
+
+  <!-- Left card: case 1 single arch -->
+  <rect x="28" y="104" width="444" height="300" rx="12" class="card"/>
+  <text x="44" y="130" class="sub" fill="#7b1fa2">Case 1: stack never empties in between</text>
+  <line x1="60" y1="330" x2="60" y2="150" class="axis"/>
+  <text x="44" y="160" class="muted">h</text>
+  <line x1="60" y1="330" x2="452" y2="330" class="ground"/>
+  <line x1="100" y1="290" x2="412" y2="290" class="dash"/>
+  <text x="150" y="314" class="muted">height 1: symbol u stays at bottom</text>
+  <polyline points="76,330 100,290 140,250 170,210 200,250 230,190 260,230 300,170 340,230 370,250 412,290 436,330" class="curve1"/>
+  <circle cx="76" cy="330" r="5" fill="#7b1fa2"/>
+  <circle cx="100" cy="290" r="5" fill="#7b1fa2"/>
+  <circle cx="412" cy="290" r="5" fill="#7b1fa2"/>
+  <circle cx="436" cy="330" r="5" fill="#7b1fa2"/>
+  <text x="70" y="352" class="mono">p</text>
+  <text x="94" y="282" class="mono">r</text>
+  <text x="414" y="282" class="mono">s</text>
+  <text x="432" y="352" class="mono">q</text>
+  <text x="66" y="300" class="mono" fill="#188038">a</text>
+  <text x="430" y="300" class="mono" fill="#d93025">b</text>
+  <rect x="44" y="362" width="412" height="32" rx="8" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="250" y="384" text-anchor="middle" class="big" fill="#7b1fa2">A_pq → a A_rs b</text>
+
+  <!-- Right card: case 2 touches ground -->
+  <rect x="488" y="104" width="444" height="300" rx="12" class="card"/>
+  <text x="504" y="130" class="sub" fill="#1a73e8">Case 2: stack empties at some state r</text>
+  <line x1="520" y1="330" x2="520" y2="150" class="axis"/>
+  <text x="504" y="160" class="muted">h</text>
+  <line x1="520" y1="330" x2="912" y2="330" class="ground"/>
+  <polyline points="536,330 566,280 596,230 626,270 656,220 686,280 716,330 746,270 776,210 806,250 836,200 866,270 896,330" class="curve2"/>
+  <circle cx="536" cy="330" r="5" fill="#1a73e8"/>
+  <circle cx="716" cy="330" r="6" fill="#b06000"/>
+  <circle cx="896" cy="330" r="5" fill="#1a73e8"/>
+  <text x="530" y="352" class="mono">p</text>
+  <text x="711" y="352" class="mono" fill="#b06000">r</text>
+  <text x="892" y="352" class="mono">q</text>
+  <rect x="504" y="362" width="412" height="32" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="710" y="384" text-anchor="middle" class="big" fill="#1a73e8">A_pq → A_pr A_rq</text>
+
+  <!-- Bottom card: the grammar -->
+  <rect x="28" y="418" width="904" height="132" rx="12" class="card"/>
+  <text x="44" y="444" class="sub" fill="#1d1d1f">The grammar G (Sipser Lemma 2.27), start variable A_(q0, q_accept)</text>
+  <text x="44" y="470" class="mono" fill="#7b1fa2">1. A_pq → a A_rs b  if (r, u) ∈ δ(p, a, ε) and (q, ε) ∈ δ(s, b, u),</text>
+  <text x="44" y="490" class="mono" fill="#7b1fa2">   where a, b ∈ Σ_ε (either move may read nothing)</text>
+  <text x="44" y="514" class="mono" fill="#1a73e8">2. A_pq → A_pr A_rq  for all states p, q, r</text>
+  <text x="44" y="538" class="mono" fill="#188038">3. A_pp → ε          for every state p (zero moves)</text>
+
+  <!-- takeaway -->
+  <rect x="28" y="560" width="904" height="42" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="480" y="586" text-anchor="middle" class="takeaway">Takeaway: a balanced stack path either nests (one arch) or splits where it touches 0.</text>
+</svg>

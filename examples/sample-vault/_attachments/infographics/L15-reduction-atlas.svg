@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="640" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="480" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1d1d1f">L15: The CS 601 NP-Completeness Reduction Atlas</text>
+  <text x="480" y="64" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Every arrow A → B means A ≤ₚ B (an arbitrary instance of A compiles into a structured gadget instance of B)</text>
+
+  <!-- Root: CNFSAT -> 3CNFSAT -->
+  <rect x="190" y="84" width="190" height="44" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="285" y="111" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#7b1fa2">CNFSAT (Cook-Levin)</text>
+
+  <line x1="380" y1="106" x2="438" y2="106" stroke="#7b1fa2" stroke-width="2.5" marker-end="url(#arrV)"/>
+  <text x="409" y="98" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#7b1fa2">≤ₚ</text>
+
+  <rect x="444" y="84" width="320" height="44" rx="10" fill="#1a73e8" stroke="#1a73e8" stroke-width="2"/>
+  <text x="604" y="111" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">3CNFSAT / 3SAT (split clauses w/ zᵢ)</text>
+
+  <!-- 4 Branch Arrows from 3CNFSAT -->
+  <line x1="480" y1="128" x2="132" y2="174" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="556" y1="128" x2="364" y2="174" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="652" y1="128" x2="596" y2="174" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="728" y1="128" x2="828" y2="174" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- COLUMN 1: Graph Packing/Covering -->
+  <rect x="24" y="178" width="216" height="394" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="1.5"/>
+  <rect x="36" y="190" width="192" height="40" rx="8" fill="#d3e3fd" stroke="#1a73e8"/>
+  <text x="132" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">INDEPENDENT-SET</text>
+  <text x="132" y="248" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Clause triangles +</text>
+  <text x="132" y="266" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">negation edges (k=|Φ|)</text>
+
+  <!-- Complement note: CLIQUE -->
+  <rect x="36" y="280" width="192" height="36" rx="8" fill="#fbfaf7" stroke="#1a73e8" stroke-dasharray="4 3"/>
+  <text x="132" y="303" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">CLIQUE (Ḡ, Thm 7.32)</text>
+
+  <line x1="132" y1="316" x2="132" y2="352" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="180" y="339" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">Ḡ, then V∖S</text>
+
+  <rect x="36" y="356" width="192" height="40" rx="8" fill="#ceead6" stroke="#188038"/>
+  <text x="132" y="381" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">VERTEX-COVER</text>
+  <text x="132" y="414" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Size n − k (Thm 7.44)</text>
+
+  <line x1="132" y1="426" x2="132" y2="462" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="36" y="466" width="192" height="40" rx="8" fill="#fbfaf7" stroke="#5f6368"/>
+  <text x="132" y="491" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">SET-COVER</text>
+  <text x="132" y="532" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a73e8">Archetype: Choice &amp;</text>
+  <text x="132" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a73e8">Conflict Complement</text>
+
+  <!-- COLUMN 2: Hamiltonian / Routing -->
+  <rect x="256" y="178" width="216" height="394" rx="12" fill="#ffffff" stroke="#b06000" stroke-width="1.5"/>
+  <rect x="268" y="190" width="192" height="40" rx="8" fill="#feefc3" stroke="#b06000"/>
+  <text x="364" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">DIR-HAM-CYCLE</text>
+  <text x="364" y="248" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">n rails (3k+3 nodes)</text>
+  <text x="364" y="266" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">+ clause splice arcs</text>
+
+  <rect x="268" y="280" width="192" height="36" rx="8" fill="#fbfaf7" stroke="#b06000" stroke-dasharray="4 3"/>
+  <text x="364" y="303" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#b06000">HAMPATH (Thm 7.46)</text>
+
+  <line x1="364" y1="316" x2="364" y2="352" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="412" y="339" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#b06000">3-split</text>
+
+  <rect x="268" y="356" width="192" height="40" rx="8" fill="#feefc3" stroke="#b06000"/>
+  <text x="364" y="381" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">HAM-CYCLE / UHAMPATH</text>
+  <text x="364" y="414" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">v → v_in−v_mid−v_out</text>
+
+  <line x1="364" y1="426" x2="364" y2="462" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="414" y="449" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#b06000">w∈{1,2}</text>
+
+  <rect x="268" y="466" width="192" height="40" rx="8" fill="#fbfaf7" stroke="#5f6368"/>
+  <text x="364" y="491" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">TSP (Metric &amp; Gen.)</text>
+  <text x="364" y="532" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#b06000">Archetype: L/R Rails</text>
+  <text x="364" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#b06000">&amp; Mate-Edge Detours</text>
+
+  <!-- COLUMN 3: Coloring -->
+  <rect x="488" y="178" width="216" height="394" rx="12" fill="#ffffff" stroke="#7b1fa2" stroke-width="1.5"/>
+  <rect x="500" y="190" width="192" height="40" rx="8" fill="#f3e5f5" stroke="#7b1fa2"/>
+  <text x="596" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">GRAPH 3-COLORING</text>
+  <text x="596" y="248" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Palette △ (T, F, B) +</text>
+  <text x="596" y="266" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">6-node, 13-edge OR</text>
+
+  <!-- Mini palette triangle -->
+  <g transform="translate(556, 282)">
+    <line x1="16" y1="12" x2="64" y2="12" stroke="#1d1d1f" stroke-width="2"/>
+    <line x1="16" y1="12" x2="40" y2="46" stroke="#1d1d1f" stroke-width="2"/>
+    <line x1="64" y1="12" x2="40" y2="46" stroke="#1d1d1f" stroke-width="2"/>
+    <circle cx="16" cy="12" r="12" fill="#1d1d1f"/><text x="16" y="17" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#ffffff">T</text>
+    <circle cx="64" cy="12" r="12" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="64" y="17" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">F</text>
+    <circle cx="40" cy="46" r="12" fill="#1a73e8"/><text x="40" y="51" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#ffffff">B</text>
+  </g>
+
+  <line x1="596" y1="344" x2="596" y2="380" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="646" y="366" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#7b1fa2">crossover</text>
+
+  <rect x="500" y="384" width="192" height="40" rx="8" fill="#fbfaf7" stroke="#5f6368"/>
+  <text x="596" y="409" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">PLANAR 3-COLOR</text>
+  <text x="596" y="442" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Stockmeyer (1973)</text>
+  <text x="596" y="468" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">Contrast: 2COLOR ∈ P</text>
+  <text x="596" y="488" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#188038">2CNFSAT ∈ P</text>
+
+  <text x="596" y="532" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#7b1fa2">Archetype: Palette &amp;</text>
+  <text x="596" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#7b1fa2">Contradiction Chain</text>
+
+  <!-- COLUMN 4: Numerical -->
+  <rect x="720" y="178" width="216" height="394" rx="12" fill="#ffffff" stroke="#d93025" stroke-width="1.5"/>
+  <rect x="732" y="190" width="192" height="40" rx="8" fill="#fad2cf" stroke="#d93025"/>
+  <text x="828" y="215" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">SUBSET-SUM</text>
+  <text x="828" y="248" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">2n+2k base-10 ints</text>
+  <text x="828" y="266" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">dummies 1,2 → target 4</text>
+
+  <!-- Mini decimal target box -->
+  <rect x="742" y="282" width="172" height="50" rx="6" fill="#fbfaf7" stroke="#d93025"/>
+  <text x="828" y="302" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">W = 11…1 | 44…4</text>
+  <text x="828" y="323" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025">max col sum 6 &lt; 10</text>
+
+  <line x1="828" y1="336" x2="828" y2="380" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="732" y="384" width="192" height="40" rx="8" fill="#fbfaf7" stroke="#5f6368"/>
+  <text x="828" y="409" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">KNAPSACK / SCHED.</text>
+  <text x="828" y="442" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">PARTITION, 0-1 KNAP</text>
+  <text x="828" y="468" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025">Warning: O(nW) DP is</text>
+  <text x="828" y="488" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025">pseudo-polynomial!</text>
+
+  <text x="828" y="532" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#d93025">Archetype: Carry-Free</text>
+  <text x="828" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#d93025">Digit Equations</text>
+
+  <!-- Takeaway -->
+  <rect x="24" y="588" width="912" height="38" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.2"/>
+  <text x="480" y="612" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: X is NP-complete if X ∈ NP and A ≤ₚ X for a known NP-complete A.</text>
+</svg>

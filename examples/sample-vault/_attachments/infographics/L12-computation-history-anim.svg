@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Animated MPCP domino chase and Pac-Man catch-up for TM M0 on input 0">
+  <style>
+    /* 18s total loop across 6 domino placements + final hold:
+       Step 1 (0-14%):   Tile d1 = [# / # q0 0 #]
+       Step 2 (14-28%):  Tile d2 = [q0 0 / 1 q_acc]
+       Step 3 (28-42%):  Tile d3 = [# / #]
+       Step 4 (42-56%):  Tile d4 = [1 q_acc / q_acc]  (Pac-Man!)
+       Step 5 (56-70%):  Tile d3 = [# / #]
+       Step 6 (70-100%): Tile d5 = [q_acc # # / #]    (MATCH + pause!) */
+    @keyframes f1 { 0%,100% { opacity: 1; } }
+    @keyframes f2 { 0%,13% { opacity: 0; } 15%,100% { opacity: 1; } }
+    @keyframes f3 { 0%,27% { opacity: 0; } 29%,100% { opacity: 1; } }
+    @keyframes f4 { 0%,41% { opacity: 0; } 43%,100% { opacity: 1; } }
+    @keyframes f5 { 0%,55% { opacity: 0; } 57%,100% { opacity: 1; } }
+    @keyframes f6 { 0%,69% { opacity: 0; } 71%,100% { opacity: 1; } }
+
+    @keyframes c1 { 0%,13% { opacity: 1; } 14%,100% { opacity: 0; } }
+    @keyframes c2 { 0%,13% { opacity: 0; } 14%,27% { opacity: 1; } 28%,100% { opacity: 0; } }
+    @keyframes c3 { 0%,27% { opacity: 0; } 28%,41% { opacity: 1; } 42%,100% { opacity: 0; } }
+    @keyframes c4 { 0%,41% { opacity: 0; } 42%,55% { opacity: 1; } 56%,100% { opacity: 0; } }
+    @keyframes c5 { 0%,55% { opacity: 0; } 56%,69% { opacity: 1; } 70%,100% { opacity: 0; } }
+    @keyframes c6 { 0%,69% { opacity: 0; } 70%,100% { opacity: 1; } }
+
+    .s1 { animation: f1 18s infinite; }
+    .s2 { animation: f2 18s infinite; }
+    .s3 { animation: f3 18s infinite; }
+    .s4 { animation: f4 18s infinite; }
+    .s5 { animation: f5 18s infinite; }
+    .s6 { animation: f6 18s infinite; }
+
+    .cap1 { animation: c1 18s infinite; }
+    .cap2 { animation: c2 18s infinite; }
+    .cap3 { animation: c3 18s infinite; }
+    .cap4 { animation: c4 18s infinite; }
+    .cap5 { animation: c5 18s infinite; }
+    .cap6 { animation: c6 18s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .s1, .s2, .s3, .s4, .s5, .s6 { animation: none; opacity: 1; }
+      .cap1, .cap2, .cap3, .cap4, .cap5 { animation: none; opacity: 0; }
+      .cap6 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <!-- Opaque rounded background -->
+  <rect x="0" y="0" width="960" height="580" rx="14" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L12 · Animated MPCP Chase: Computing History + Pac-Man Catch-Up</text>
+  <text x="32" y="66" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">Toy TM M0 on w = 0 with transition delta(q0, 0) = (q_acc, 1, R)  =&gt;  History: # q0 0 # 1 q_acc #</text>
+
+  <!-- Tile Palette Strip -->
+  <rect x="28" y="84" width="904" height="94" rx="10" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.6"/>
+  <text x="44" y="106" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Available MPCP Dominoes (Sipser Parts 1, 2, 4, 5, 6):</text>
+
+  <!-- d1 -->
+  <rect x="44" y="116" width="144" height="50" rx="6" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <line x1="44" y1="141" x2="188" y2="141" stroke="#1a73e8" stroke-width="1.2"/>
+  <text x="116" y="135" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">#</text>
+  <text x="116" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8"># q0 0 #</text>
+
+  <!-- d2 -->
+  <rect x="206" y="116" width="154" height="50" rx="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <line x1="206" y1="141" x2="360" y2="141" stroke="#7b1fa2" stroke-width="1.2"/>
+  <text x="283" y="135" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">q0 0</text>
+  <text x="283" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">1 q_acc</text>
+
+  <!-- d3 -->
+  <rect x="378" y="116" width="84" height="50" rx="6" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <line x1="378" y1="141" x2="462" y2="141" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="420" y="135" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">#</text>
+  <text x="420" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#5f6368">#</text>
+
+  <!-- d4 Pac-Man -->
+  <rect x="480" y="116" width="194" height="50" rx="6" fill="#feefc3" stroke="#b06000" stroke-width="1.6"/>
+  <line x1="480" y1="141" x2="674" y2="141" stroke="#b06000" stroke-width="1.2"/>
+  <text x="577" y="135" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">1 q_acc  (Pac-Man)</text>
+  <text x="577" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">q_acc</text>
+
+  <!-- d5 Closer -->
+  <rect x="692" y="116" width="224" height="50" rx="6" fill="#ceead6" stroke="#188038" stroke-width="1.6"/>
+  <line x1="692" y1="141" x2="916" y2="141" stroke="#188038" stroke-width="1.2"/>
+  <text x="804" y="135" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">q_acc # #  (Closer)</text>
+  <text x="804" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">#</text>
+
+  <!-- Match Arena -->
+  <rect x="28" y="194" width="904" height="248" rx="10" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.8"/>
+  <text x="44" y="220" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Top vs. Bottom Strings (Aligned Token-by-Token):</text>
+
+  <!-- Row Labels -->
+  <text x="44" y="274" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8">TOP:</text>
+  <text x="44" y="348" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000">BOT:</text>
+
+  <!-- 10 aligned token columns: x starts at 112, step 78px each
+       Tokens:
+       0: #       (x=112)
+       1: q0      (x=190)
+       2: 0       (x=268)
+       3: #       (x=346)
+       4: 1       (x=424)
+       5: q_acc   (x=502)
+       6: #       (x=580)
+       7: q_acc   (x=658)
+       8: #       (x=736)
+       9: #       (x=814)
+  -->
+
+  <!-- Step 1: d1 puts # on top (col 0) and # q0 0 # on bot (cols 0..3) -->
+  <g class="s1">
+    <rect x="112" y="246" width="70" height="40" rx="5" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="147" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <rect x="112" y="320" width="304" height="40" rx="5" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+    <text x="147" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+    <text x="225" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">q0</text>
+    <text x="303" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">0</text>
+    <text x="381" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <!-- Diagonal connector from right edge of top d1 (182) to right edge of bot d1 (416) -->
+    <line x1="182" y1="286" x2="416" y2="320" stroke="#1a73e8" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Step 2: d2 puts q0 0 on top (cols 1..2) and 1 q_acc on bot (cols 4..5) -->
+  <g class="s2">
+    <rect x="190" y="246" width="148" height="40" rx="5" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.8"/>
+    <text x="225" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">q0</text>
+    <text x="303" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">0</text>
+
+    <rect x="424" y="320" width="148" height="40" rx="5" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.8"/>
+    <text x="459" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">1</text>
+    <text x="537" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">q_acc</text>
+
+    <line x1="338" y1="286" x2="572" y2="320" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Step 3: d3 puts # on top (col 3) and # on bot (col 6) -->
+  <g class="s3">
+    <rect x="346" y="246" width="70" height="40" rx="5" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.8"/>
+    <text x="381" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <rect x="580" y="320" width="70" height="40" rx="5" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.8"/>
+    <text x="615" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <line x1="416" y1="286" x2="650" y2="320" stroke="#5f6368" stroke-width="1.8" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Step 4: d4 Pac-Man puts 1 q_acc on top (cols 4..5) and q_acc on bot (col 7) -->
+  <g class="s4">
+    <rect x="424" y="246" width="148" height="40" rx="5" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+    <text x="459" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">1</text>
+    <text x="537" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">q_acc</text>
+
+    <rect x="658" y="320" width="70" height="40" rx="5" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+    <text x="693" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">q_acc</text>
+
+    <line x1="572" y1="286" x2="728" y2="320" stroke="#b06000" stroke-width="2" stroke-dasharray="4 3"/>
+    <!-- Little Pac-Man icon eating '1' -->
+    <path d="M510 232 L522 224 A13 13 0 1 0 522 240 Z" fill="#f9ab00" stroke="#b06000" stroke-width="1.4"/>
+  </g>
+
+  <!-- Step 5: d3 puts # on top (col 6) and # on bot (col 8) -->
+  <g class="s5">
+    <rect x="580" y="246" width="70" height="40" rx="5" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.8"/>
+    <text x="615" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <rect x="736" y="320" width="70" height="40" rx="5" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.8"/>
+    <text x="771" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <line x1="650" y1="286" x2="806" y2="320" stroke="#5f6368" stroke-width="1.8" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Step 6: d5 Closer puts q_acc # # on top (cols 7..9) and # on bot (col 9) -->
+  <g class="s6">
+    <rect x="658" y="246" width="226" height="40" rx="5" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+    <text x="693" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">q_acc</text>
+    <text x="771" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+    <text x="849" y="272" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <rect x="814" y="320" width="70" height="40" rx="5" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+    <text x="849" y="346" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f">#</text>
+
+    <line x1="884" y1="286" x2="884" y2="320" stroke="#188038" stroke-width="3"/>
+    <rect x="330" y="380" width="300" height="42" rx="8" fill="#ceead6" stroke="#188038" stroke-width="2"/>
+    <text x="480" y="407" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">MATCH! Lag = 0 (M0 accepts 0)</text>
+  </g>
+
+  <!-- Synchronized Step Caption Bar -->
+  <rect x="28" y="458" width="904" height="50" rx="8" fill="#1d1d1f"/>
+  <text class="cap1" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#8ab4f8">Step 1/6: Forced start domino d1 puts C1 = q0 0 on bottom. Lag = 3 tokens (q0, 0, #).</text>
+  <text class="cap2" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#d7aefb">Step 2/6: Transition tile d2 matches top "q0 0" and writes C2 = "1 q_acc" on bottom. Lag = 3.</text>
+  <text class="cap3" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Step 3/6: Delimiter tile d3 copies "#" to finish C1 on top and close C2 on bottom. Lag = 3.</text>
+  <text class="cap4" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#fdd663">Step 4/6: Pac-Man tile d4 eats "1" next to q_acc! Top gains 2, bottom gains 1 =&gt; Lag shrinks to 2!</text>
+  <text class="cap5" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Step 5/6: Delimiter tile d3 copies "#" so only "q_acc #" trails on bottom. Lag = 2.</text>
+  <text class="cap6" x="480" y="489" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#81c995">Step 6/6: Closer tile d5 seals the remaining lag (top +3, bot +1) =&gt; TOP === BOTTOM!</text>
+
+  <!-- Takeaway Footer -->
+  <text x="480" y="550" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Takeaway: Only q_accept unlocks tiles with |top| &gt; |bottom|, so top catches bottom iff M accepts w.</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect x="8" y="8" width="944" height="584" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="44" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L16: Reductions Preserve Exact Hardness, Not Approximability</text>
+  <text x="480" y="68" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Problems equivalent under polynomial-time reductions fracture across wildly different approximation regimes</text>
+
+  <!-- Left panel: Reduction Tree -->
+  <rect x="28" y="88" width="440" height="432" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="248" y="114" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Polynomial-Time Reduction Tree (L16)</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+
+  <!-- Root: 3CNFSAT -->
+  <rect x="178" y="130" width="140" height="36" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="248" y="153" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">3CNFSAT</text>
+
+  <!-- Arrows from 3CNFSAT -->
+  <line x1="205" y1="166" x2="96" y2="212" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="235" y1="166" x2="206" y2="212" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="265" y1="166" x2="314" y2="212" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="295" y1="166" x2="408" y2="212" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Level 2 -->
+  <rect x="40" y="216" width="110" height="38" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="95" y="233" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">IND-SET</text>
+  <text x="95" y="249" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">gadget</text>
+
+  <rect x="158" y="216" width="96" height="38" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="206" y="240" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">DIR-HAM</text>
+
+  <rect x="262" y="216" width="102" height="38" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="313" y="240" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">3-COLOR</text>
+
+  <rect x="372" y="216" width="86" height="38" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.8"/>
+  <text x="415" y="240" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">SUBSUM</text>
+
+  <!-- Level 2 to 3 -->
+  <line x1="95" y1="254" x2="95" y2="300" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="206" y1="254" x2="206" y2="300" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="313" y1="254" x2="313" y2="300" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="415" y1="254" x2="415" y2="300" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Level 3 -->
+  <rect x="40" y="304" width="110" height="38" rx="8" fill="#ceead6" stroke="#188038" stroke-width="2"/>
+  <text x="95" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">VERT-COV</text>
+
+  <rect x="158" y="304" width="96" height="38" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.8"/>
+  <text x="206" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">HAM-CYC</text>
+
+  <rect x="262" y="304" width="102" height="38" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="313" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">PLN-3COL</text>
+
+  <rect x="372" y="304" width="86" height="38" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.8"/>
+  <text x="415" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">SCHED</text>
+
+  <!-- Level 3 to 4 -->
+  <line x1="95" y1="342" x2="95" y2="392" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="125" y1="342" x2="155" y2="450" stroke="#7b1fa2" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <line x1="206" y1="342" x2="206" y2="392" stroke="#d93025" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Level 4 -->
+  <rect x="40" y="396" width="110" height="38" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+  <text x="95" y="420" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">SET-COV</text>
+
+  <rect x="158" y="396" width="104" height="38" rx="8" fill="#fad2cf" stroke="#d93025" stroke-width="2"/>
+  <text x="210" y="420" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">GEN-TSP</text>
+
+  <rect x="108" y="454" width="120" height="38" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="168" y="478" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#7b1fa2">0-1 ILP</text>
+
+  <rect x="276" y="396" width="176" height="96" rx="8" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="1.2"/>
+  <text x="288" y="420" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1d1d1f">LP Relaxation</text>
+  <text x="288" y="442" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">LP in P (1979)</text>
+  <text x="288" y="464" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">ILP is NP-hard</text>
+  <text x="288" y="484" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">OPT_LP &lt;= OPT_IP</text>
+
+  <!-- Right panel: Approximability Spectrum -->
+  <rect x="488" y="88" width="444" height="432" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="710" y="114" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#7b1fa2">Approximability Spectrum (Assuming P != NP)</text>
+
+  <!-- Band 1: Additive +1 -->
+  <rect x="508" y="132" width="404" height="68" rx="8" fill="#ceead6" stroke="#188038" stroke-width="1.5"/>
+  <text x="522" y="156" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">1. Additive Constant (+1)</text>
+  <text x="522" y="176" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Edge Coloring: Delta or Delta+1 (Vizing)</text>
+  <text x="522" y="193" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Planar Vertex Coloring: &lt;= 4 colors</text>
+
+  <!-- Band 2: Constant factor -->
+  <rect x="508" y="212" width="404" height="88" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="522" y="236" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1a73e8">2. Constant Multiplicative Factor</text>
+  <text x="522" y="257" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Vertex Cover: 2x (Matching &amp; LP Rounding)</text>
+  <text x="522" y="276" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Metric k-Cluster: 2x (Gonzalez, tight!)</text>
+  <text x="522" y="294" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Metric TSP: 2x / 1.5x (L17)</text>
+
+  <!-- Band 3: Logarithmic -->
+  <rect x="508" y="312" width="404" height="72" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="522" y="336" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#b06000">3. Logarithmic Factor O(ln n)</text>
+  <text x="522" y="357" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Set Cover: H_n &lt;= ln n + 1 (Greedy / LP)</text>
+  <text x="522" y="376" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">Hard within (1-eps) ln n (Dinur-Steurer)</text>
+
+  <!-- Band 4: Inapproximable -->
+  <rect x="508" y="396" width="404" height="104" rx="8" fill="#fad2cf" stroke="#d93025" stroke-width="1.5"/>
+  <text x="522" y="420" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025">4. No Constant Factor (Any rho &gt;= 1)</text>
+  <text x="522" y="442" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">General TSP: HAM-CYCLE gap 1 vs rho|V|+1</text>
+  <text x="522" y="464" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">YES: tour = |V|   =&gt; approx &lt;= rho|V|</text>
+  <text x="522" y="486" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">NO:  tour &gt;= (rho+1)|V| &gt; rho|V|</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="28" y="534" width="904" height="44" rx="10" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="480" y="562" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: Every approximation proof relies on a computable lower bound (|A|, OPT_LP, or r) in place of the unknown OPT.</text>
+</svg>

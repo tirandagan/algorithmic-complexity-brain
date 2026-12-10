@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 630" width="960" height="630">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="630" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1d1d1f">L13: The Input-Size Trap &amp; The Simulation Gap</text>
+  <text x="480" y="66" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Why bit-length governs tractability, and why deterministic model changes stay inside P</text>
+
+  <!-- LEFT PANEL: Input-Size Trap (RELPRIME) -->
+  <rect x="28" y="88" width="440" height="444" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <rect x="28" y="88" width="440" height="38" rx="12" fill="#d3e3fd"/>
+  <rect x="28" y="112" width="440" height="14" fill="#d3e3fd"/>
+  <text x="248" y="113" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">1. The Input-Size Trap: RELPRIME</text>
+
+  <!-- Binary tape representation -->
+  <text x="48" y="150" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1d1d1f">Input tape: 100-bit integer a ≈ 1.26 × 10³⁰</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" text-anchor="middle">
+    <rect x="48" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="64" y="179" fill="#1d1d1f">1</text>
+    <rect x="80" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="96" y="179" fill="#1d1d1f">0</text>
+    <rect x="112" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="128" y="179" fill="#1d1d1f">1</text>
+    <rect x="144" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="160" y="179" fill="#1d1d1f">1</text>
+    <rect x="176" y="160" width="144" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="248" y="179" fill="#5f6368">… 92 bits …</text>
+    <rect x="320" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="336" y="179" fill="#1d1d1f">0</text>
+    <rect x="352" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="368" y="179" fill="#1d1d1f">1</text>
+    <rect x="384" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="400" y="179" fill="#1d1d1f">1</text>
+    <rect x="416" y="160" width="32" height="28" fill="#fbfaf7" stroke="#1d1d1f"/><text x="432" y="179" fill="#1d1d1f">1</text>
+  </g>
+  <text x="248" y="208" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#b06000">Input length n = ⌊log₂ a⌋ + 1 = 100 cells</text>
+
+  <!-- Naive trial division box -->
+  <rect x="48" y="226" width="190" height="286" rx="10" fill="#fad2cf" fill-opacity="0.45" stroke="#d93025" stroke-width="1.5"/>
+  <text x="143" y="250" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025">Trial Division</text>
+  <text x="143" y="274" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">Test d = 2 … √a</text>
+  <!-- Tall red bar -->
+  <rect x="115" y="292" width="56" height="140" rx="6" fill="#d93025"/>
+  <text x="143" y="352" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">√a =</text>
+  <text x="143" y="374" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">2^(n/2)</text>
+  <text x="143" y="396" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#ffffff">≈ 10¹⁵</text>
+  <text x="143" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">EXPONENTIAL</text>
+  <text x="143" y="479" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">~36 years @ 10⁶/s</text>
+  <text x="143" y="500" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">not in P!</text>
+
+  <!-- Euclid's GCD box -->
+  <rect x="258" y="226" width="190" height="286" rx="10" fill="#ceead6" fill-opacity="0.45" stroke="#188038" stroke-width="1.5"/>
+  <text x="353" y="250" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">Euclid's GCD</text>
+  <text x="353" y="274" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">(a,b) → (b, a mod b)</text>
+  <!-- Halving cascade -->
+  <rect x="278" y="294" width="150" height="24" rx="4" fill="#188038" fill-opacity="0.2" stroke="#188038"/>
+  <text x="353" y="311" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">r &lt; a / 2</text>
+  <line x1="353" y1="318" x2="353" y2="336" stroke="#188038" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="281" y="340" width="144" height="24" rx="4" fill="#188038" fill-opacity="0.35" stroke="#188038"/>
+  <text x="353" y="357" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">−1 bit / 2 steps</text>
+  <line x1="353" y1="364" x2="353" y2="382" stroke="#188038" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="316" y="386" width="74" height="28" rx="4" fill="#188038"/>
+  <text x="353" y="405" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">≤ 2n</text>
+  <text x="353" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">POLYNOMIAL</text>
+  <text x="353" y="479" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">≤ 200 divisions</text>
+  <text x="353" y="500" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">RELPRIME ∈ P</text>
+
+  <!-- RIGHT PANEL: Simulation Gap (Thm 7.8 vs Thm 7.11) -->
+  <rect x="492" y="88" width="440" height="444" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <rect x="492" y="88" width="440" height="38" rx="12" fill="#f3e5f5"/>
+  <rect x="492" y="112" width="440" height="14" fill="#f3e5f5"/>
+  <text x="712" y="113" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#7b1fa2">2. The Simulation Gap: Thm 7.8 vs. Thm 7.11</text>
+
+  <!-- Top Track: Thm 7.8 -->
+  <rect x="512" y="142" width="400" height="174" rx="10" fill="#fbfaf7" stroke="#188038" stroke-width="1.5"/>
+  <text x="528" y="166" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#188038">Theorem 7.8: k-Tape DTM → 1-Tape DTM</text>
+  <text x="528" y="190" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">k tapes, each ≤ t(n) cells → 1 packed tape:</text>
+  <!-- Packed tape -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="14" text-anchor="middle">
+    <rect x="528" y="202" width="28" height="28" fill="#feefc3" stroke="#b06000"/><text x="542" y="221" fill="#b06000">#</text>
+    <rect x="556" y="202" width="96" height="28" fill="#d3e3fd" stroke="#1a73e8"/><text x="604" y="221" fill="#1d1d1f">0 1̇ 0 1 0</text>
+    <rect x="652" y="202" width="28" height="28" fill="#feefc3" stroke="#b06000"/><text x="666" y="221" fill="#b06000">#</text>
+    <rect x="680" y="202" width="84" height="28" fill="#d3e3fd" stroke="#1a73e8"/><text x="722" y="221" fill="#1d1d1f">a a ȧ</text>
+    <rect x="764" y="202" width="28" height="28" fill="#feefc3" stroke="#b06000"/><text x="778" y="221" fill="#b06000">#</text>
+    <rect x="792" y="202" width="76" height="28" fill="#d3e3fd" stroke="#1a73e8"/><text x="830" y="221" fill="#1d1d1f">ḃ a</text>
+    <rect x="868" y="202" width="28" height="28" fill="#feefc3" stroke="#b06000"/><text x="882" y="221" fill="#b06000">#</text>
+  </g>
+  <line x1="540" y1="244" x2="880" y2="244" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="712" y="264" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1a73e8">1 step: O(t(n)) sweep ⇒ total O(t²(n))</text>
+  <rect x="546" y="276" width="332" height="28" rx="6" fill="#ceead6"/>
+  <text x="712" y="295" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Polynomial overhead: P is invariant</text>
+
+  <!-- Bottom Track: Thm 7.11 -->
+  <rect x="512" y="332" width="400" height="180" rx="10" fill="#fbfaf7" stroke="#d93025" stroke-width="1.5"/>
+  <text x="528" y="356" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025">Theorem 7.11: 1-Tape NTM → 1-Tape DTM</text>
+  <!-- Mini computation tree -->
+  <g stroke="#5f6368" stroke-width="1.6">
+    <line x1="608" y1="382" x2="564" y2="412"/>
+    <line x1="608" y1="382" x2="652" y2="412"/>
+    <line x1="564" y1="412" x2="540" y2="442"/>
+    <line x1="564" y1="412" x2="588" y2="442"/>
+    <line x1="652" y1="412" x2="628" y2="442"/>
+    <line x1="652" y1="412" x2="676" y2="442"/>
+  </g>
+  <circle cx="608" cy="382" r="7" fill="#7b1fa2"/>
+  <circle cx="564" cy="412" r="7" fill="#1a73e8"/>
+  <circle cx="652" cy="412" r="7" fill="#1a73e8"/>
+  <circle cx="540" cy="442" r="7" fill="#5f6368"/>
+  <circle cx="588" cy="442" r="7" fill="#5f6368"/>
+  <circle cx="628" cy="442" r="7" fill="#188038"/>
+  <circle cx="676" cy="442" r="7" fill="#5f6368"/>
+  <!-- Tree formula on right -->
+  <text x="706" y="390" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">depth = t(n)</text>
+  <text x="706" y="412" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">branching = b</text>
+  <text x="706" y="434" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">nodes = O(b^(t(n)))</text>
+  <text x="706" y="456" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">time = 2^(O(t(n)))</text>
+  <rect x="546" y="472" width="332" height="28" rx="6" fill="#fad2cf"/>
+  <text x="712" y="491" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Exponential blowup ⇒ P vs. NP open!</text>
+
+  <!-- Bottom Takeaway -->
+  <rect x="28" y="546" width="904" height="66" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.2"/>
+  <text x="480" y="571" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: measure time in input bit-length n. Deterministic model changes stay in P;</text>
+  <text x="480" y="596" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">removing nondeterminism costs 2^O(t(n)) in the best known simulation.</text>
+</svg>

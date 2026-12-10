@@ -1,0 +1,26 @@
+:root {
+  --brain-accent: #1A73E8;
+  --brain-accent-strong: #0B57D0;
+  --brain-warn: #D93025;
+  --brain-gold: #F9AB00;
+  --brain-tint: #D3E3FD;
+}
+
+.markdown-preview-view h1 {
+  color: var(--brain-accent-strong);
+}
+
+.markdown-preview-view a {
+  color: var(--brain-accent);
+}
+
+/* CS 601 learning callouts: definition, theorem, proof, story, lab, trap */
+.callout[data-callout="definition"] { --callout-color: 26, 115, 232; --callout-icon: lucide-book-open; }
+.callout[data-callout="theorem"]    { --callout-color: 123, 31, 162; --callout-icon: lucide-sigma; }
+.callout[data-callout="lemma"]      { --callout-color: 123, 31, 162; --callout-icon: lucide-sigma; }
+.callout[data-callout="proof"]      { --callout-color: 96, 125, 139; --callout-icon: lucide-check-square; }
+.callout[data-callout="story"]      { --callout-color: 191, 120, 0;  --callout-icon: lucide-scroll-text; }
+.callout[data-callout="lab"]        { --callout-color: 0, 137, 123;  --callout-icon: lucide-flask-conical; }
+.callout[data-callout="trap"]       { --callout-color: 217, 48, 37;  --callout-icon: lucide-alert-triangle; }
+.callout[data-callout="hint"]       { --callout-color: 249, 171, 0;  --callout-icon: lucide-lightbulb; }
+.markdown-preview-view img[src$=".svg"], .markdown-source-view img[src$=".svg"] { border-radius: 10px; max-width: 100%; }

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dovetailing Enumerator and Reduction-Direction Trainer — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .printer { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; padding: 8px; background: var(--accept-soft); border: 1px solid var(--accept); border-radius: 8px; }
+    .printer .pill { background: var(--panel); color: var(--accept); border: 1px solid var(--accept); }
+    .trainer-item { border-top: 1px solid var(--line); padding: 12px 0; }
+    .trainer-item p { margin: 0 0 8px; font-family: var(--mono); font-size: 14px; }
+    .fb { font-size: 14px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; display: none; }
+    .fb.ok { display: block; background: var(--accept-soft); border: 1px solid var(--accept); }
+    .fb.bad { display: block; background: var(--reject-soft); border: 1px solid var(--reject); }
+    .modes { display: flex; gap: 14px; margin-top: 6px; font-size: 14px; }
+    .modes label { display: inline-flex; gap: 6px; align-items: center; margin: 0; color: var(--ink); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L09–L10 · Sipser 3.21, 5.22–5.29</span>
+    <h1>Dovetailing Enumerator and Reduction-Direction Trainer</h1>
+  </header>
+  <p class="lab-goal">Turn a recognizer that may loop into an enumerator. The triangle schedule runs M on s₁, s₂, s₃, … with budgets 1, 2, 3, … so no looping input can block the rest. Then test your sense of which way mapping reductions point.</p>
+
+  <div class="grid">
+    <section class="panel" aria-label="Controls">
+      <h2>Recognizer and schedule</h2>
+      <label for="rec">Recognizer M (preset)</label>
+      <select id="rec"></select>
+      <p class="muted" id="rec-desc" style="font-size:13px;margin:6px 0 0;"></p>
+      <label>Schedule</label>
+      <div class="modes" role="radiogroup" aria-label="Schedule">
+        <label><input type="radio" name="mode" value="dovetail" checked> Triangle dovetailing</label>
+        <label><input type="radio" name="mode" value="naive"> Naive: finish sⱼ first</label>
+      </div>
+      <div class="row">
+        <button id="btn-step" class="primary">Step (1 cell)</button>
+        <button id="btn-stage">Stage (1 diagonal)</button>
+      </div>
+      <div class="row">
+        <button id="btn-play">Play</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div id="status" class="status note" role="status" aria-live="polite"></div>
+      <h3>Printer output of ℰ</h3>
+      <div class="printer" id="printer" aria-live="polite"></div>
+      <h3>Per-string status</h3>
+      <div style="overflow:auto;">
+        <table class="grid-table" id="cols">
+          <thead><tr><th>j</th><th>sⱼ</th><th>steps run</th><th>status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-label="Schedule grid">
+      <h2>Schedule grid: column = string sⱼ, row = step t</h2>
+      <svg id="grid-svg" viewBox="0 0 700 470" width="700" height="470" role="img" aria-label="Dovetailing grid"></svg>
+      <p class="muted" style="font-size:13px;">Stage d visits the cells with j + t − 1 = d, from (s₁, t=d) down to (s_d, t=1). A string accepted at step t is printed in stage j + t − 1. Gold = cell just visited; green = accepted; red = rejected; blue = still running; grey = not yet visited.</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Mapping reduction trainer" style="margin-top:16px;">
+    <h2>Mini trainer: which way does the reduction point?</h2>
+    <p class="muted" style="margin:0 0 6px;">Classify each statement as true or false. Recall A ≤ₘ B means a computable f with w ∈ A ⇔ f(w) ∈ B, so hardness flows from A to B and easiness flows from B to A.</p>
+    <div id="trainer"></div>
+    <div id="score" class="status note">Score: 0 / 6 answered correctly.</div>
+  </section>
+
+  <section class="panel challenges" aria-label="Challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch1"><span class="check">✓</span><div>With the even-length preset and triangle dovetailing, get <code>00</code> printed even though M loops on <code>0</code> and <code>1</code>.</div></div>
+    <div class="challenge" id="ch2"><span class="check">✓</span><div>Switch to the naive schedule on the even-length preset and run 30 or more ticks: watch it get stuck on s₂ forever.</div></div>
+    <div class="challenge" id="ch3"><span class="check">✓</span><div>With the "contains 11" preset, reach a moment where the table shows all three outcomes: an ACCEPT, a REJECT, and a string still running after 5 or more steps.</div></div>
+    <div class="challenge" id="ch4"><span class="check">✓</span><div>Print <code>11</code> = s₇. Before it appears, predict the stage: it accepts at t = 3, so d = 7 + 3 − 1 = 9.</div></div>
+    <div class="challenge" id="ch5"><span class="check">✓</span><div>Score 6 / 6 on the reduction-direction trainer.</div></div>
+  </section>
+
+  <section class="panel notice" aria-label="What to notice">
+    <h2>What to notice</h2>
+    <p><strong>Why dovetailing works (Theorem 3.21, ⇒).</strong> If M accepts sₖ after t steps, the cell (k, t) lies on diagonal k + t − 1, a finite stage. Every diagonal is finite, so the enumerator reaches it. The naive schedule fails because a single looping column absorbs all future time.</p>
+    <p><strong>Enumerators only print.</strong> The enumerator never announces "w ∉ L". That is exactly the gap between recognizable and decidable: with the finite-language preset the printer stops growing, but the enumerator keeps running and can never certify that it is done.</p>
+    <p><strong>Reduction direction.</strong> To prove B undecidable, reduce a known undecidable language to B (A_TM ≤ₘ B). To prove B not recognizable, use a mapping reduction from a non-recognizable language (co-A_TM ≤ₘ B); the answer-flipping reductions of L10 are Turing reductions and do not transfer recognizability.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lectures: <code>../wiki/lectures/L09 Church-Turing Thesis and Decidability.md</code> and <code>../wiki/lectures/L10 Undecidability and Reductions.md</code> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=dec-intro" target="_blank" rel="noopener">Decidable languages</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=red-mapping" target="_blank" rel="noopener">Mapping reducibility</a>
+  </footer>
+</main>
+
+<script src="engines/dovetailing-enumerator.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Lab_dovetailingEnumerator;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var NCOLS = 10, NROWS = 10;
+  var st = null, timer = null;
+  var answers = {};
+  var done = { ch1: false, ch2: false, ch3: false, ch4: false, ch5: false };
+
+  var recSel = document.getElementById('rec');
+  Object.keys(E.RECOGNIZERS).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = E.RECOGNIZERS[k].label; recSel.appendChild(o);
+  });
+
+  function mode() { return document.querySelector('input[name="mode"]:checked').value; }
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function reset() {
+    stop();
+    st = E.createEnumerator(recSel.value, mode(), NCOLS);
+    var r = E.RECOGNIZERS[recSel.value];
+    document.getElementById('rec-desc').textContent = r.languageDesc + '. ' + r.behaviorDesc;
+    render();
+  }
+
+  function step() { if (st) { st = E.stepOne(st); render(); } }
+  function stage() { if (st) { st = E.stepStage(st); render(); } }
+  function play() {
+    if (timer) { stop(); return; }
+    document.getElementById('btn-play').textContent = 'Pause';
+    timer = setInterval(function () {
+      if (st.mode === 'dovetail' && st.diagonal > NCOLS + NROWS - 1) { stop(); return; }
+      if (st.mode === 'naive' && st.totalTicks > 80) { stop(); return; }
+      step();
+    }, 220);
+  }
+  function stop() { if (timer) clearInterval(timer); timer = null; document.getElementById('btn-play').textContent = 'Play'; }
+
+  function render() {
+    var svg = document.getElementById('grid-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var L = 70, T = 50, cw = 61, ch = 40;
+    for (var j = 1; j <= NCOLS; j++) {
+      svg.appendChild(el('text', { x: L + (j - 1) * cw + cw / 2, y: T - 26, 'text-anchor': 'middle', 'class': 'svg-small' }, 's' + j));
+      svg.appendChild(el('text', { x: L + (j - 1) * cw + cw / 2, y: T - 10, 'text-anchor': 'middle', 'class': 'svg-label' }, E.displayStr(st.strings[j - 1])));
+    }
+    for (var t = 1; t <= NROWS; t++) {
+      svg.appendChild(el('text', { x: L - 10, y: T + (t - 1) * ch + ch / 2 + 5, 'text-anchor': 'end', 'class': 'svg-small' }, 't=' + t));
+      for (var jj = 1; jj <= NCOLS; jj++) {
+        var key = jj + ',' + t;
+        var col = st.colStates[jj - 1];
+        var fill = 'var(--bg)', stroke = 'var(--line)';
+        var v = st.visited[key];
+        if (v === 'RUNNING') { fill = 'var(--accent-soft)'; }
+        if (v === 'ACCEPT') { fill = 'var(--accept-soft)'; stroke = 'var(--accept)'; }
+        if (v === 'REJECT') { fill = 'var(--reject-soft)'; stroke = 'var(--reject)'; }
+        if (!v && col.haltStep !== null && t > col.haltStep) { fill = 'var(--panel)'; }
+        var isLast = st.lastCell && st.lastCell.j === jj && st.lastCell.t === t;
+        svg.appendChild(el('rect', { x: L + (jj - 1) * cw + 2, y: T + (t - 1) * ch + 2, width: cw - 4, height: ch - 4, rx: 5,
+          fill: fill, stroke: isLast ? 'var(--gold)' : stroke, 'stroke-width': isLast ? 3 : 1 }));
+        if (v === 'ACCEPT') svg.appendChild(el('text', { x: L + (jj - 1) * cw + cw / 2, y: T + (t - 1) * ch + ch / 2 + 5, 'text-anchor': 'middle', 'class': 'svg-label' }, '✓'));
+        if (v === 'REJECT') svg.appendChild(el('text', { x: L + (jj - 1) * cw + cw / 2, y: T + (t - 1) * ch + ch / 2 + 5, 'text-anchor': 'middle', 'class': 'svg-label' }, '✗'));
+      }
+    }
+    // Current diagonal guide (dovetail mode)
+    if (st.mode === 'dovetail' && st.lastCell && st.lastCell.diagonal) {
+      var d = st.lastCell.diagonal;
+      var x1 = L + (0) * cw + cw / 2, y1 = T + (d - 1) * ch + ch / 2;
+      var x2 = L + (d - 1) * cw + cw / 2, y2 = T + ch / 2;
+      svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: 'var(--gold)', 'stroke-width': 2, 'stroke-dasharray': '5 4', opacity: 0.8 }));
+      svg.appendChild(el('text', { x: L, y: T + NROWS * ch + 26, 'class': 'svg-label' }, 'Stage d = ' + d + '  (cells with j + t − 1 = ' + d + ')'));
+    } else if (st.mode === 'naive') {
+      svg.appendChild(el('text', { x: L, y: T + NROWS * ch + 26, 'class': 'svg-label' }, 'Naive: working on s' + st.naiveCol + ', step ' + st.naiveStep + ' (ticks ' + st.totalTicks + ')'));
+    }
+
+    var s = document.getElementById('status');
+    s.textContent = st.lastMessage;
+    s.className = 'status ' + (/ACCEPT/.test(st.lastMessage) ? 'ok' : /TRAPPED/.test(st.lastMessage) ? 'bad' : 'note');
+
+    var pr = document.getElementById('printer');
+    pr.innerHTML = st.printed.length ? '' : '<span class="muted" style="font-size:13px;">(nothing printed yet)</span>';
+    st.printed.forEach(function (p) {
+      var sp = document.createElement('span'); sp.className = 'pill';
+      sp.textContent = E.displayStr(p.str) + (p.diagonal ? '  @d=' + p.diagonal : '');
+      pr.appendChild(sp);
+    });
+
+    var tb = document.querySelector('#cols tbody'); tb.innerHTML = '';
+    st.colStates.forEach(function (c) {
+      var tr = document.createElement('tr');
+      var cls = c.status === 'ACCEPT' ? 'good' : c.status === 'REJECT' ? 'badc' : c.status === 'RUNNING' ? 'hot' : '';
+      tr.innerHTML = '<td>' + c.index + '</td><td>' + E.displayStr(c.str) + '</td><td>' + c.stepsRun + '</td><td class="' + cls + '">' + c.status + '</td>';
+      tb.appendChild(tr);
+    });
+    checkChallenges();
+  }
+
+  function buildTrainer() {
+    var box = document.getElementById('trainer');
+    E.REDUCTION_ITEMS.forEach(function (it, i) {
+      var div = document.createElement('div'); div.className = 'trainer-item';
+      div.innerHTML = '<p>' + (i + 1) + '. ' + it.statement + '</p>' +
+        '<div class="row" style="margin-top:0;"><button data-id="' + it.id + '" data-v="1">True</button><button data-id="' + it.id + '" data-v="0">False</button></div>' +
+        '<div class="fb" id="fb-' + it.id + '"></div>';
+      box.appendChild(div);
+    });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var id = b.getAttribute('data-id'), v = b.getAttribute('data-v') === '1';
+      answers[id] = v;
+      var g = E.gradeReductionChoice(id, v);
+      var fb = document.getElementById('fb-' + id);
+      fb.className = 'fb ' + (g.correct ? 'ok' : 'bad');
+      fb.textContent = (g.correct ? 'Correct. ' : 'Not quite. ') + g.explanation + ' [' + g.theoremRef + ']';
+      var sc = E.scoreTrainer(answers);
+      var scoreEl = document.getElementById('score');
+      scoreEl.textContent = 'Score: ' + sc.correct + ' / ' + sc.total + ' correct (' + sc.answered + ' answered).';
+      scoreEl.className = 'status ' + (sc.correct === sc.total ? 'ok' : 'note');
+      if (sc.correct === sc.total) done.ch5 = true;
+      checkChallenges();
+    });
+  }
+
+  function mark(id, ok) { if (ok) done[id] = true; document.getElementById(id).classList.toggle('done', !!done[id]); }
+  function checkChallenges() {
+    var printed = st.printed.map(function (p) { return p.str; });
+    mark('ch1', st.recognizerId === 'even_loop_odd' && st.mode === 'dovetail' && printed.indexOf('00') !== -1);
+    mark('ch2', st.recognizerId === 'even_loop_odd' && st.mode === 'naive' && st.totalTicks >= 30 && st.naiveCol === 2);
+    var hasAcc = st.colStates.some(function (c) { return c.status === 'ACCEPT'; });
+    var hasRej = st.colStates.some(function (c) { return c.status === 'REJECT'; });
+    var hasRun = st.colStates.some(function (c) { return c.status === 'RUNNING' && c.stepsRun >= 5; });
+    mark('ch3', st.recognizerId === 'has_11_loop_zeros' && hasAcc && hasRej && hasRun);
+    mark('ch4', printed.indexOf('11') !== -1 && st.recognizerId === 'has_11_loop_zeros');
+    mark('ch5', done.ch5);
+  }
+
+  recSel.addEventListener('change', reset);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener('change', reset); });
+  document.getElementById('btn-step').addEventListener('click', step);
+  document.getElementById('btn-stage').addEventListener('click', stage);
+  document.getElementById('btn-play').addEventListener('click', play);
+  document.getElementById('btn-reset').addEventListener('click', reset);
+
+  buildTrainer();
+  reset();
+})();
+</script>
+</body>
+</html>

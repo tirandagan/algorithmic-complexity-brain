@@ -1,0 +1,374 @@
+[
+  {
+    "id": "hartmanis-stearns-1965",
+    "title": "Hartmanis, J., & Stearns, R. E. (1965). On the computational complexity of algorithms. Transactions of the American Mathematical Society, 117, 285-306.",
+    "url": "https://doi.org/10.1090/S0002-9947-1965-0170805-7",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Formally founded computational complexity theory by defining Turing machine time complexity classes.",
+      "Proved the linear speedup theorem, time hierarchy results, and quadratic simulation bounds between Turing machine variants."
+    ]
+  },
+  {
+    "id": "edmonds-1965",
+    "title": "Edmonds, J. (1965). Paths, trees, and flowers. Canadian Journal of Mathematics, 17, 449-467.",
+    "url": "https://doi.org/10.4153/CJM-1965-045-4",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced the blossom algorithm for polynomial-time maximum matching in general (non-bipartite) graphs.",
+      "Advocated algebraic (polynomial) running-time bounds as the mathematical criterion for a 'good' (tractable) algorithm, co-founding the Cobham-Edmonds thesis."
+    ]
+  },
+  {
+    "id": "hennie-stearns-1966",
+    "title": "Hennie, F. C., & Stearns, R. E. (1966). Two-tape simulation of multitape Turing machines. Journal of the ACM, 13(4), 533-546.",
+    "url": "https://doi.org/10.1145/321356.321362",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that every t(n)-time multitape Turing machine can be simulated by a two-tape Turing machine in O(t(n) log t(n)) time."
+    ]
+  },
+  {
+    "id": "younger-1967",
+    "title": "Younger, D. H. (1967). Recognition and parsing of context-free languages in time n^3. Information and Control, 10(2), 189-208.",
+    "url": "https://doi.org/10.1016/S0019-9958(67)80007-X",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that every context-free language can be recognized and parsed in O(n^3) time via bottom-up dynamic programming on Chomsky Normal Form grammars (CYK algorithm)."
+    ]
+  },
+  {
+    "id": "knuth-1976-big-omicron",
+    "title": "Knuth, D. E. (1976). Big Omicron and Big Omega and Big Theta. ACM SIGACT News, 8(2), 18-24.",
+    "url": "https://doi.org/10.1145/1008328.1008329",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Standardized the asymptotic notations Omega and Theta alongside Big-O for theoretical computer science.",
+      "Documented the historical origin of Big-O notation in Paul Bachmann (1894) and Edmund Landau (1909) from the German word Ordnung."
+    ]
+  },
+  {
+    "id": "cook-1971",
+    "title": "Cook, S. A. (1971). The complexity of theorem-proving procedures. Proceedings of the 3rd Annual ACM Symposium on Theory of Computing (STOC '71), 151-158.",
+    "url": "https://doi.org/10.1145/800157.805047",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced polynomial-time Turing reducibility and proved the first NP-completeness theorem (Cook-Levin theorem) for Boolean satisfiability / DNF tautologies and 3SAT.",
+      "Established the computational framework for the P versus NP question."
+    ]
+  },
+  {
+    "id": "karp-1972",
+    "title": "Karp, R. M. (1972). Reducibility among combinatorial problems. In R. E. Miller & J. W. Thatcher (Eds.), Complexity of Computer Computations (pp. 85-103). Plenum Press.",
+    "url": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced polynomial-time mapping reducibility (Karp reductions) and proved 21 classical combinatorial problems NP-complete.",
+      "Demonstrated NP-completeness of CLIQUE, VERTEX COVER, SET COVER, 3COLOR (chromatic number), DIRECTED/UNDIRECTED HAMILTONIAN CYCLE, 3SAT, SUBSET-SUM (knapsack), and PARTITION."
+    ]
+  },
+  {
+    "id": "levin-1973",
+    "title": "Levin, L. A. (1973). Universal sequential search problems (Universal'nye zadachi perebora). Problemy Peredachi Informatsii, 9(3), 115-116.",
+    "url": "https://www.mathnet.ru/eng/ppi914",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently formulated universal search problems (the Soviet counterpart to NP-completeness) and proved six search problems including satisfiability and tiling are universal."
+    ]
+  },
+  {
+    "id": "stockmeyer-1973",
+    "title": "Stockmeyer, L. J. (1973). Planar 3-colorability is polynomial complete. ACM SIGACT News, 5(3), 19-25.",
+    "url": "https://doi.org/10.1145/1008293.1008294",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that graph 3-coloring remains NP-complete even when restricted to planar graphs."
+    ]
+  },
+  {
+    "id": "pratt-1975",
+    "title": "Pratt, V. R. (1975). Every prime has a succinct certificate. SIAM Journal on Computing, 4(3), 214-220.",
+    "url": "https://doi.org/10.1137/0204018",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that PRIMES is in NP by constructing polynomial-size recursive primality certificates, placing PRIMES in NP intersect coNP."
+    ]
+  },
+  {
+    "id": "ladner-1975",
+    "title": "Ladner, R. E. (1975). On the structure of polynomial time reducibility. Journal of the ACM, 22(1), 155-171.",
+    "url": "https://doi.org/10.1145/321864.321877",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that if P != NP, then there exist NP-intermediate languages in NP \\ P that are not NP-complete."
+    ]
+  },
+  {
+    "id": "schaefer-1978",
+    "title": "Schaefer, T. J. (1978). The complexity of satisfiability problems. Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC '78), 216-226.",
+    "url": "https://doi.org/10.1145/800133.804350",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved Schaefer's Dichotomy Theorem classifying every generalized Boolean satisfiability problem as either in P (including 2SAT, Horn-SAT, and affine linear-mod-2 equations) or NP-complete (including 3SAT and NAE-3SAT)."
+    ]
+  },
+  {
+    "id": "aspvall-plass-tarjan-1979",
+    "title": "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979). A linear-time algorithm for testing the truth of certain quantified boolean formulas. Information Processing Letters, 8(3), 121-123.",
+    "url": "https://doi.org/10.1016/0020-0190(79)90002-4",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Gave a linear-time algorithm for 2CNFSAT (2SAT) using strongly connected components of the implication graph."
+    ]
+  },
+  {
+    "id": "garey-johnson-1979",
+    "title": "Garey, M. R., & Johnson, D. S. (1979). Computers and Intractability: A Guide to the Theory of NP-Completeness. W. H. Freeman and Company.",
+    "url": "https://dl.acm.org/doi/book/10.5555/578533",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Authored the first comprehensive textbook and compendium cataloging over 300 NP-complete problems.",
+      "Standardized core terminology including NP-completeness, NP-hardness, pseudo-polynomial time, and strong NP-completeness."
+    ]
+  },
+  {
+    "id": "trakhtenbrot-1984",
+    "title": "Trakhtenbrot, B. A. (1984). A survey of Russian approaches to perebor (brute-force searches) algorithms. Annals of the History of Computing, 6(4), 384-400.",
+    "url": "https://doi.org/10.1109/MAHC.1984.10036",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Documented the Soviet research tradition on perebor (brute-force search) and brought Leonid Levin's 1973 theorem to broad Western recognition."
+    ]
+  },
+  {
+    "id": "sipser-1992-history",
+    "title": "Sipser, M. (1992). The history and status of the P versus NP question. Proceedings of the 24th Annual ACM Symposium on Theory of Computing (STOC '92), 603-618.",
+    "url": "https://doi.org/10.1145/129712.129771",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Published the widely cited English translation of Kurt Godel's March 20, 1956 letter to John von Neumann anticipating the P versus NP problem.",
+      "Reviewed the historical development of complexity theory from Godel, Cobham, and Edmonds through Cook, Levin, and Karp."
+    ]
+  },
+  {
+    "id": "kaye-2000-minesweeper",
+    "title": "Kaye, R. (2000). Minesweeper is NP-complete. The Mathematical Intelligencer, 22(2), 9-15.",
+    "url": "https://doi.org/10.1007/BF03025367",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the Minesweeper consistency problem is NP-complete via wire and logic-gate board gadgets (referenced on L15 Slides 5-6)."
+    ]
+  },
+  {
+    "id": "agrawal-kayal-saxena-2004",
+    "title": "Agrawal, M., Kayal, N., & Saxena, N. (2004). PRIMES is in P. Annals of Mathematics, 160(2), 781-793.",
+    "url": "https://doi.org/10.4007/annals.2004.160.781",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Presented the first unconditional deterministic polynomial-time algorithm for primality testing, proving PRIMES is in P (and hence COMPOSITES is in P)."
+    ]
+  },
+  {
+    "id": "fortnow-2009",
+    "title": "Fortnow, L. (2009). The status of the P versus NP problem. Communications of the ACM, 52(9), 78-86.",
+    "url": "https://doi.org/10.1145/1562164.1562186",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Surveyed the open status of P versus NP, the practical consequences of a resolution, and the three major proof barriers (relativization, natural proofs, and algebrization)."
+    ]
+  },
+  {
+    "id": "clay-p-vs-np",
+    "title": "Cook, S. A. (2000). The P versus NP Problem (Official Problem Description). Clay Mathematics Institute.",
+    "url": "https://www.claymath.org/millennium-problems/p-vs-np/",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Established P versus NP as one of the seven $1,000,000 Millennium Prize Problems in 2000 with an official problem statement authored by Stephen Cook."
+    ]
+  },
+  {
+    "id": "acm-turing-cook-1982",
+    "title": "Association for Computing Machinery (1982). Stephen A. Cook — A.M. Turing Award Laureate.",
+    "url": "https://amturing.acm.org/award_winners/cook_n991950.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Stephen A. Cook received the 1982 ACM A.M. Turing Award for his contributions to the theory of computational complexity, including NP-completeness."
+    ]
+  },
+  {
+    "id": "acm-turing-karp-1985",
+    "title": "Association for Computing Machinery (1985). Richard M. Karp — A.M. Turing Award Laureate.",
+    "url": "https://amturing.acm.org/award_winners/karp_3256708.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Richard M. Karp received the 1985 ACM A.M. Turing Award for his contributions to the theory of algorithms, polynomial-time efficiency, and the theory of NP-completeness."
+    ]
+  },
+  {
+    "id": "acm-turing-hartmanis-1993",
+    "title": "Association for Computing Machinery (1993). Juris Hartmanis — A.M. Turing Award Laureate.",
+    "url": "https://amturing.acm.org/award_winners/hartmanis_1059260.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Juris Hartmanis jointly received the 1993 ACM A.M. Turing Award with Richard E. Stearns for their seminal 1965 paper establishing computational complexity theory."
+    ]
+  },
+  {
+    "id": "acm-turing-stearns-1993",
+    "title": "Association for Computing Machinery (1993). Richard E. Stearns — A.M. Turing Award Laureate.",
+    "url": "https://amturing.acm.org/award_winners/stearns_1081900.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Richard E. Stearns jointly received the 1993 ACM A.M. Turing Award with Juris Hartmanis for their seminal 1965 paper establishing computational complexity theory."
+    ]
+  },
+  {
+    "id": "sep-computational-complexity",
+    "title": "Dean, W. (2021). Computational Complexity Theory. Stanford Encyclopedia of Philosophy.",
+    "url": "https://plato.stanford.edu/entries/computational-complexity/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents Alan Cobham's 1964/1965 paper 'The Intrinsic Computational Difficulty of Functions' (Proceedings of the 1964 International Congress for Logic, Methodology and Philosophy of Science, North-Holland, pp. 24-30), his machine-independent characterization of P via limited recursion on notation, and the Cobham-Edmonds thesis.",
+      "Summarizes the Extended Church-Turing Thesis and the philosophical and mathematical foundations of P, NP, and complexity classes."
+    ]
+  },
+  {
+    "id": "sipser-2012-textbook",
+    "title": "Sipser, M. (2012). Introduction to the Theory of Computation (3rd ed.). Cengage Learning.",
+    "url": "https://math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Primary CS 601 course textbook; Chapter 7 provides Definitions 7.1-7.34 and Theorems 7.8, 7.11, 7.14-7.16, 7.20, 7.24-7.25, 7.31-7.32, 7.35-7.37, 7.44, 7.46, 7.55, and 7.56."
+    ]
+  },
+  {
+    "id": "kleinberg-tardos-slides",
+    "title": "Wayne, K., Kleinberg, J., & Tardos, E. (2005). Lecture Slides for Algorithm Design. Princeton University / Pearson.",
+    "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/",
+    "source_type": "supporting",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Source of Table 2.1 (L13 Slide 7) and the visual reduction diagrams for INDEPENDENT-SET, VERTEX-COVER, 3COLOR (6-node gadget), DIR-HAM-CYCLE (3k+3 rails), and SUBSET-SUM (dummies 1 & 2, target 4) used in L15."
+    ]
+  },
+  {
+    "id": "waterloo-tsp",
+    "title": "Applegate, D., Bixby, R., Chvatal, V., & Cook, W. (1998-present). Traveling Salesman Problem (USA13509 and Concorde). University of Waterloo.",
+    "url": "https://www.math.uwaterloo.ca/tsp/",
+    "source_type": "supporting",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documented the 1998 optimal branch-and-cut solution of the 13,509-city U.S. Traveling Salesman Problem instance (USA13509) illustrated on L15 Slides 26-27."
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Animated parse-tree surgery behind the CFL pumping lemma: original tree, pumping down to uxz, pumping up to uv squared x y squared z">
+  <defs>
+    <style>
+      .bg { fill: #fbfaf7; stroke: #d9d6cf; stroke-width: 2; }
+      .card { fill: #ffffff; stroke: #d9d6cf; stroke-width: 1.6; }
+      .title { font: 700 22px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+      .sub { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; }
+      .muted { font: 500 14px system-ui, -apple-system, Segoe UI, sans-serif; fill: #5f6368; }
+      .mono { font: 600 14px ui-monospace, Menlo, monospace; }
+      .lbl { font: 700 16px ui-monospace, Menlo, monospace; }
+      .outer { fill: #ffffff; stroke: #1d1d1f; stroke-width: 2; }
+      .hi { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; }
+      .lo { fill: #e8f0fe; stroke: #1a73e8; stroke-width: 2; }
+      .path { stroke: #b06000; stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+      .takeaway { font: 600 15px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1d1d1f; }
+      @keyframes fA { 0%, 29.9% { opacity: 1; } 30%, 100% { opacity: 0; } }
+      @keyframes fB { 0%, 29.9% { opacity: 0; } 30%, 59.9% { opacity: 1; } 60%, 100% { opacity: 0; } }
+      @keyframes fC { 0%, 59.9% { opacity: 0; } 60%, 100% { opacity: 1; } }
+      .A { animation: fA 15s infinite; }
+      .B { animation: fB 15s infinite; opacity: 0; }
+      .C { animation: fC 15s infinite; opacity: 0; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="948" height="548" rx="16" class="bg"/>
+  <text x="32" y="42" class="title">L06 · Parse-Tree Surgery Behind the CFL Pumping Lemma</text>
+  <text x="32" y="66" class="muted">A variable R repeats on a longest root-to-leaf path. Cut and paste the R-subtrees.</text>
+
+  <!-- caption banner -->
+  <rect x="32" y="80" width="896" height="38" rx="8" fill="#fef7e0" stroke="#b06000" stroke-width="1.5"/>
+  <text x="48" y="104" class="sub A" fill="#b06000">Frame 1 (i = 1): R repeats, so s = uvxyz with S ⇒* uRz, R ⇒* vRy, R ⇒* x.</text>
+  <text x="48" y="104" class="sub B" fill="#b06000">Frame 2 (i = 0): paste the lower R-subtree in place of the upper one: S ⇒* uxz.</text>
+  <text x="48" y="104" class="sub C" fill="#188038">Frame 3 (i = 2): paste the upper R-subtree into the lower R: S ⇒* uv²xy²z.</text>
+
+  <!-- left stage card -->
+  <rect x="32" y="132" width="512" height="340" rx="12" class="card"/>
+
+  <!-- Frame A: original tree -->
+  <g class="A">
+    <polygon points="288,150 62,410 514,410" class="outer"/>
+    <polygon points="288,215 170,410 406,410" class="hi"/>
+    <polygon points="288,295 236,410 340,410" class="lo"/>
+    <line x1="288" y1="150" x2="288" y2="410" class="path"/>
+    <circle cx="288" cy="150" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>
+    <text x="288" y="155" text-anchor="middle" class="mono">S</text>
+    <circle cx="288" cy="215" r="15" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="288" y="220" text-anchor="middle" class="mono" fill="#7b1fa2">R</text>
+    <circle cx="288" cy="295" r="15" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+    <text x="288" y="300" text-anchor="middle" class="mono" fill="#1a73e8">R</text>
+    <text x="116" y="440" text-anchor="middle" class="lbl">u</text>
+    <text x="203" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">v</text>
+    <text x="288" y="440" text-anchor="middle" class="lbl" fill="#1a73e8">x</text>
+    <text x="373" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">y</text>
+    <text x="460" y="440" text-anchor="middle" class="lbl">z</text>
+    <text x="288" y="462" text-anchor="middle" class="muted">yield s = u v x y z</text>
+  </g>
+
+  <!-- Frame B: pump down -->
+  <g class="B">
+    <polygon points="288,150 62,410 514,410" class="outer"/>
+    <polygon points="288,215 236,410 340,410" class="lo"/>
+    <circle cx="288" cy="150" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>
+    <text x="288" y="155" text-anchor="middle" class="mono">S</text>
+    <circle cx="288" cy="215" r="15" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+    <text x="288" y="220" text-anchor="middle" class="mono" fill="#1a73e8">R</text>
+    <text x="150" y="440" text-anchor="middle" class="lbl">u</text>
+    <text x="288" y="440" text-anchor="middle" class="lbl" fill="#1a73e8">x</text>
+    <text x="426" y="440" text-anchor="middle" class="lbl">z</text>
+    <text x="288" y="462" text-anchor="middle" class="muted">yield u x z (v and y vanish)</text>
+  </g>
+
+  <!-- Frame C: pump up -->
+  <g class="C">
+    <polygon points="288,150 50,410 526,410" class="outer"/>
+    <polygon points="288,200 146,410 430,410" class="hi"/>
+    <polygon points="288,262 196,410 380,410" class="hi"/>
+    <polygon points="288,325 250,410 326,410" class="lo"/>
+    <circle cx="288" cy="150" r="15" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>
+    <text x="288" y="155" text-anchor="middle" class="mono">S</text>
+    <circle cx="288" cy="200" r="15" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="288" y="205" text-anchor="middle" class="mono" fill="#7b1fa2">R</text>
+    <circle cx="288" cy="262" r="15" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="288" y="267" text-anchor="middle" class="mono" fill="#7b1fa2">R</text>
+    <circle cx="288" cy="325" r="15" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+    <text x="288" y="330" text-anchor="middle" class="mono" fill="#1a73e8">R</text>
+    <text x="98" y="440" text-anchor="middle" class="lbl">u</text>
+    <text x="171" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">v</text>
+    <text x="223" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">v</text>
+    <text x="288" y="440" text-anchor="middle" class="lbl" fill="#1a73e8">x</text>
+    <text x="353" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">y</text>
+    <text x="405" y="440" text-anchor="middle" class="lbl" fill="#7b1fa2">y</text>
+    <text x="478" y="440" text-anchor="middle" class="lbl">z</text>
+    <text x="288" y="462" text-anchor="middle" class="muted">yield u v v x y y z</text>
+  </g>
+
+  <!-- right panel: why the three conditions hold -->
+  <rect x="560" y="132" width="368" height="340" rx="12" class="card"/>
+  <text x="576" y="160" class="sub" fill="#7b1fa2">Choose p = b^(|V|+1)</text>
+  <text x="576" y="184" class="muted">b = max RHS length (b ≥ 2)</text>
+  <text x="576" y="206" class="muted">Height-h tree yields ≤ b^h symbols.</text>
+  <line x1="576" y1="220" x2="912" y2="220" stroke="#d9d6cf"/>
+  <text x="576" y="246" class="sub" fill="#188038">1. uvⁱxyⁱz ∈ A for all i ≥ 0</text>
+  <text x="576" y="268" class="muted">Repeat or delete the R-to-R annulus.</text>
+  <text x="576" y="300" class="sub" fill="#d93025">2. |vy| &gt; 0</text>
+  <text x="576" y="322" class="muted">Take a parse tree with fewest nodes.</text>
+  <text x="576" y="344" class="muted">If v = y = ε, frame 2 is smaller.</text>
+  <text x="576" y="376" class="sub" fill="#1a73e8">3. |vxy| ≤ p</text>
+  <text x="576" y="398" class="muted">Pick the repeat among the lowest</text>
+  <text x="576" y="420" class="muted">|V|+1 variables of a longest path,</text>
+  <text x="576" y="442" class="muted">so the upper R-subtree has height</text>
+  <text x="576" y="464" class="muted">≤ |V|+1 and yields ≤ p symbols.</text>
+
+  <!-- takeaway -->
+  <rect x="32" y="488" width="896" height="48" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="480" y="517" text-anchor="middle" class="takeaway">Takeaway: v and y always pump together, by the same exponent i.</text>
+</svg>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quine &amp; Recursion Theorem Lab — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="lab-head">
+      <span class="tag">L11 · Sipser 6.1</span>
+      <h1>Quine &amp; Recursion Theorem Lab</h1>
+    </header>
+    <p class="lab-goal">
+      Build <code>SELF = AB</code> and the general self-aware machine <code>R = ABT</code>, see how editing <code>B</code> automatically updates <code>A = P_&lt;B&gt;</code> without circularity, and execute a real JavaScript quine right in this page.
+    </p>
+
+    <section class="grid">
+      <!-- Controls Panel -->
+      <div class="panel">
+        <h2>Machine Controls</h2>
+
+        <label for="presetSelect">Preset Construction</label>
+        <select id="presetSelect" aria-label="Preset construction">
+          <option value="self-quine">1. SELF = AB (Self-Reproducing TM, Thm 6.2)</option>
+          <option value="self-circular">2. Naive Circular Trap (A = P_&lt;B&gt;, B = P_&lt;A&gt;)</option>
+          <option value="self-double">3. SELF2 = AB (Prints &lt;SELF2&gt;#&lt;SELF2&gt;)</option>
+          <option value="rt-length">4. R = ABT (Reports |&lt;R&gt;| and input w, Thm 6.3)</option>
+          <option value="rt-fixed">5. Fixed-Point Theorem R = ABT (Thm 6.8)</option>
+          <option value="rt-regular">6. REGULAR_TM Sabotage via Mock Oracle H</option>
+        </select>
+
+        <label for="bLabelInput">Edit Stage B Tag (watch A = P_&lt;B&gt; update live!)</label>
+        <input type="text" id="bLabelInput" value="standard" maxlength="28" aria-label="Stage B tag">
+
+        <div id="rtControls" style="display:none;">
+          <label for="wInput">Input string w</label>
+          <input type="text" id="wInput" value="0011" maxlength="24" aria-label="Input string w">
+
+          <div id="oracleWrap" style="display:none;">
+            <label for="oracleSelect">Mock Oracle H(&lt;D&gt;) Verdict</label>
+            <select id="oracleSelect" aria-label="Mock oracle verdict">
+              <option value="ACCEPT">H(&lt;D&gt;) = ACCEPT (claims L(D) is regular)</option>
+              <option value="REJECT">H(&lt;D&gt;) = REJECT (claims L(D) is nonregular)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="button" id="stepBtn" class="primary">Step</button>
+          <button type="button" id="playBtn">Play</button>
+          <button type="button" id="resetBtn">Reset</button>
+        </div>
+
+        <h3>Compiled Encodings (Live)</h3>
+        <div id="codeReadout" class="status" style="font-size:12px; line-height:1.45;"></div>
+      </div>
+
+      <!-- Stage Panel -->
+      <div class="panel stage">
+        <h2>Execution Stage &amp; Dependency Graph</h2>
+        <svg id="stageSvg" viewBox="0 0 720 380" role="img" aria-label="Interactive visualization of SELF = AB and R = ABT"></svg>
+        <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Live Runnable JavaScript Quine Playground -->
+    <section class="panel" style="margin-top:16px;">
+      <h2>Run a Real JavaScript Quine in This Page</h2>
+      <p class="muted" style="margin-top:0;">
+        Every working quine splits into <strong>code</strong> (executed) and <strong>data</strong> (quoted via <code>JSON.stringify</code> = Lemma 6.1's <code>q</code>). Run a preset or edit the code to see why even a 1-character mismatch breaks self-reproduction.
+      </p>
+      <div class="row" style="margin-top:0; margin-bottom:10px;">
+        <button type="button" id="loadKleeneJsBtn">Load Kleene Code+Data Quine</button>
+        <button type="button" id="loadShortJsBtn">Load Short JS Quine</button>
+        <button type="button" id="runJsBtn" class="primary">Run &amp; Verify Quine</button>
+      </div>
+      <label for="jsQuineEditor">JavaScript Expression (Source)</label>
+      <textarea id="jsQuineEditor" rows="3" spellcheck="false" aria-label="JavaScript quine source"></textarea>
+      <div id="jsQuineResult" class="status" role="status" aria-live="polite">Click "Run &amp; Verify Quine" to execute the expression and compare output === source character-by-character.</div>
+    </section>
+
+    <!-- Auto-Checked Challenges -->
+    <section class="panel challenges">
+      <h2>Challenges (Auto-Checked)</h2>
+      <div class="challenge" id="ch1">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>1. Trigger the Circular Trap:</strong> Select preset <em>Naive Circular Trap</em> to verify why defining <code>A = P_&lt;B&gt;</code> and <code>B = P_&lt;A&gt;</code> fails to compile.</div>
+      </div>
+      <div class="challenge" id="ch2">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>2. Modify B, Keep the Quine:</strong> On <em>SELF = AB</em>, change the Stage B tag to something custom (not <code>standard</code>) and step all the way to Halt so <code>output === &lt;SELF&gt;</code>.</div>
+      </div>
+      <div class="challenge" id="ch3">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>3. Sabotage Both Oracle Verdicts:</strong> Select <em>REGULAR_TM Sabotage</em>, step to Halt with <code>H(&lt;D&gt;) = ACCEPT</code>, then switch to <code>REJECT</code> and step to Halt again.</div>
+      </div>
+      <div class="challenge" id="ch4">
+        <div class="check" aria-hidden="true"></div>
+        <div><strong>4. Execute a Verified JS Quine:</strong> Run the Kleene Code+Data JavaScript quine above and confirm <code>output === source</code>.</div>
+      </div>
+    </section>
+
+    <!-- What to Notice -->
+    <section class="panel notice">
+      <h2>What to Notice (Connecting to Sipser Theorems 6.2, 6.3, and 6.8)</h2>
+      <p>
+        <strong>Zero circularity at definition time:</strong> Notice the dependency graph at the top of the stage. When you change <code>B</code>, the description <code>&lt;B&gt;</code> changes, which automatically regenerates <code>A = P_&lt;B&gt;</code>—yet <code>B</code> never references <code>A</code>! At runtime, <code>B</code> reconstructs <code>&lt;A&gt;</code> by applying Lemma 6.1's computable function <code>q(&lt;B&gt;)</code> to the passive string <code>A</code> just printed.
+      </p>
+      <p>
+        <strong>From quines to self-aware computation:</strong> In <code>R = ABT</code>, swapping <code>q</code> for the input-preserving printer <code>q'</code> lets <code>R</code> hand <code>(&lt;R&gt;, w)</code> to <em>any</em> machine <code>T</code>, guaranteeing <code>r(w) = t(&lt;R&gt;, w)</code>. This turns self-reference into a proof factory for undecidability (<code>A_TM</code>, <code>REGULAR_TM</code>), non-recognizability (<code>MIN_TM</code>), semantic fixed points, and Gödel's First Incompleteness Theorem.
+      </p>
+    </section>
+
+    <footer class="footer-links">
+      Lecture note: <code>../wiki/lectures/L11 The Recursion Theorem.md</code> ·
+      Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=recursion-thm" target="_blank" rel="noopener">The Recursion Theorem</a> ·
+      <a href="https://computation-theory-app.vercel.app/learn?topic=rice" target="_blank" rel="noopener">Rice's Theorem</a>
+    </footer>
+  </main>
+
+  <script src="engines/quine-builder.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.Lab_quineBuilder;
+
+      const presetSelect = document.getElementById('presetSelect');
+      const bLabelInput = document.getElementById('bLabelInput');
+      const rtControls = document.getElementById('rtControls');
+      const wInput = document.getElementById('wInput');
+      const oracleWrap = document.getElementById('oracleWrap');
+      const oracleSelect = document.getElementById('oracleSelect');
+      const stepBtn = document.getElementById('stepBtn');
+      const playBtn = document.getElementById('playBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const codeReadout = document.getElementById('codeReadout');
+      const stageSvg = document.getElementById('stageSvg');
+      const statusBox = document.getElementById('statusBox');
+
+      const jsQuineEditor = document.getElementById('jsQuineEditor');
+      const jsQuineResult = document.getElementById('jsQuineResult');
+      const loadKleeneJsBtn = document.getElementById('loadKleeneJsBtn');
+      const loadShortJsBtn = document.getElementById('loadShortJsBtn');
+      const runJsBtn = document.getElementById('runJsBtn');
+
+      const quines = E.getWorkingJsQuines();
+      jsQuineEditor.value = quines[0].source;
+
+      let state = {
+        model: null,
+        stepIndex: 0,
+        timer: null,
+        challenges: { ch1: false, ch2: false, ch3Acc: false, ch3Rej: false, ch4: false }
+      };
+
+      function escXml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function trunc(s, n) {
+        s = String(s);
+        return s.length > n ? s.slice(0, n - 1) + '…' : s;
+      }
+
+      function markChallenge(id, done) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (done) {
+          el.classList.add('done');
+          el.querySelector('.check').textContent = '✓';
+        }
+      }
+
+      function stopPlay() {
+        if (state.timer) {
+          clearInterval(state.timer);
+          state.timer = null;
+          playBtn.textContent = 'Play';
+        }
+      }
+
+      function rebuild(resetStep) {
+        const p = presetSelect.value;
+        const bLabel = bLabelInput.value;
+        const isRT = p.startsWith('rt-');
+        rtControls.style.display = isRT ? 'block' : 'none';
+        oracleWrap.style.display = p === 'rt-regular' ? 'block' : 'none';
+
+        if (p === 'self-quine') {
+          state.model = E.buildSelf({ mode: 'quine', bLabel: bLabel, input: '' });
+        } else if (p === 'self-circular') {
+          state.model = E.buildSelf({ mode: 'circular' });
+          state.challenges.ch1 = true;
+          markChallenge('ch1', true);
+        } else if (p === 'self-double') {
+          state.model = E.buildSelf({ mode: 'double', bLabel: bLabel, input: '' });
+        } else if (p === 'rt-length') {
+          state.model = E.buildRecursionMachine({ preset: 'length-and-input', w: wInput.value, bLabel: bLabel });
+        } else if (p === 'rt-fixed') {
+          state.model = E.buildRecursionMachine({ preset: 'fixed-point', w: wInput.value, bLabel: bLabel });
+        } else if (p === 'rt-regular') {
+          state.model = E.buildRecursionMachine({
+            preset: 'regular-sabotage',
+            w: wInput.value,
+            bLabel: bLabel,
+            oracleVerdict: oracleSelect.value
+          });
+        }
+
+        if (resetStep) {
+          stopPlay();
+          state.stepIndex = 0;
+        } else if (state.stepIndex >= state.model.steps.length) {
+          state.stepIndex = state.model.steps.length - 1;
+        }
+        render();
+      }
+
+      function checkStepChallenges() {
+        const m = state.model;
+        const atEnd = state.stepIndex === m.steps.length - 1;
+        if (!atEnd) return;
+        if (presetSelect.value === 'self-quine' && m.isExactQuine && bLabelInput.value.trim() && bLabelInput.value.trim() !== 'standard') {
+          state.challenges.ch2 = true;
+          markChallenge('ch2', true);
+        }
+        if (presetSelect.value === 'rt-regular' && m.extra && m.extra.contradiction) {
+          if (oracleSelect.value === 'ACCEPT') state.challenges.ch3Acc = true;
+          if (oracleSelect.value === 'REJECT') state.challenges.ch3Rej = true;
+          if (state.challenges.ch3Acc && state.challenges.ch3Rej) {
+            markChallenge('ch3', true);
+          }
+        }
+      }
+
+      function render() {
+        const m = state.model;
+        const step = m.steps[state.stepIndex];
+        const isRT = presetSelect.value.startsWith('rt-');
+
+        // Code readout
+        if (!m.ok) {
+          codeReadout.className = 'status bad';
+          codeReadout.textContent = m.error;
+        } else if (isRT) {
+          codeReadout.className = 'status';
+          codeReadout.textContent =
+            '<B>  (' + m.bCode.length + ' chars): ' + m.bCode + '\n' +
+            '<T>  (' + m.tCode.length + ' chars): ' + m.tCode + '\n' +
+            '<A>  (' + m.aCode.length + ' chars): ' + trunc(m.aCode, 96) + '\n' +
+            '<R>  (' + m.rCode.length + ' chars): <A> ; <B> ; <T>';
+        } else {
+          codeReadout.className = 'status';
+          codeReadout.textContent =
+            '<B>    (' + m.bCode.length + ' chars): ' + m.bCode + '\n' +
+            '<A>    (' + m.aCode.length + ' chars): ' + trunc(m.aCode, 96) + '\n' +
+            '<SELF> (' + m.selfCode.length + ' chars): <A> ; <B>';
+        }
+
+        // Status box
+        if (!m.ok) {
+          statusBox.className = 'status bad';
+        } else if (state.stepIndex === m.steps.length - 1) {
+          statusBox.className = presetSelect.value === 'rt-regular' ? 'status note' : 'status ok';
+        } else {
+          statusBox.className = 'status';
+        }
+        statusBox.textContent = step.caption;
+
+        // SVG visualization
+        const active = step.active || 'NONE';
+        let svg = '';
+        svg += '<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>';
+
+        // Top bar: dependency graph status
+        if (!m.ok) {
+          svg += '<rect x="16" y="14" width="688" height="72" rx="8" fill="var(--reject-soft)" stroke="var(--reject)" stroke-width="2"/>';
+          svg += '<text x="360" y="42" text-anchor="middle" class="svg-label" style="fill:var(--reject);font-weight:700;">COMPILE ERROR: Circular Dependency (A -&gt; B -&gt; A)</text>';
+          svg += '<text x="360" y="66" text-anchor="middle" class="svg-small">A = P_&lt;B&gt; requires |&lt;A&gt;| &gt; |&lt;B&gt;|, while B = P_&lt;A&gt; requires |&lt;B&gt;| &gt; |&lt;A&gt;|.</text>';
+          svg += '<rect x="140" y="130" width="160" height="70" rx="8" class="svg-state" style="stroke:var(--reject);"/>';
+          svg += '<text x="220" y="162" text-anchor="middle" class="svg-label">A = P_&lt;B&gt;</text>';
+          svg += '<text x="220" y="182" text-anchor="middle" class="svg-small">needs &lt;B&gt;</text>';
+          svg += '<rect x="420" y="130" width="160" height="70" rx="8" class="svg-state" style="stroke:var(--reject);"/>';
+          svg += '<text x="500" y="162" text-anchor="middle" class="svg-label">B = P_&lt;A&gt;</text>';
+          svg += '<text x="500" y="182" text-anchor="middle" class="svg-small">needs &lt;A&gt;</text>';
+          svg += '<path d="M300 146 Q360 110 416 146" fill="none" stroke="var(--reject)" stroke-width="2.2" stroke-dasharray="5 4"/>';
+          svg += '<path d="M420 184 Q360 220 304 184" fill="none" stroke="var(--reject)" stroke-width="2.2" stroke-dasharray="5 4"/>';
+          svg += '<text x="360" y="290" text-anchor="middle" class="svg-label" style="fill:var(--reject);">No finite string can satisfy both equations simultaneously.</text>';
+          stageSvg.innerHTML = svg;
+          stepBtn.disabled = true;
+          playBtn.disabled = true;
+          return;
+        }
+
+        stepBtn.disabled = state.stepIndex >= m.steps.length - 1;
+        playBtn.disabled = false;
+
+        // Dependency DAG badge
+        svg += '<rect x="16" y="12" width="688" height="36" rx="8" fill="var(--accept-soft)" stroke="var(--accept)" stroke-width="1.4"/>';
+        svg += '<text x="360" y="35" text-anchor="middle" class="svg-label" style="font-size:13px;fill:var(--accept);font-weight:700;">Acyclic Compile Order (DAG): ' + escXml(m.deps.order.join('  →  ')) + '</text>';
+
+        // Machine rooms
+        const boxY = 68;
+        const boxH = 124;
+        if (!isRT) {
+          // SELF = A B
+          const clsA = active === 'A' ? 'svg-state active' : 'svg-state';
+          const clsB = active === 'B' ? 'svg-state active' : 'svg-state';
+          svg += '<rect x="36" y="' + boxY + '" width="286" height="' + boxH + '" rx="10" class="' + clsA + '"/>';
+          svg += '<text x="179" y="' + (boxY + 28) + '" text-anchor="middle" class="svg-label" style="font-weight:700;">Stage A = P_&lt;B&gt;</text>';
+          svg += '<text x="179" y="' + (boxY + 54) + '" text-anchor="middle" class="svg-small">Hardcoded data (' + m.bCode.length + ' chars):</text>';
+          svg += '<text x="179" y="' + (boxY + 78) + '" text-anchor="middle" class="svg-label" style="font-size:12px;fill:var(--gold);">' + escXml(trunc(m.bCode, 34)) + '</text>';
+          svg += '<text x="179" y="' + (boxY + 104) + '" text-anchor="middle" class="svg-small">Prints &lt;B&gt; onto tape → jumps to B</text>';
+
+          svg += '<line x1="322" y1="' + (boxY + 62) + '" x2="394" y2="' + (boxY + 62) + '" stroke="var(--accent)" stroke-width="2.5"/>';
+          svg += '<polygon points="398,' + (boxY + 62) + ' 388,' + (boxY + 56) + ' 388,' + (boxY + 68) + '" fill="var(--accent)"/>';
+
+          svg += '<rect x="398" y="' + boxY + '" width="286" height="' + boxH + '" rx="10" class="' + clsB + '"/>';
+          svg += '<text x="541" y="' + (boxY + 28) + '" text-anchor="middle" class="svg-label" style="font-weight:700;">Stage B [' + escXml(trunc(m.bLabel, 14)) + ']</text>';
+          svg += '<text x="541" y="' + (boxY + 54) + '" text-anchor="middle" class="svg-small">1. Read m = &lt;B&gt; from tape</text>';
+          svg += '<text x="541" y="' + (boxY + 76) + '" text-anchor="middle" class="svg-small">2. Compute q(m) = &lt;A&gt;</text>';
+          svg += '<text x="541" y="' + (boxY + 98) + '" text-anchor="middle" class="svg-small">3. Print combine(&lt;A&gt;, &lt;B&gt;)</text>';
+        } else {
+          // R = A B T
+          const clsA = active === 'A' ? 'svg-state active' : 'svg-state';
+          const clsB = active === 'B' ? 'svg-state active' : 'svg-state';
+          const clsT = active === 'T' ? 'svg-state active' : 'svg-state';
+          svg += '<rect x="18" y="' + boxY + '" width="204" height="' + boxH + '" rx="10" class="' + clsA + '"/>';
+          svg += '<text x="120" y="' + (boxY + 28) + '" text-anchor="middle" class="svg-label" style="font-weight:700;">Stage A = P\'_&lt;BT&gt;</text>';
+          svg += '<text x="120" y="' + (boxY + 56) + '" text-anchor="middle" class="svg-small">Preserves w</text>';
+          svg += '<text x="120" y="' + (boxY + 78) + '" text-anchor="middle" class="svg-small">Appends &lt;BT&gt;</text>';
+          svg += '<text x="120" y="' + (boxY + 102) + '" text-anchor="middle" class="svg-small">(' + m.btCode.length + ' chars)</text>';
+
+          svg += '<line x1="222" y1="' + (boxY + 62) + '" x2="254" y2="' + (boxY + 62) + '" stroke="var(--accent)" stroke-width="2.4"/>';
+          svg += '<polygon points="258,' + (boxY + 62) + ' 249,' + (boxY + 57) + ' 249,' + (boxY + 67) + '" fill="var(--accent)"/>';
+
+          svg += '<rect x="258" y="' + boxY + '" width="204" height="' + boxH + '" rx="10" class="' + clsB + '"/>';
+          svg += '<text x="360" y="' + (boxY + 28) + '" text-anchor="middle" class="svg-label" style="font-weight:700;">Stage B (q\')</text>';
+          svg += '<text x="360" y="' + (boxY + 56) + '" text-anchor="middle" class="svg-small">q\'(&lt;BT&gt;) = &lt;A&gt;</text>';
+          svg += '<text x="360" y="' + (boxY + 78) + '" text-anchor="middle" class="svg-small">&lt;R&gt; = &lt;A&gt; ; &lt;BT&gt;</text>';
+          svg += '<text x="360" y="' + (boxY + 102) + '" text-anchor="middle" class="svg-small">Passes (&lt;R&gt;, w) → T</text>';
+
+          svg += '<line x1="462" y1="' + (boxY + 62) + '" x2="494" y2="' + (boxY + 62) + '" stroke="var(--accept)" stroke-width="2.4"/>';
+          svg += '<polygon points="498,' + (boxY + 62) + ' 489,' + (boxY + 57) + ' 489,' + (boxY + 67) + '" fill="var(--accept)"/>';
+
+          svg += '<rect x="498" y="' + boxY + '" width="204" height="' + boxH + '" rx="10" class="' + clsT + '"/>';
+          svg += '<text x="600" y="' + (boxY + 28) + '" text-anchor="middle" class="svg-label" style="font-weight:700;">Stage T</text>';
+          svg += '<text x="600" y="' + (boxY + 56) + '" text-anchor="middle" class="svg-small">Computes t(&lt;R&gt;, w)</text>';
+          svg += '<text x="600" y="' + (boxY + 80) + '" text-anchor="middle" class="svg-label" style="font-size:12px;fill:var(--violet);">' + escXml(trunc(m.preset, 22)) + '</text>';
+          svg += '<text x="600" y="' + (boxY + 104) + '" text-anchor="middle" class="svg-small">r(w) = t(&lt;R&gt;, w)</text>';
+        }
+
+        // Tape display box
+        svg += '<text x="18" y="226" class="svg-label" style="font-weight:700;">Tape at Step ' + (state.stepIndex + 1) + '/' + m.steps.length + ':</text>';
+        svg += '<rect x="16" y="236" width="688" height="62" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>';
+        svg += '<text x="30" y="273" class="svg-label" style="font-size:13px;">' + escXml(trunc(step.tape, 76)) + '</text>';
+
+        // Final verification banner
+        if (state.stepIndex === m.steps.length - 1) {
+          const isContra = presetSelect.value === 'rt-regular';
+          const bg = isContra ? 'var(--gold-soft)' : 'var(--accept-soft)';
+          const br = isContra ? 'var(--gold)' : 'var(--accept)';
+          const msg = isContra
+            ? 'CONTRADICTION: H(' + oracleSelect.value + ') falsified by D!'
+            : (isRT
+                ? 'VERIFIED: R(w) === T(<R>, w)  (|<R>| = ' + m.rCode.length + ' chars)'
+                : (m.isExactQuine
+                    ? 'EXACT QUINE VERIFIED: output === <SELF> (' + m.selfCode.length + ' chars)'
+                    : 'DOUBLE QUINE VERIFIED: output === <SELF2>#<SELF2>'));
+          svg += '<rect x="16" y="314" width="688" height="46" rx="8" fill="' + bg + '" stroke="' + br + '" stroke-width="2"/>';
+          svg += '<text x="360" y="342" text-anchor="middle" class="svg-label" style="fill:' + br + ';font-weight:700;">' + escXml(msg) + '</text>';
+        } else {
+          svg += '<rect x="16" y="314" width="688" height="46" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.2"/>';
+          svg += '<text x="360" y="342" text-anchor="middle" class="svg-small">Press Step or Play to advance execution.</text>';
+        }
+
+        stageSvg.innerHTML = svg;
+        checkStepChallenges();
+      }
+
+      stepBtn.addEventListener('click', function () {
+        stopPlay();
+        if (state.stepIndex < state.model.steps.length - 1) {
+          state.stepIndex++;
+          render();
+        }
+      });
+
+      playBtn.addEventListener('click', function () {
+        if (state.timer) {
+          stopPlay();
+          return;
+        }
+        if (state.stepIndex >= state.model.steps.length - 1) {
+          state.stepIndex = 0;
+          render();
+        }
+        playBtn.textContent = 'Pause';
+        state.timer = setInterval(function () {
+          if (state.stepIndex < state.model.steps.length - 1) {
+            state.stepIndex++;
+            render();
+          } else {
+            stopPlay();
+          }
+        }, 1250);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        stopPlay();
+        state.stepIndex = 0;
+        render();
+      });
+
+      presetSelect.addEventListener('change', function () { rebuild(true); });
+      bLabelInput.addEventListener('input', function () { rebuild(false); });
+      wInput.addEventListener('input', function () { rebuild(false); });
+      oracleSelect.addEventListener('change', function () { rebuild(true); });
+
+      loadKleeneJsBtn.addEventListener('click', function () {
+        jsQuineEditor.value = quines[0].source;
+      });
+      loadShortJsBtn.addEventListener('click', function () {
+        jsQuineEditor.value = quines[1].source;
+      });
+      runJsBtn.addEventListener('click', function () {
+        const v = E.verifyJsQuine(jsQuineEditor.value);
+        if (!v.ok) {
+          jsQuineResult.className = 'status bad';
+          jsQuineResult.textContent = 'Runtime / Syntax Error: ' + v.error;
+        } else if (v.isQuine) {
+          jsQuineResult.className = 'status ok';
+          jsQuineResult.textContent = 'VERIFIED QUINE! (length ' + v.length + ' chars)\nSource: ' + v.source + '\nOutput: ' + v.output;
+          state.challenges.ch4 = true;
+          markChallenge('ch4', true);
+        } else {
+          jsQuineResult.className = 'status note';
+          jsQuineResult.textContent = 'NOT a quine (output !== source):\nSource: ' + v.source + '\nOutput: ' + v.output;
+        }
+      });
+
+      rebuild(true);
+    })();
+  </script>
+</body>
+</html>

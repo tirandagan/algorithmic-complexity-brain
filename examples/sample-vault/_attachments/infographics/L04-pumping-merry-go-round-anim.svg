@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Animated pumping lemma: pigeonhole collision in a four-state DFA, the split xyz, pumping down and up, then the contrapositive for 0^n1^n">
+<defs><marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d1d1f"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/></marker><marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b06000"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7b1fa2"/></marker><style>@keyframes only0 { 0%, 10.52% { opacity: 1; } 10.53%, 100% { opacity: 0; } }
+@keyframes from0 { 0%, 99.99% { opacity: 1; } 100.00%, 100% { opacity: 0; } }
+.o0 { animation: only0 38.0s linear infinite; }
+.a0 { animation: from0 38.0s linear infinite; }
+@keyframes only1 { 0%, 10.52% { opacity: 0; } 10.53%, 17.10% { opacity: 1; } 17.11%, 100% { opacity: 0; } }
+@keyframes from1 { 0%, 10.52% { opacity: 0; } 10.53%, 100% { opacity: 1; } }
+.o1 { animation: only1 38.0s linear infinite; }
+.a1 { animation: from1 38.0s linear infinite; }
+@keyframes only2 { 0%, 17.10% { opacity: 0; } 17.11%, 23.67% { opacity: 1; } 23.68%, 100% { opacity: 0; } }
+@keyframes from2 { 0%, 17.10% { opacity: 0; } 17.11%, 100% { opacity: 1; } }
+.o2 { animation: only2 38.0s linear infinite; }
+.a2 { animation: from2 38.0s linear infinite; }
+@keyframes only3 { 0%, 23.67% { opacity: 0; } 23.68%, 30.25% { opacity: 1; } 30.26%, 100% { opacity: 0; } }
+@keyframes from3 { 0%, 23.67% { opacity: 0; } 23.68%, 100% { opacity: 1; } }
+.o3 { animation: only3 38.0s linear infinite; }
+.a3 { animation: from3 38.0s linear infinite; }
+@keyframes only4 { 0%, 30.25% { opacity: 0; } 30.26%, 42.10% { opacity: 1; } 42.11%, 100% { opacity: 0; } }
+@keyframes from4 { 0%, 30.25% { opacity: 0; } 30.26%, 100% { opacity: 1; } }
+.o4 { animation: only4 38.0s linear infinite; }
+.a4 { animation: from4 38.0s linear infinite; }
+@keyframes only5 { 0%, 42.10% { opacity: 0; } 42.11%, 55.25% { opacity: 1; } 55.26%, 100% { opacity: 0; } }
+@keyframes from5 { 0%, 42.10% { opacity: 0; } 42.11%, 100% { opacity: 1; } }
+.o5 { animation: only5 38.0s linear infinite; }
+.a5 { animation: from5 38.0s linear infinite; }
+@keyframes only6 { 0%, 55.25% { opacity: 0; } 55.26%, 67.10% { opacity: 1; } 67.11%, 100% { opacity: 0; } }
+@keyframes from6 { 0%, 55.25% { opacity: 0; } 55.26%, 100% { opacity: 1; } }
+.o6 { animation: only6 38.0s linear infinite; }
+.a6 { animation: from6 38.0s linear infinite; }
+@keyframes only7 { 0%, 67.10% { opacity: 0; } 67.11%, 81.57% { opacity: 1; } 81.58%, 100% { opacity: 0; } }
+@keyframes from7 { 0%, 67.10% { opacity: 0; } 67.11%, 100% { opacity: 1; } }
+.o7 { animation: only7 38.0s linear infinite; }
+.a7 { animation: from7 38.0s linear infinite; }
+@keyframes only8 { 0%, 81.57% { opacity: 0; } 81.58%, 100% { opacity: 1; } }
+@keyframes from8 { 0%, 81.57% { opacity: 0; } 81.58%, 100% { opacity: 1; } }
+.o8 { animation: only8 38.0s linear infinite; }
+.a8 { animation: from8 38.0s linear infinite; }
+@keyframes story { 0%, 30.25% { opacity: 0; } 30.26%, 81.57% { opacity: 1; } 81.58%, 100% { opacity: 0; } }
+.story { animation: story 38.0s linear infinite; }
+@keyframes xyz { 0%, 42.10% { opacity: 0; } 42.11%, 81.57% { opacity: 1; } 81.58%, 100% { opacity: 0; } }
+.xyz { animation: xyz 38.0s linear infinite; }
+</style></defs><rect x="4" y="4" width="952" height="592" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+<text x="480.0" y="40.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >L04 · The Merry-Go-Round: Why Every Long Accepted String Pumps</text>
+<text x="480.0" y="64.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >A p = 4 state DFA reads s = abbbbb; a repeated state within the first p steps is the loop y</text>
+<rect x="24" y="84" width="470" height="340" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="259.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >DFA M with p = 4 states</text>
+<g class="story"><path d="M 222 250 L 368 160 L 368 340 Z" fill="#fce8e6" fill-opacity="0.55" stroke="#d93025" stroke-width="10" stroke-opacity="0.25" stroke-linejoin="round"/><text x="300.0" y="256.0" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >y</text>
+</g>
+<g class="xyz"><path d="M 106 250 L 198 250" stroke="#1a73e8" stroke-width="10" stroke-opacity="0.25"/><text x="150.0" y="288.0" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700" fill="#1a73e8" text-anchor="middle" xml:space="preserve" >x</text>
+</g>
+<ellipse cx="84" cy="250" rx="22" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="84.0" y="255.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >A</text>
+<ellipse cx="222" cy="250" rx="24" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="222.0" y="255.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B0</text>
+<ellipse cx="368" cy="160" rx="24" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<text x="368.0" y="165.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B1</text>
+<ellipse cx="368" cy="340" rx="24" ry="22" fill="#ffffff" stroke="#1d1d1f" stroke-width="2.0" />
+<ellipse cx="368" cy="340" rx="20" ry="18" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="368.0" y="345.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B2</text>
+<path d="M 33.0 250.0 L 59.0 250.0" stroke="#1d1d1f" stroke-width="2" marker-end="url(#arr-ink)"/>
+<path d="M 73.2 229.7 C 56.9 199.9 112.0 198.1 95.7 227.9" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="84.0" y="199.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 107.0 250.0 Q 153.0 250.0 195.0 250.0" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="152.0" y="241.3" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 242.8 237.2 Q 295.0 205.0 345.5 173.9" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="287.2" y="198.6" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 368.0 183.0 Q 368.0 250.0 368.0 315.0" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="382.0" y="254.8" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 347.2 327.2 Q 295.0 295.0 244.5 263.9" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="288.1" y="312.4" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >b</text>
+<path d="M 233.0 270.7 C 249.3 300.5 193.8 302.3 210.1 272.4" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="222.0" y="311.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 389.6 148.5 C 419.5 132.2 421.3 188.7 391.4 172.4" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="434.0" y="165.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >a</text>
+<path d="M 389.6 328.5 C 419.5 312.2 421.3 368.7 391.4 352.4" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr-muted)" />
+<text x="434.0" y="345.2" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" fill="#5f6368" text-anchor="middle" xml:space="preserve" >a</text>
+<text x="44.0" y="396.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >L = { w : w has an a, and the number of b's</text>
+<text x="44.0" y="416.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >after the first a is ≡ 2 (mod 3) }</text>
+<g class="o0"><ellipse cx="84" cy="250" rx="29" ry="29" fill="none" stroke="#1a73e8" stroke-width="4"/></g>
+<g class="o1"><ellipse cx="222" cy="250" rx="31" ry="29" fill="none" stroke="#1a73e8" stroke-width="4"/></g>
+<g class="o2"><ellipse cx="368" cy="160" rx="31" ry="29" fill="none" stroke="#1a73e8" stroke-width="4"/></g>
+<g class="o3"><ellipse cx="368" cy="340" rx="31" ry="29" fill="none" stroke="#1a73e8" stroke-width="4"/></g>
+<g class="o4"><ellipse cx="222" cy="250" rx="31" ry="29" fill="none" stroke="#b06000" stroke-width="4"/></g>
+<g class="o5"><ellipse cx="368" cy="340" rx="31" ry="29" fill="none" stroke="#188038" stroke-width="4"/></g>
+<g class="o6"><ellipse cx="368" cy="340" rx="31" ry="29" fill="none" stroke="#188038" stroke-width="4"/></g>
+<g class="o7"><ellipse cx="368" cy="340" rx="31" ry="29" fill="none" stroke="#188038" stroke-width="4"/></g>
+<g class="o7"><circle r="9" fill="#b06000" stroke="#ffffff" stroke-width="2"><animateMotion dur="38.0s" repeatCount="indefinite" path="M 84 250 L 222 250 L 368 160 L 368 340 L 222 250 L 368 160 L 368 340 L 222 250 L 368 160 L 368 340" keyPoints="0;0;1;1" keyTimes="0;0.6811;0.7858;1" calcMode="linear"/></circle></g>
+<g class="o6"><circle r="9" fill="#b06000" stroke="#ffffff" stroke-width="2"><animateMotion dur="38.0s" repeatCount="indefinite" path="M 84 250 L 222 250 L 368 160 L 368 340" keyPoints="0;0;1;1" keyTimes="0;0.5626;0.6311;1" calcMode="linear"/></circle></g>
+<rect x="506" y="84" width="430" height="340" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<text x="721.0" y="108.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >The run on s and the split</text>
+<rect x="560" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="581.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >a</text>
+<rect x="606" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="627.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="652" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="673.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="698" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="719.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="744" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="765.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="790" y="136" width="42" height="38" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="811.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >b</text>
+<g class="xyz"><rect x="560" y="136" width="42" height="38" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2.5"/><text x="581.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1a73e8" text-anchor="middle" xml:space="preserve" >a</text>
+<rect x="606" y="136" width="42" height="38" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2.5"/><text x="627.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="652" y="136" width="42" height="38" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2.5"/><text x="673.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="698" y="136" width="42" height="38" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2.5"/><text x="719.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="744" y="136" width="42" height="38" rx="6" fill="#e6f4ea" stroke="#188038" stroke-width="2.5"/><text x="765.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#188038" text-anchor="middle" xml:space="preserve" >b</text>
+<rect x="790" y="136" width="42" height="38" rx="6" fill="#e6f4ea" stroke="#188038" stroke-width="2.5"/><text x="811.0" y="162.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#188038" text-anchor="middle" xml:space="preserve" >b</text>
+<text x="581.0" y="130.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1a73e8" text-anchor="middle" xml:space="preserve" >x</text>
+<text x="673.0" y="130.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >y</text>
+<text x="788.0" y="130.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038" text-anchor="middle" xml:space="preserve" >z</text>
+</g>
+<g class="o0"><path d="M 538 188 L 554 188 L 546 178 Z" fill="#1a73e8"/></g>
+<g class="o1"><path d="M 573 188 L 589 188 L 581 178 Z" fill="#1a73e8"/></g>
+<g class="o2"><path d="M 619 188 L 635 188 L 627 178 Z" fill="#1a73e8"/></g>
+<g class="o3"><path d="M 665 188 L 681 188 L 673 178 Z" fill="#1a73e8"/></g>
+<g class="o4"><path d="M 711 188 L 727 188 L 719 178 Z" fill="#1a73e8"/></g>
+<g class="a0"><rect x="532" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="557.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₀</text>
+<text x="557.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >A</text>
+</g>
+<g class="a1"><rect x="588" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#b06000" stroke-width="2.5"/><text x="613.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₁</text>
+<text x="613.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000" text-anchor="middle" xml:space="preserve" >B0</text>
+</g>
+<g class="a2"><rect x="644" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="669.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₂</text>
+<text x="669.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B1</text>
+</g>
+<g class="a3"><rect x="700" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="725.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₃</text>
+<text x="725.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B2</text>
+</g>
+<g class="a4"><rect x="756" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#b06000" stroke-width="2.5"/><text x="781.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₄</text>
+<text x="781.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000" text-anchor="middle" xml:space="preserve" >B0</text>
+</g>
+<g class="a5"><rect x="812" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="837.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₅</text>
+<text x="837.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B1</text>
+</g>
+<g class="a5"><rect x="868" y="206" width="50" height="46" rx="8" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/><text x="893.0" y="224.0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#5f6368" text-anchor="middle" xml:space="preserve" >r₆</text>
+<text x="893.0" y="244.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >B2</text>
+</g>
+<g class="a4"><text x="532.0" y="274.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#b06000" text-anchor="start" xml:space="preserve" >r₁ = r₄ = B0: collision among r₀, …, r₄</text>
+</g>
+<g class="xyz"><text x="532.0" y="300.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >x = a   y = bbb   z = bb</text>
+<text x="532.0" y="322.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >|y| = 3 &gt; 0    |xy| = 4 ≤ p = 4</text>
+</g>
+<g class="o6"><text x="532.0" y="356.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038" text-anchor="start" xml:space="preserve" >i = 0:  xz = abb</text>
+<text x="532.0" y="380.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#188038" text-anchor="start" xml:space="preserve" >A → B0 → B1 → B2 ∈ F  accept ✓</text>
+</g>
+<g class="o7"><text x="532.0" y="356.0" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038" text-anchor="start" xml:space="preserve" >i = 2:  xy²z = abbbbbbbb</text>
+<text x="532.0" y="380.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#188038" text-anchor="start" xml:space="preserve" >loop twice, end in B2  accept ✓</text>
+<text x="532.0" y="402.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >xyⁱz = ab³ⁱ⁺² ∈ L for all i ≥ 0</text>
+</g>
+<g class="o8"><rect x="516" y="284" width="410" height="132" rx="10" fill="#ffffff"/><rect x="540" y="296" width="42" height="36" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2"/><text x="561.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >0</text>
+<rect x="586" y="296" width="42" height="36" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2"/><text x="607.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >0</text>
+<rect x="632" y="296" width="42" height="36" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2"/><text x="653.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >0</text>
+<rect x="678" y="296" width="42" height="36" rx="6" fill="#fce8e6" stroke="#d93025" stroke-width="2"/><text x="699.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >0</text>
+<rect x="724" y="296" width="42" height="36" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="745.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+<rect x="770" y="296" width="42" height="36" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="791.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+<rect x="816" y="296" width="42" height="36" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="837.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+<rect x="862" y="296" width="42" height="36" rx="6" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/><text x="883.0" y="321.0" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >1</text>
+<path d="M 540 346 L 540 354 L 720 354 L 720 346" fill="none" stroke="#d93025" stroke-width="2"/><text x="630.0" y="374.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#d93025" text-anchor="middle" xml:space="preserve" >|xy| ≤ p: y lies in the 0s</text>
+<text x="540.0" y="404.0" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >drawn for p = 4;  xy²z = 0ᵖ⁺ᵏ1ᵖ ∉ L</text>
+</g>
+<rect x="24" y="436" width="912" height="108" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+<g class="o0"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >p = 4 states. s = abbbbb ∈ L has length 6 ≥ p. Start: r₀ = A.</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Watch r₀, …, r₄: that is p + 1 = 5 states but only 4 exist, so one must repeat.</text>
+</g>
+<g class="o1"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Read a: r₁ = B0 (the first a; zero b's counted so far).</text>
+</g>
+<g class="o2"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Read b: r₂ = B1 (one b after the first a).</text>
+</g>
+<g class="o3"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Read b: r₃ = B2 (two b's; accepting, but the input continues).</text>
+</g>
+<g class="o4"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Read b: r₄ = B0 = r₁. Pigeonhole collision inside the first p = 4 steps!</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >The symbols between positions 1 and 4, y = bbb, drive B0 around a loop back to B0.</text>
+</g>
+<g class="o5"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Finish: r₅ = B1, r₆ = B2 ∈ F, so s is accepted. Split s = xyz with x = a, y = bbb, z = bb.</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >|y| &gt; 0 because the loop has length l − j = 3; |xy| = l = 4 ≤ p because the repeat came within p steps.</text>
+</g>
+<g class="o6"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Pump down, i = 0: xz = abb skips the loop entirely and still ends in B2.</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Deleting y is legal (i = 0 is allowed) and is often the move that breaks a language.</text>
+</g>
+<g class="o7"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Pump up, i = 2: the token rides the loop twice and still ends in B2.</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Δ(A, x) = B0, Δ(B0, y) = B0, Δ(B0, z) = B2, so Δ(A, xyⁱz) = B2 for every i ≥ 0.</text>
+</g>
+<g class="o8"><text x="44.0" y="474.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >Flip it: if {0ⁿ1ⁿ : n ≥ 0} had a DFA with p states, take s = 0ᵖ1ᵖ. Since |xy| ≤ p, y = 0ᵏ with k ≥ 1,</text>
+<text x="44.0" y="506.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#1d1d1f" text-anchor="start" xml:space="preserve" >so xy²z = 0ᵖ⁺ᵏ1ᵖ ∉ L, contradicting the lemma. No such DFA exists: {0ⁿ1ⁿ} is not regular.</text>
+</g>
+<text x="480.0" y="576.0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle" xml:space="preserve" >Takeaway: p = number of states, the loop y sits inside the first p symbols, and every xyⁱz (i ≥ 0) is accepted.</text>
+</svg>

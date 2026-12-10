@@ -1,0 +1,11 @@
+     .------------------------------------------------.
+     |   q0 --0--> q1 --1--> ((q2))     P  ?=  NP      |
+     |                                                |
+     |   Read.  Picture.  Run.  Prove.  Check.        |
+     '------------------------------------------------'
+       [ 0 | 1 | 1 | 0 | _ | _ ]
+             ^
+           (q_accept)
+
+     Algorithmic Complexity Brain  .  Stevens CS 601
+     by Tiran Dagan (tdagan@stevens.edu)

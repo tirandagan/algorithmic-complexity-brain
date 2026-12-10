@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pumping Lemma Adversary Game — CS 601 Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .turns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (max-width: 620px) { .turns { grid-template-columns: repeat(2, 1fr); } }
+    .turn-pill { font: 600 12px/1.3 var(--mono); padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); text-align: center; }
+    .turn-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .turn-pill.done { background: var(--accept-soft); border-color: var(--accept); color: var(--accept); }
+    .suggest-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .suggest-btn { font: 500 12px/1.2 var(--mono); padding: 6px 9px; }
+    .split-display { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font: 600 14px/1.4 var(--mono); }
+    .tok-x { background: var(--accent-soft); color: var(--accent); padding: 4px 8px; border-radius: 6px; }
+    .tok-y { background: var(--gold-soft); color: var(--gold); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gold); }
+    .tok-z { background: var(--accept-soft); color: var(--accept); padding: 4px 8px; border-radius: 6px; }
+    .pumped-str { font: 600 15px/1.5 var(--mono); padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); word-break: break-all; margin-top: 8px; }
+    @keyframes pulseLoop { 0%, 100% { stroke-width: 3; } 50% { stroke-width: 5.5; } }
+    .loop-hot { animation: pulseLoop 1.1s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L04 · Sipser Theorem 1.70</span>
+    <h1>Pumping Lemma Adversary Game (Regular)</h1>
+  </header>
+  <p class="lab-goal">Play Prover against an optimal Adversary who claims the language is regular. Pick a string <span class="mono">s ∈ L</span> (<span class="mono">|s| ≥ p</span>), watch the Adversary choose the toughest legal split <span class="mono">s = xyz</span> (<span class="mono">|xy| ≤ p, |y| &gt; 0</span>), then choose <span class="mono">i ≥ 0</span> to pump <span class="mono">xyⁱz</span> out of <span class="mono">L</span>.</p>
+
+  <div class="turns" aria-label="Game turns">
+    <div class="turn-pill active" id="tp1">1. Adversary picks p</div>
+    <div class="turn-pill" id="tp2">2. You pick s ∈ L</div>
+    <div class="turn-pill" id="tp3">3. Adversary splits xyz</div>
+    <div class="turn-pill" id="tp4">4. You pump i ≥ 0</div>
+  </div>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Game Controls</h2>
+      <label for="langSelect">Language L</label>
+      <select id="langSelect" aria-label="Choose language preset"></select>
+      <p id="langDesc" class="muted" style="font-size:13px; margin:6px 0 8px;"></p>
+
+      <label for="pInput">Turn 1 · Adversary's pumping length p</label>
+      <div class="row" style="margin-top:4px;">
+        <input id="pInput" type="number" min="2" max="10" value="4" style="width:90px;">
+        <button id="btnLockP" type="button">Set p</button>
+      </div>
+
+      <label for="sInput">Turn 2 · Your string s ∈ L (|s| ≥ p)</label>
+      <div class="row" style="margin-top:4px;">
+        <input id="sInput" type="text" placeholder="e.g. 00001111" style="flex:1; min-width:130px;">
+        <button id="btnSubmitS" class="primary" type="button">Lock s</button>
+      </div>
+      <div id="suggestRow" class="suggest-row" aria-label="Suggested candidate strings"></div>
+
+      <label for="iInput">Turn 4 · Pump count i (repeats of y)</label>
+      <div class="row" style="margin-top:4px;">
+        <input id="iInput" type="number" min="0" max="25" value="2" style="width:84px;" disabled>
+        <button id="btnPump" class="primary" type="button" disabled>Pump xyⁱz</button>
+      </div>
+      <div class="row">
+        <button id="btnPump0" type="button" disabled>i = 0</button>
+        <button id="btnPump2" type="button" disabled>i = 2</button>
+        <button id="btnPump1m" type="button" disabled>i = 1 + |s|</button>
+      </div>
+      <div class="row">
+        <button id="btnStep" type="button" disabled>Step i++</button>
+        <button id="btnPlay" type="button" disabled>Play sweep</button>
+        <button id="btnReset" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>The Merry-Go-Round &amp; Split Visualization</h2>
+      <div class="stage">
+        <svg id="pumpSvg" viewBox="0 0 700 320" role="img" aria-label="Pumping lemma merry-go-round loop diagram"></svg>
+      </div>
+
+      <div id="splitDisplay" class="split-display" style="display:none;"></div>
+      <div id="pumpedBox" class="pumped-str" style="display:none;"></div>
+      <div id="statusBox" class="status note" role="status" aria-live="polite">
+        Pick a language preset and lock in a candidate string s ∈ L with |s| ≥ p.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel challenges">
+    <h2>Challenges (auto-checked)</h2>
+    <div class="challenge" id="ch-0n1n">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>1. Classic win on {0ⁿ1ⁿ}.</strong> Defeat the Adversary on <span class="mono">{ 0ⁿ1ⁿ : n ≥ 0 }</span> so that <span class="mono">xyⁱz ∉ L</span>.</div>
+    </div>
+    <div class="challenge" id="ch-pump-down">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>2. Pump DOWN to win on {0ⁱ1ʲ : i &gt; j}.</strong> Defeat the Adversary on <span class="mono">{ 0ⁱ1ʲ : i &gt; j }</span> using <span class="mono">i = 0</span> (deleting <span class="mono">y</span>).</div>
+    </div>
+    <div class="challenge" id="ch-primes">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>3. Break unary primes {0ⁿ : n prime}.</strong> Notice <span class="mono">i = 2</span> may stay prime—find a pump count <span class="mono">i</span> (such as <span class="mono">1 + m</span>) that makes <span class="mono">|xyⁱz|</span> composite!</div>
+    </div>
+    <div class="challenge" id="ch-regular">
+      <div class="check" aria-hidden="true"></div>
+      <div><strong>4. Try to beat a REGULAR language.</strong> Select <span class="mono">{ #₀₁(w) = #₁₀(w) } [REGULAR!]</span>, lock any valid string, and test at least 3 different values of <span class="mono">i</span> to verify the Adversary's DFA-cycle split survives every single one.</div>
+    </div>
+  </section>
+
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p><strong>Alternating quantifiers matter:</strong> Proving a language non-regular requires defeating <em>every</em> <span class="mono">p ≥ 1</span> and <em>every</em> legal split <span class="mono">s = xyz</span> with <span class="mono">|xy| ≤ p</span> and <span class="mono">|y| &gt; 0</span>. That is why picking <span class="mono">s = (01)^p</span> for <span class="mono">{#₀ = #₁}</span> loses: the Adversary chooses <span class="mono">y = 01</span> and survives forever.</p>
+    <p><strong>Why the regular preset is unbeatable:</strong> <span class="mono">{w : #₀₁(w) = #₁₀(w)}</span> looks like counting, yet because <span class="mono">01</span> and <span class="mono">10</span> alternate, it equals <span class="mono">0Σ*0 ∪ 1Σ*1 ∪ {ε, 0, 1}</span> and has a 5-state DFA. For <span class="mono">p = 5</span>, every string <span class="mono">s ∈ L</span> of length <span class="mono">≥ 5</span> visits a repeated DFA state in its first 5 steps, giving the Adversary a cycle <span class="mono">y</span> that keeps <span class="mono">xyⁱz ∈ L</span> for <em>all</em> <span class="mono">i ≥ 0</span>.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture note: <span class="mono">../wiki/lectures/L04 GNFAs and the Pumping Lemma.md</span> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=pl-intro" target="_blank" rel="noopener">The pumping lemma</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=pl-lab" target="_blank" rel="noopener">Lab: Pump a string</a>
+  </footer>
+</main>
+
+<script src="engines/pumping-game-regular.js"></script>
+<script>
+(function () {
+  const E = window.Lab_pumpingGameRegular;
+  const langSelect = document.getElementById('langSelect');
+  const langDesc = document.getElementById('langDesc');
+  const pInput = document.getElementById('pInput');
+  const btnLockP = document.getElementById('btnLockP');
+  const sInput = document.getElementById('sInput');
+  const btnSubmitS = document.getElementById('btnSubmitS');
+  const suggestRow = document.getElementById('suggestRow');
+  const iInput = document.getElementById('iInput');
+  const btnPump = document.getElementById('btnPump');
+  const btnPump0 = document.getElementById('btnPump0');
+  const btnPump2 = document.getElementById('btnPump2');
+  const btnPump1m = document.getElementById('btnPump1m');
+  const btnStep = document.getElementById('btnStep');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnReset = document.getElementById('btnReset');
+  const pumpSvg = document.getElementById('pumpSvg');
+  const splitDisplay = document.getElementById('splitDisplay');
+  const pumpedBox = document.getElementById('pumpedBox');
+  const statusBox = document.getElementById('statusBox');
+
+  let lang = E.PRESETS[0];
+  let p = lang.defaultP;
+  let currentS = null;
+  let currentSplit = null;
+  let currentI = null;
+  let currentVerdict = null;
+  let playTimer = null;
+  const regularTestedI = new Set();
+  const doneCh = { c0n1n: false, pumpDown: false, primes: false, regular: false };
+
+  for (const pr of E.PRESETS) {
+    const opt = document.createElement('option');
+    opt.value = pr.id;
+    opt.textContent = pr.name;
+    langSelect.appendChild(opt);
+  }
+
+  function stopPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      btnPlay.textContent = 'Play sweep';
+    }
+  }
+
+  function setTurnUI(turn) {
+    for (let t = 1; t <= 4; t++) {
+      const el = document.getElementById('tp' + t);
+      el.classList.remove('active', 'done');
+      if (t < turn) el.classList.add('done');
+      else if (t === turn) el.classList.add('active');
+    }
+  }
+
+  function updateSuggestions() {
+    suggestRow.innerHTML = '';
+    const sugs = lang.suggestions(p);
+    for (const sg of sugs) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'suggest-btn';
+      b.textContent = sg.label;
+      b.addEventListener('click', () => {
+        sInput.value = sg.value;
+        lockString();
+      });
+      suggestRow.appendChild(b);
+    }
+  }
+
+  function setPumpEnabled(enabled) {
+    iInput.disabled = !enabled;
+    btnPump.disabled = !enabled;
+    btnPump0.disabled = !enabled;
+    btnPump2.disabled = !enabled;
+    btnPump1m.disabled = !enabled;
+    btnStep.disabled = !enabled;
+    btnPlay.disabled = !enabled;
+  }
+
+  function loadLanguage(id) {
+    stopPlay();
+    lang = E.getPreset(id);
+    p = lang.defaultP;
+    pInput.min = lang.minP;
+    pInput.value = p;
+    langDesc.textContent = lang.description;
+    resetRound();
+  }
+
+  function resetRound() {
+    stopPlay();
+    currentS = null;
+    currentSplit = null;
+    currentI = null;
+    currentVerdict = null;
+    sInput.value = '';
+    iInput.value = 2;
+    setPumpEnabled(false);
+    splitDisplay.style.display = 'none';
+    pumpedBox.style.display = 'none';
+    statusBox.className = 'status note';
+    statusBox.textContent = `Turn 2: Adversary gave pumping length p = ${p}. Enter a string s ∈ ${lang.name} with |s| ≥ ${p} (or click a suggestion button).`;
+    setTurnUI(2);
+    updateSuggestions();
+    renderSvg();
+  }
+
+  function lockString() {
+    stopPlay();
+    const s = sInput.value.trim();
+    const val = E.validateCandidateString(lang.id, s, p);
+    if (!val.ok) {
+      statusBox.className = 'status bad';
+      statusBox.textContent = val.error;
+      return;
+    }
+    currentS = s;
+    currentSplit = E.adversaryPickSplit(lang.id, s, p);
+    currentI = 1;
+    currentVerdict = null;
+    setPumpEnabled(true);
+    btnPump1m.textContent = `i = 1 + ${s.length} (${1 + s.length})`;
+    setTurnUI(4);
+
+    splitDisplay.style.display = 'flex';
+    splitDisplay.innerHTML =
+      `<span class="tok-x">x = "${currentSplit.x || 'ε'}"</span>` +
+      `<span class="tok-y">y = "${currentSplit.y}"</span>` +
+      `<span class="tok-z">z = "${currentSplit.z || 'ε'}"</span>` +
+      `<span class="muted" style="font-size:12px;">(|xy| = ${currentSplit.x.length + currentSplit.y.length} ≤ ${p}, |y| = ${currentSplit.y.length} &gt; 0)</span>`;
+
+    pumpedBox.style.display = 'none';
+    statusBox.className = currentSplit.unbeatable ? 'status bad' : 'status note';
+    statusBox.textContent = currentSplit.reason;
+    renderSvg();
+  }
+
+  function runPump(iVal) {
+    if (!currentSplit) return;
+    const i = parseInt(iVal, 10);
+    if (isNaN(i) || i < 0 || i > 30) {
+      statusBox.className = 'status bad';
+      statusBox.textContent = 'Choose an integer i between 0 and 30.';
+      return;
+    }
+    currentI = i;
+    iInput.value = i;
+    currentVerdict = E.evaluatePump(lang.id, currentSplit, i);
+
+    pumpedBox.style.display = 'block';
+    const preview = currentVerdict.pumped.length > 64
+      ? currentVerdict.pumped.slice(0, 64) + `… (length ${currentVerdict.pumped.length})`
+      : (currentVerdict.pumped || 'ε');
+    pumpedBox.textContent = `xy^${i}z = "${preview}"  (|xy^${i}z| = ${currentVerdict.pumped.length})`;
+
+    statusBox.className = currentVerdict.winner === 'learner' ? 'status ok' : 'status bad';
+    statusBox.textContent = currentVerdict.explanation;
+
+    // Update challenges
+    if (currentVerdict.winner === 'learner') {
+      if (lang.id === '0n1n') doneCh.c0n1n = true;
+      if (lang.id === '0i1j-gt' && i === 0) doneCh.pumpDown = true;
+      if (lang.id === 'primes') doneCh.primes = true;
+    }
+    if (lang.id === 'equal-01-10' && currentVerdict.inLanguage) {
+      regularTestedI.add(i);
+      if (regularTestedI.size >= 3) doneCh.regular = true;
+    }
+    updateChallenges();
+    renderSvg();
+  }
+
+  function updateChallenges() {
+    const items = [
+      ['ch-0n1n', doneCh.c0n1n],
+      ['ch-pump-down', doneCh.pumpDown],
+      ['ch-primes', doneCh.primes],
+      ['ch-regular', doneCh.regular]
+    ];
+    for (const [id, ok] of items) {
+      const el = document.getElementById(id);
+      el.classList.toggle('done', ok);
+      el.querySelector('.check').textContent = ok ? '✓' : '';
+    }
+  }
+
+  function renderSvg() {
+    const NS = 'http://www.w3.org/2000/svg';
+    pumpSvg.innerHTML = '';
+
+    const defs = document.createElementNS(NS, 'defs');
+    function mkArrow(id, fill) {
+      const m = document.createElementNS(NS, 'marker');
+      m.setAttribute('id', id);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '8');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', '7');
+      m.setAttribute('markerHeight', '7');
+      m.setAttribute('orient', 'auto');
+      const pth = document.createElementNS(NS, 'path');
+      pth.setAttribute('d', 'M 0 1 L 10 5 L 0 9 z');
+      pth.setAttribute('fill', fill);
+      m.appendChild(pth);
+      return m;
+    }
+    defs.appendChild(mkArrow('arrBlue', '#1a73e8'));
+    defs.appendChild(mkArrow('arrGold', '#b06000'));
+    defs.appendChild(mkArrow('arrGreen', '#188038'));
+    defs.appendChild(mkArrow('arrMuted', '#5f6368'));
+    pumpSvg.appendChild(defs);
+
+    function el(tag, attrs, text) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+      if (text !== undefined) node.textContent = text;
+      pumpSvg.appendChild(node);
+      return node;
+    }
+
+    // Coordinates: q0 at (110, 210), q (loop state) at (350, 210), q_f at (590, 210)
+    const yBase = 215;
+
+    // Start arrow
+    el('line', { x1: 35, y1: yBase, x2: 78, y2: yBase, stroke: '#5f6368', 'stroke-width': 2, 'marker-end': 'url(#arrMuted)' });
+
+    // Edge x: q0 -> q
+    el('line', { x1: 138, y1: yBase, x2: 316, y2: yBase, stroke: '#1a73e8', 'stroke-width': 3, 'marker-end': 'url(#arrBlue)' });
+    const xLabel = currentSplit ? `x = "${currentSplit.x || 'ε'}"` : 'x (prefix)';
+    el('text', { x: 228, y: yBase + 26, 'text-anchor': 'middle', class: 'svg-label', fill: '#1a73e8' }, xLabel);
+
+    // Loop y at q (top circle)
+    const loopClass = currentSplit ? 'loop-hot' : '';
+    const loopStroke = currentVerdict
+      ? (currentVerdict.winner === 'learner' ? '#188038' : '#d93025')
+      : '#b06000';
+    el('path', {
+      d: `M 332 ${yBase - 22} C 255 60, 445 60, 368 ${yBase - 22}`,
+      fill: 'none',
+      stroke: loopStroke,
+      'stroke-width': 3,
+      class: loopClass,
+      'marker-end': 'url(#arrGold)'
+    });
+    const yLabel = currentSplit
+      ? `y = "${currentSplit.y}"  (repeated ${currentI !== null ? currentI : 'i'}×)`
+      : 'y (nonempty loop, |xy| ≤ p)';
+    el('text', { x: 350, y: 58, 'text-anchor': 'middle', class: 'svg-label', fill: '#b06000' }, yLabel);
+
+    // Edge z: q -> qf
+    el('line', { x1: 378, y1: yBase, x2: 556, y2: yBase, stroke: '#188038', 'stroke-width': 3, 'marker-end': 'url(#arrGreen)' });
+    const zText = currentSplit ? (currentSplit.z.length > 14 ? currentSplit.z.slice(0, 14) + '…' : (currentSplit.z || 'ε')) : 'z (suffix)';
+    el('text', { x: 468, y: yBase + 26, 'text-anchor': 'middle', class: 'svg-label', fill: '#188038' }, currentSplit ? `z = "${zText}"` : zText);
+
+    // States
+    el('circle', { cx: 110, cy: yBase, r: 26, class: 'svg-state' });
+    el('text', { x: 110, y: yBase + 5, 'text-anchor': 'middle', class: 'svg-label' }, 'q₀');
+
+    el('circle', { cx: 350, cy: yBase, r: 26, class: 'svg-state' + (currentSplit ? ' active' : '') });
+    el('text', { x: 350, y: yBase + 5, 'text-anchor': 'middle', class: 'svg-label' }, 'q');
+
+    el('circle', { cx: 590, cy: yBase, r: 26, class: 'svg-state' });
+    el('circle', { cx: 590, cy: yBase, r: 20, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 });
+    el('text', { x: 590, y: yBase + 5, 'text-anchor': 'middle', class: 'svg-label' }, 'q_f');
+
+    // Bottom badge summarizing status
+    let badgeText = `p = ${p}  ·  ${lang.isRegular ? 'REGULAR language (adversary has a real DFA!)' : 'Non-regular language (defeat every split!)'}`;
+    if (currentVerdict) {
+      badgeText = currentVerdict.winner === 'learner'
+        ? `Result for i = ${currentI}: xy^${currentI}z ∉ L  →  PROVER WINS!`
+        : `Result for i = ${currentI}: xy^${currentI}z ∈ L  →  ADVERSARY SURVIVES`;
+    }
+    el('text', { x: 350, y: 294, 'text-anchor': 'middle', class: 'svg-small', 'font-size': '14' }, badgeText);
+  }
+
+  langSelect.addEventListener('change', () => loadLanguage(langSelect.value));
+  btnLockP.addEventListener('click', () => {
+    const val = parseInt(pInput.value, 10);
+    if (isNaN(val) || val < lang.minP || val > 10) {
+      statusBox.className = 'status bad';
+      statusBox.textContent = `Choose p between ${lang.minP} and 10 for this preset.`;
+      return;
+    }
+    p = val;
+    resetRound();
+  });
+  btnSubmitS.addEventListener('click', lockString);
+  sInput.addEventListener('keydown', e => { if (e.key === 'Enter') lockString(); });
+  btnPump.addEventListener('click', () => runPump(iInput.value));
+  btnPump0.addEventListener('click', () => runPump(0));
+  btnPump2.addEventListener('click', () => runPump(2));
+  btnPump1m.addEventListener('click', () => currentS && runPump(1 + currentS.length));
+  btnStep.addEventListener('click', () => runPump((currentI === null ? -1 : currentI) + 1));
+  btnPlay.addEventListener('click', () => {
+    if (playTimer) { stopPlay(); return; }
+    let nextI = 0;
+    btnPlay.textContent = 'Pause';
+    runPump(nextI);
+    playTimer = setInterval(() => {
+      nextI++;
+      if (nextI > 8) { stopPlay(); return; }
+      runPump(nextI);
+    }, 850);
+  });
+  btnReset.addEventListener('click', resetRound);
+
+  loadLanguage(E.PRESETS[0].id);
+  updateChallenges();
+})();
+</script>
+</body>
+</html>

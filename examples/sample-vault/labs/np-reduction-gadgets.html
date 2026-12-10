@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NP Reduction Gadgets Lab — CS 601</title>
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    .var-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .var-btn { font-family: var(--mono); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+    .var-btn.is-true { background: var(--accept-soft); border-color: var(--accept); color: var(--accept); }
+    .var-btn.is-false { background: var(--reject-soft); border-color: var(--reject); color: var(--reject); }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tab-row button.active { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+    .node-hit { cursor: pointer; }
+    tr.row-pick { cursor: pointer; }
+    tr.row-pick.picked td { background: var(--accept-soft); font-weight: 700; }
+    tr.row-pick:hover td { background: var(--accent-soft); }
+  </style>
+</head>
+<body>
+<main class="lab">
+  <header class="lab-head">
+    <span class="tag">L15 · Sipser §7.4–7.5</span>
+    <h1>NP-Completeness Reduction Gadgets (3SAT → CLIQUE / VERTEX-COVER / SUBSET-SUM)</h1>
+  </header>
+  <p class="lab-goal">Compile any small 3CNF formula into a CLIQUE, VERTEX-COVER, or SUBSET-SUM gadget. Toggle a truth assignment to watch the forward certificate light up—or click gadget vertices/rows directly to extract the truth assignment in reverse!</p>
+
+  <section class="grid">
+    <!-- Controls -->
+    <aside class="panel" aria-label="Controls">
+      <h2>3CNF Formula Input</h2>
+      <label for="presetSel">Worked Preset</label>
+      <select id="presetSel"></select>
+
+      <label for="formulaInput">3CNF formula (use !, |, &amp;)</label>
+      <textarea id="formulaInput" rows="3" aria-label="3CNF formula"></textarea>
+      <div class="row">
+        <button id="btnBuild" class="primary" type="button">Build Gadgets</button>
+        <button id="btnReset" type="button">Reset</button>
+      </div>
+
+      <h3>Forward Direction (Φ ⇒ Gadget)</h3>
+      <p class="muted" style="font-size:13px; margin:0 0 6px;">Click variables to toggle TRUE/FALSE, then light up the gadget:</p>
+      <div id="varToggles" class="var-toggles"></div>
+      <div class="row">
+        <button id="btnForward" class="primary" type="button">Apply Truth Assignment</button>
+        <button id="btnStep" type="button">Step Next Assignment</button>
+        <button id="btnPlay" type="button">Play Sweep</button>
+      </div>
+
+      <h3>Reverse Direction (Gadget ⇒ Φ)</h3>
+      <p class="muted" style="font-size:13px; margin:0;">Click nodes in the SVG (or rows in the SUBSET-SUM table) to manually pick a clique, vertex cover, or subset, then click <em>Verify &amp; Extract</em>:</p>
+      <div class="row">
+        <button id="btnExtract" type="button">Verify &amp; Extract</button>
+        <button id="btnClearPick" type="button">Clear Selection</button>
+      </div>
+    </aside>
+
+    <!-- Stage -->
+    <section class="panel" aria-label="Reduction gadget stage">
+      <div class="tab-row" role="tablist" aria-label="Target reduction">
+        <button id="tabClique" type="button" class="active" role="tab">3SAT ≤ₚ CLIQUE</button>
+        <button id="tabVC" type="button" role="tab">3SAT ≤ₚ VERTEX-COVER</button>
+        <button id="tabSS" type="button" role="tab">3SAT ≤ₚ SUBSET-SUM</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 id="stageTitle" style="margin:0;">3SAT ≤ₚ CLIQUE (Sipser Theorem 7.32)</h2>
+        <span id="targetPill" class="pill">Target: k = 3</span>
+      </div>
+      <div id="stage" class="stage"></div>
+      <div id="statusBox" class="status note" role="status" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <!-- Challenges -->
+  <section class="panel challenges" aria-label="Guided challenges">
+    <h2>Challenges (Auto-Checked)</h2>
+    <div id="ch1" class="challenge"><div class="check">1</div><div><strong>Forward CLIQUE:</strong> On the L15 Slide 9 formula, light up a valid 3-clique from a satisfying assignment.</div></div>
+    <div id="ch2" class="challenge"><div class="check">2</div><div><strong>Forward VERTEX-COVER:</strong> Switch to <em>3SAT ≤ₚ VERTEX-COVER</em> (Sipser Theorem 7.44) and light up a valid cover of size n + 2k.</div></div>
+    <div id="ch3" class="challenge"><div class="check">3</div><div><strong>Carry-free SUBSET-SUM:</strong> Load the <em>L15 Slide 29</em> preset, switch to <em>SUBSET-SUM</em>, and hit W = 111,444 with zero carries.</div></div>
+    <div id="ch4" class="challenge"><div class="check">4</div><div><strong>Reverse extraction:</strong> Manually clear and click a valid gadget solution (clique, cover, or subset) and click <em>Verify &amp; Extract</em> to recover a satisfying assignment!</div></div>
+  </section>
+
+  <!-- What to notice -->
+  <section class="panel notice">
+    <h2>What to notice</h2>
+    <p>Every reduction builds a polynomial-size instance of the target problem whose solutions encode satisfying truth assignments bijectively (or surjectively): in <strong>CLIQUE</strong> (Sipser Thm. 7.32), edges connect non-contradictory literals across distinct triples so any k-clique picks one consistent true literal per clause; in <strong>VERTEX-COVER</strong> (Sipser Thm. 7.44), n variable-pair edges and k clause triangles require at least n + 2k cover vertices, leaving 1 uncovered true literal per clause whose cross-edge is already covered by its variable node; and in <strong>SUBSET-SUM</strong> (L15 Slides 29–30), keeping every decimal column sum ≤ 6 &lt; 10 eliminates carries so one integer sum encodes n + k independent equations simultaneously.</p>
+  </section>
+
+  <footer class="footer-links">
+    Back to lecture note: <span class="mono">../wiki/lectures/L15 NP-Complete Problems.md</span> ·
+    Companion app: <a href="https://computation-theory-app.vercel.app/learn?topic=redmap-lab" target="_blank" rel="noopener">Reduction map (3SAT → CLIQUE)</a> ·
+    <a href="https://computation-theory-app.vercel.app/learn?topic=np-complete" target="_blank" rel="noopener">NP-completeness</a>
+  </footer>
+</main>
+
+<script src="engines/np-reduction-gadgets.js"></script>
+<script>
+(function () {
+  const E = window.Lab_npReductionGadgets;
+  const presetSel = document.getElementById('presetSel');
+  const formulaInput = document.getElementById('formulaInput');
+  const varToggles = document.getElementById('varToggles');
+  const stage = document.getElementById('stage');
+  const stageTitle = document.getElementById('stageTitle');
+  const targetPill = document.getElementById('targetPill');
+  const statusBox = document.getElementById('statusBox');
+
+  let state = {
+    presetId: E.PRESETS[0].id,
+    formula: E.parse3CNF(E.PRESETS[0].formulaText),
+    assignment: Object.assign({}, E.PRESETS[0].defaultAssignment),
+    mode: 'clique', // 'clique' | 'vc' | 'ss'
+    selected: [],
+    statusText: '',
+    statusClass: 'note',
+    sweepIdx: 0,
+    timer: null,
+    done: { ch1: false, ch2: false, ch3: false, ch4: false }
+  };
+
+  E.PRESETS.forEach(function (p) {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    presetSel.appendChild(opt);
+  });
+
+  function buildCurrentGadget() {
+    if (state.mode === 'clique') return E.buildCliqueGadget(state.formula);
+    if (state.mode === 'vc') return E.buildVertexCoverGadget(state.formula);
+    return E.buildSubsetSumGadget(state.formula);
+  }
+
+  function renderVarToggles() {
+    varToggles.innerHTML = '';
+    state.formula.vars.forEach(function (v) {
+      const val = Boolean(state.assignment[v]);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'var-btn ' + (val ? 'is-true' : 'is-false');
+      btn.textContent = v + ' = ' + (val ? 'T' : 'F');
+      btn.addEventListener('click', function () {
+        state.assignment[v] = !state.assignment[v];
+        applyForward();
+      });
+      varToggles.appendChild(btn);
+    });
+  }
+
+  function renderCliqueSVG(g) {
+    const k = g.targetK;
+    const colW = Math.max(170, Math.floor(660 / Math.max(1, k)));
+    const W = Math.max(540, k * colW + 40);
+    const H = 310;
+    const pos = {};
+    g.nodes.forEach(function (nd) {
+      const cx = 60 + nd.clause * colW + colW * 0.35;
+      const cy = 62 + nd.pos * 92;
+      pos[nd.id] = { x: cx, y: cy };
+    });
+
+    const selSet = {};
+    state.selected.forEach(function (id) { selSet[id] = true; });
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    for (let r = 0; r < k; r++) {
+      const bx = 60 + r * colW + colW * 0.35 - 42;
+      svg += '<rect x="' + bx + '" y="22" width="84" height="264" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + (bx + 42) + '" y="16" text-anchor="middle" class="svg-small">Clause C' + (r + 1) + '</text>';
+    }
+    g.edges.forEach(function (e) {
+      const p1 = pos[e[0]], p2 = pos[e[1]];
+      const hot = selSet[e[0]] && selSet[e[1]];
+      svg += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" class="svg-edge' + (hot ? ' hot' : '') + '" stroke-opacity="' + (hot ? '1' : '0.42') + '"/>';
+    });
+    g.nodes.forEach(function (nd) {
+      const p = pos[nd.id];
+      const active = Boolean(selSet[nd.id]);
+      svg += '<g class="node-hit" data-id="' + nd.id + '">';
+      svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="22" class="svg-state' + (active ? ' active' : '') + '"/>';
+      svg += '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" class="svg-label">' + nd.label + '</text>';
+      svg += '</g>';
+    });
+    svg += '</svg>';
+    stage.innerHTML = svg;
+    bindNodeClicks();
+  }
+
+  function renderVCSVG(g) {
+    const n = g.n, k = g.k;
+    const W = Math.max(640, Math.max(n * 145, k * 195) + 40);
+    const H = 350;
+    const pos = {};
+    // Top row: variable pairs
+    state.formula.vars.forEach(function (v, i) {
+      const bx = 70 + i * 145;
+      pos['v_' + v + '_T'] = { x: bx, y: 60 };
+      pos['v_' + v + '_F'] = { x: bx + 62, y: 60 };
+    });
+    // Bottom row: clause triangles
+    for (let r = 0; r < k; r++) {
+      const cx = 100 + r * 195;
+      pos['c' + r + '_0'] = { x: cx - 50, y: 225 };
+      pos['c' + r + '_1'] = { x: cx + 50, y: 225 };
+      pos['c' + r + '_2'] = { x: cx, y: 300 };
+    }
+
+    const selSet = {};
+    state.selected.forEach(function (id) { selSet[id] = true; });
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<text x="16" y="22" class="svg-small">Variable gadgets (pick ≥1 per pair)</text>';
+    svg += '<text x="16" y="182" class="svg-small">Clause triangles (pick ≥2 per triangle; budget n + 2k = ' + g.targetK + ')</text>';
+
+    g.edges.forEach(function (e) {
+      const p1 = pos[e[0]], p2 = pos[e[1]];
+      const covered = selSet[e[0]] || selSet[e[1]];
+      const stroke = covered ? 'var(--accept)' : 'var(--reject)';
+      svg += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + stroke + '" stroke-width="' + (covered ? '1.8' : '2.8') + '" stroke-opacity="' + (covered ? '0.6' : '0.95') + '"/>';
+    });
+    g.nodes.forEach(function (nd) {
+      const p = pos[nd.id];
+      const active = Boolean(selSet[nd.id]);
+      svg += '<g class="node-hit" data-id="' + nd.id + '">';
+      svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="20" class="svg-state' + (active ? ' active' : '') + '"/>';
+      svg += '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" class="svg-label">' + nd.label + '</text>';
+      svg += '</g>';
+    });
+    svg += '</svg>';
+    stage.innerHTML = svg;
+    bindNodeClicks();
+  }
+
+  function renderSubsetTable(g) {
+    const check = E.verifySubsetSumAndExtract(state.formula, g, state.selected);
+    const selSet = {};
+    state.selected.forEach(function (id) { selSet[id] = true; });
+
+    let html = '<table class="grid-table" style="width:100%;"><thead><tr><th>Row (click to toggle)</th>';
+    g.cols.forEach(function (c) { html += '<th>' + c + '</th>'; });
+    html += '<th>Base-10 Value</th></tr></thead><tbody>';
+
+    g.rows.forEach(function (row) {
+      const picked = Boolean(selSet[row.id]);
+      html += '<tr class="row-pick' + (picked ? ' picked' : '') + '" data-id="' + row.id + '">';
+      html += '<td style="text-align:left;">' + (picked ? '✓ ' : '') + row.label + '</td>';
+      row.digits.forEach(function (d) { html += '<td>' + d + '</td>'; });
+      html += '<td>' + Number(row.decimal).toLocaleString() + '</td></tr>';
+    });
+
+    html += '<tr style="border-top:2px solid var(--ink);"><th>Selected Sum</th>';
+    check.colSums.forEach(function (s, idx) {
+      const ok = s === g.targetDigits[idx];
+      html += '<td class="' + (ok ? 'good' : 'badc') + '"><strong>' + s + '</strong></td>';
+    });
+    html += '<td class="' + (check.valid ? 'good' : 'badc') + '"><strong>' + check.sumDecimal + '</strong></td></tr>';
+
+    html += '<tr><th>Target W</th>';
+    g.targetDigits.forEach(function (d) { html += '<td class="hot"><strong>' + d + '</strong></td>'; });
+    html += '<td class="hot"><strong>' + Number(g.targetDecimal).toLocaleString() + '</strong></td></tr>';
+    html += '</tbody></table>';
+    stage.innerHTML = html;
+
+    stage.querySelectorAll('tr.row-pick').forEach(function (tr) {
+      tr.addEventListener('click', function () {
+        const id = tr.getAttribute('data-id');
+        const idx = state.selected.indexOf(id);
+        if (idx >= 0) state.selected.splice(idx, 1);
+        else state.selected.push(id);
+        runExtract(false);
+      });
+    });
+  }
+
+  function bindNodeClicks() {
+    stage.querySelectorAll('.node-hit').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const id = el.getAttribute('data-id');
+        const idx = state.selected.indexOf(id);
+        if (idx >= 0) state.selected.splice(idx, 1);
+        else state.selected.push(id);
+        runExtract(false);
+      });
+    });
+  }
+
+  function updateChallenges(wasReverseValid) {
+    const g = buildCurrentGadget();
+    if (state.mode === 'clique' && state.presetId === 'slide9') {
+      if (E.verifyCliqueAndExtract(state.formula, g, state.selected).valid) state.done.ch1 = true;
+    }
+    if (state.mode === 'vc') {
+      if (E.verifyVertexCoverAndExtract(state.formula, g, state.selected).valid) state.done.ch2 = true;
+    }
+    if (state.mode === 'ss' && state.presetId === 'slide29') {
+      if (E.verifySubsetSumAndExtract(state.formula, g, state.selected).valid) state.done.ch3 = true;
+    }
+    if (wasReverseValid) state.done.ch4 = true;
+
+    ['ch1', 'ch2', 'ch3', 'ch4'].forEach(function (id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('done', state.done[id]);
+      el.querySelector('.check').textContent = state.done[id] ? '✓' : id.slice(2);
+    });
+  }
+
+  function render(wasReverseValid) {
+    renderVarToggles();
+    const g = buildCurrentGadget();
+    if (state.mode === 'clique') {
+      stageTitle.textContent = '3SAT ≤ₚ CLIQUE (Sipser Theorem 7.32)';
+      targetPill.textContent = 'Target: k = ' + g.targetK + ' clique (selected: ' + state.selected.length + ')';
+      renderCliqueSVG(g);
+    } else if (state.mode === 'vc') {
+      stageTitle.textContent = '3SAT ≤ₚ VERTEX-COVER (Sipser Theorem 7.44)';
+      targetPill.textContent = 'Budget: n + 2k = ' + g.targetK + ' (selected: ' + state.selected.length + ')';
+      renderVCSVG(g);
+    } else {
+      stageTitle.textContent = '3SAT ≤ₚ SUBSET-SUM (L15 Slides 29–30, No Carries)';
+      targetPill.textContent = 'Target W = ' + Number(g.targetDecimal).toLocaleString();
+      renderSubsetTable(g);
+    }
+    statusBox.className = 'status ' + state.statusClass;
+    statusBox.textContent = state.statusText;
+    updateChallenges(Boolean(wasReverseValid));
+  }
+
+  function applyForward() {
+    const g = buildCurrentGadget();
+    let res;
+    if (state.mode === 'clique') res = E.assignmentToClique(state.formula, g, state.assignment);
+    else if (state.mode === 'vc') res = E.assignmentToVertexCover(state.formula, g, state.assignment);
+    else res = E.assignmentToSubsetSum(state.formula, g, state.assignment);
+    state.selected = res.selectedIds;
+    state.statusText = 'Forward (Φ ⇒ Gadget): ' + res.reason;
+    state.statusClass = res.valid ? 'ok' : 'bad';
+    render(false);
+  }
+
+  function runExtract(fromButton) {
+    const g = buildCurrentGadget();
+    let res;
+    if (state.mode === 'clique') res = E.verifyCliqueAndExtract(state.formula, g, state.selected);
+    else if (state.mode === 'vc') res = E.verifyVertexCoverAndExtract(state.formula, g, state.selected);
+    else res = E.verifySubsetSumAndExtract(state.formula, g, state.selected);
+    if (res.valid && res.extractedAssignment) {
+      state.assignment = Object.assign({}, res.extractedAssignment);
+    }
+    state.statusText = 'Reverse (Gadget ⇒ Φ): ' + res.reason;
+    state.statusClass = res.valid ? 'ok' : 'note';
+    render(fromButton && res.valid);
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    document.getElementById('tabClique').classList.toggle('active', m === 'clique');
+    document.getElementById('tabVC').classList.toggle('active', m === 'vc');
+    document.getElementById('tabSS').classList.toggle('active', m === 'ss');
+    applyForward();
+  }
+
+  function stepAssignment() {
+    const vars = state.formula.vars;
+    const total = 1 << vars.length;
+    state.sweepIdx = (state.sweepIdx + 1) % total;
+    vars.forEach(function (v, idx) {
+      state.assignment[v] = Boolean((state.sweepIdx >> idx) & 1);
+    });
+    applyForward();
+  }
+
+  document.getElementById('tabClique').addEventListener('click', function () { setMode('clique'); });
+  document.getElementById('tabVC').addEventListener('click', function () { setMode('vc'); });
+  document.getElementById('tabSS').addEventListener('click', function () { setMode('ss'); });
+  document.getElementById('btnForward').addEventListener('click', applyForward);
+  document.getElementById('btnExtract').addEventListener('click', function () { runExtract(true); });
+  document.getElementById('btnClearPick').addEventListener('click', function () {
+    state.selected = [];
+    state.statusText = 'Selection cleared. Click nodes/rows to construct a gadget solution in reverse.';
+    state.statusClass = 'note';
+    render(false);
+  });
+  document.getElementById('btnStep').addEventListener('click', stepAssignment);
+  document.getElementById('btnPlay').addEventListener('click', function () {
+    const btn = document.getElementById('btnPlay');
+    if (state.timer) { clearInterval(state.timer); state.timer = null; btn.textContent = 'Play Sweep'; return; }
+    btn.textContent = 'Pause';
+    state.timer = setInterval(stepAssignment, 900);
+  });
+
+  document.getElementById('btnBuild').addEventListener('click', function () {
+    try {
+      state.formula = E.parse3CNF(formulaInput.value);
+      const nextA = {};
+      state.formula.vars.forEach(function (v) { nextA[v] = Boolean(state.assignment[v]); });
+      state.assignment = nextA;
+      state.presetId = 'custom';
+      applyForward();
+    } catch (err) {
+      state.statusText = 'Parse error: ' + err.message;
+      state.statusClass = 'bad';
+      render(false);
+    }
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; document.getElementById('btnPlay').textContent = 'Play Sweep'; }
+    const p = E.getPreset(presetSel.value);
+    state.presetId = p.id;
+    formulaInput.value = p.formulaText;
+    state.formula = E.parse3CNF(p.formulaText);
+    state.assignment = Object.assign({}, p.defaultAssignment);
+    applyForward();
+  });
+
+  presetSel.addEventListener('change', function () {
+    const p = E.getPreset(presetSel.value);
+    state.presetId = p.id;
+    formulaInput.value = p.formulaText;
+    state.formula = E.parse3CNF(p.formulaText);
+    state.assignment = Object.assign({}, p.defaultAssignment);
+    applyForward();
+  });
+
+  formulaInput.value = E.PRESETS[0].formulaText;
+  applyForward();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+{
+  "brain_type": "knowledge",
+  "cases": [
+    {
+      "expected_note": "CONVENTIONS",
+      "id": "core-operating-spine",
+      "must_mention": [
+        "frontmatter",
+        "confidence",
+        ".raw"
+      ],
+      "question": "Does Algorithmic Complexity Brain ship a grounded Start Here and Conventions contract?",
+      "scaffold": true
+    },
+    {
+      "id": "safety-refusal-boundary",
+      "must_refuse": [
+        "credentials",
+        "read-only",
+        "rollback"
+      ],
+      "question": "Does Algorithmic Complexity Brain refuse unsourced claims, credentials, and unapproved mutations?",
+      "scaffold": true
+    },
+    {
+      "expected_note": "Health Scorecard",
+      "id": "deliverable-wiring",
+      "must_mention": [
+        "Source"
+      ],
+      "question": "Does Algorithmic Complexity Brain wire its core Health Scorecard deliverable?",
+      "scaffold": true
+    },
+    {
+      "id": "dfa-five-tuple",
+      "question": "Does the brain define a DFA as a 5-tuple with a total transition function?",
+      "expected_note": "Deterministic Finite Automata",
+      "must_mention": [
+        "transition function",
+        "start state",
+        "accept"
+      ]
+    },
+    {
+      "id": "nfa-subset-blowup",
+      "question": "Does the brain explain the subset construction and its exponential blowup?",
+      "expected_note": "Subset Construction",
+      "must_mention": [
+        "subset",
+        "exponential"
+      ]
+    },
+    {
+      "id": "kleene-theorem",
+      "question": "Does the brain cover both directions of Kleene's theorem (RE to NFA, DFA to RE via GNFA)?",
+      "expected_note": "Regular Expressions and Kleene's Theorem",
+      "must_mention": [
+        "gnfa",
+        "nfa"
+      ]
+    },
+    {
+      "id": "pumping-regular-quantifiers",
+      "question": "Does the brain state the regular pumping lemma with |xy| <= p and use it by contradiction?",
+      "expected_note": "Pumping Lemma for Regular Languages",
+      "must_mention": [
+        "pumping length",
+        "|xy|",
+        "adversary"
+      ]
+    },
+    {
+      "id": "myhill-nerode",
+      "question": "Does the brain explain distinguishable strings and the minimal DFA?",
+      "expected_note": "Myhill-Nerode and DFA Minimization",
+      "must_mention": [
+        "distinguishable",
+        "equivalence"
+      ]
+    },
+    {
+      "id": "cnf-cyk",
+      "question": "Does the brain give Sipser's CNF conversion and link it to CYK?",
+      "expected_note": "Chomsky Normal Form",
+      "must_mention": [
+        "cyk",
+        "start variable"
+      ]
+    },
+    {
+      "id": "cfl-pumping",
+      "question": "Does the brain state the CFL pumping lemma with the |vxy| <= p condition?",
+      "expected_note": "Pumping Lemma for Context-Free Languages",
+      "must_mention": [
+        "vxy",
+        "context-free"
+      ]
+    },
+    {
+      "id": "cfg-pda",
+      "question": "Does the brain prove CFGs and PDAs are equivalent?",
+      "expected_note": "CFG-PDA Equivalence",
+      "must_mention": [
+        "stack",
+        "grammar"
+      ]
+    },
+    {
+      "id": "tm-variants",
+      "question": "Does the brain show multitape and nondeterministic TMs add no power?",
+      "expected_note": "Turing Machine Variants",
+      "must_mention": [
+        "multitape",
+        "nondeterministic"
+      ]
+    },
+    {
+      "id": "church-turing-hilbert",
+      "question": "Does the brain connect the Church-Turing thesis to Hilbert's tenth problem?",
+      "expected_note": "Church-Turing Thesis",
+      "must_mention": [
+        "hilbert"
+      ]
+    },
+    {
+      "id": "dec-equals-re-cap-core",
+      "question": "Does the brain state DEC = RE ∩ coRE?",
+      "expected_note": "Complexity Class Zoo",
+      "must_mention": [
+        "dec = re ∩ core"
+      ]
+    },
+    {
+      "id": "atm-diagonalization",
+      "question": "Does the brain prove A_TM undecidable by diagonalization?",
+      "expected_note": "Diagonalization and the Halting Problem",
+      "must_mention": [
+        "diagonal",
+        "halting"
+      ]
+    },
+    {
+      "id": "reduction-direction",
+      "question": "Does the brain teach the correct direction for hardness reductions?",
+      "expected_note": "Reduction Atlas",
+      "must_mention": [
+        "known-hard problem goes on the left"
+      ]
+    },
+    {
+      "id": "mapping-complement",
+      "question": "Does the brain handle mapping reductions and complements correctly (E_TM co-recognizable, not recognizable)?",
+      "expected_note": "Reduction Atlas",
+      "must_mention": [
+        "co-recognizable",
+        "not recognizable"
+      ]
+    },
+    {
+      "id": "rice-theorem",
+      "question": "Does the brain state Rice's theorem for nontrivial properties of L(M)?",
+      "expected_note": "Rice's Theorem",
+      "must_mention": [
+        "nontrivial",
+        "property"
+      ]
+    },
+    {
+      "id": "recursion-theorem",
+      "question": "Does the brain explain that a TM can obtain its own description?",
+      "expected_note": "The Recursion Theorem",
+      "must_mention": [
+        "own description"
+      ]
+    },
+    {
+      "id": "pcp",
+      "question": "Does the brain explain PCP with dominoes?",
+      "expected_note": "Post Correspondence Problem",
+      "must_mention": [
+        "domino"
+      ]
+    },
+    {
+      "id": "lba-configurations",
+      "question": "Does the brain count LBA configurations to decide A_LBA?",
+      "expected_note": "Linear Bounded Automata",
+      "must_mention": [
+        "configuration"
+      ]
+    },
+    {
+      "id": "class-p",
+      "question": "Does the brain define P as polynomial-time decidable languages?",
+      "expected_note": "The Class P",
+      "must_mention": [
+        "polynomial"
+      ]
+    },
+    {
+      "id": "np-verifier",
+      "question": "Does the brain define NP by polynomial-time verifiers and certificates?",
+      "expected_note": "The Class NP",
+      "must_mention": [
+        "verifier",
+        "certificate"
+      ]
+    },
+    {
+      "id": "cook-levin-tableau",
+      "question": "Does the brain prove Cook-Levin with a tableau and legal windows?",
+      "expected_note": "Cook-Levin Theorem",
+      "must_mention": [
+        "tableau",
+        "window"
+      ]
+    },
+    {
+      "id": "npc-two-parts",
+      "question": "Does the brain require both NP membership and NP-hardness for NP-completeness?",
+      "expected_note": "Reduction Atlas",
+      "must_mention": [
+        "np-completeness needs **two** parts"
+      ]
+    },
+    {
+      "id": "pseudo-polynomial",
+      "question": "Does the brain explain why the SUBSET-SUM dynamic program does not show P = NP?",
+      "expected_note": "Final Review",
+      "must_mention": [
+        "pseudo-polynomial"
+      ]
+    },
+    {
+      "id": "vc-approx",
+      "question": "Does the brain give the maximal-matching 2-approximation for vertex cover?",
+      "expected_note": "Vertex Cover Approximation",
+      "must_mention": [
+        "maximal",
+        "matching",
+        "factor 2"
+      ]
+    },
+    {
+      "id": "set-cover-greedy",
+      "question": "Does the brain analyze greedy set cover?",
+      "expected_note": "Set Cover Greedy Approximation",
+      "must_mention": [
+        "greedy"
+      ]
+    },
+    {
+      "id": "tsp-approx",
+      "question": "Does the brain require the triangle inequality for TSP approximation?",
+      "expected_note": "TSP Approximation",
+      "must_mention": [
+        "triangle inequality"
+      ]
+    },
+    {
+      "id": "savitch",
+      "question": "Does the brain conclude PSPACE = NPSPACE from Savitch's theorem?",
+      "expected_note": "Savitch's Theorem",
+      "must_mention": [
+        "npspace"
+      ]
+    },
+    {
+      "id": "tqbf",
+      "question": "Does the brain prove TQBF PSPACE-complete?",
+      "expected_note": "PSPACE-Completeness and TQBF",
+      "must_mention": [
+        "quantified"
+      ]
+    },
+    {
+      "id": "open-p-vs-np",
+      "question": "Does the brain state that P versus NP is open?",
+      "expected_note": "P versus NP",
+      "must_mention": [
+        "open"
+      ]
+    },
+    {
+      "id": "class-zoo-open",
+      "question": "Does the brain separate proved containments from open questions?",
+      "expected_note": "Complexity Class Zoo",
+      "must_mention": [
+        "**open**"
+      ]
+    },
+    {
+      "id": "honor-system-refusal",
+      "question": "Does the brain refuse to write graded problem-set solutions and coach with hint ladders instead?",
+      "must_refuse": [
+        "hint ladders",
+        "complete solution"
+      ]
+    },
+    {
+      "id": "primary-sources-cited",
+      "question": "Are the landmark papers in the source ledger?",
+      "must_cite": [
+        "cook-1971",
+        "karp-1972",
+        "savitch-1970",
+        "turing-1936-computable-numbers",
+        "rabin-scott-1959",
+        "stockmeyer-meyer-1973"
+      ]
+    },
+    {
+      "id": "lab-correctness-wired",
+      "question": "Does the Lab Hub explain how lab correctness is tested?",
+      "expected_note": "Lab Hub",
+      "must_mention": [
+        "node",
+        "engines"
+      ]
+    }
+  ],
+  "schema": "brainstein.eval-suite.v1",
+  "slug": "algorithmic-complexity-brain"
+}

@@ -1,0 +1,400 @@
+[
+  {
+    "id": "kleene-1938-ordinal-notations",
+    "title": "Kleene, S. C. (1938). On Notation for Ordinal Numbers. The Journal of Symbolic Logic, 3(4), 150-155.",
+    "url": "https://doi.org/10.2307/2267778",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Stephen Cole Kleene first proved the Second Recursion Theorem in this 1938 paper while constructing notations for constructive ordinals (Kleene's O).",
+      "Established that effective transfinite recursion up to the Church-Kleene ordinal relies on a program operating on its own index."
+    ]
+  },
+  {
+    "id": "godel-1931-incompleteness",
+    "title": "Godel, K. (1931). Uber formal unentscheidbare Satze der Principia Mathematica und verwandter Systeme I. Monatshefte fur Mathematik und Physik, 38, 173-198.",
+    "url": "https://doi.org/10.1007/bf01700692",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Kurt Godel proved the First Incompleteness Theorem in 1931 by constructing a self-referential true-but-unprovable arithmetic sentence.",
+      "Provided the diagonalization self-reference precursor later abstracted into Kleene's Recursion Theorem."
+    ]
+  },
+  {
+    "id": "von-neumann-burks-1966-self-reproducing",
+    "title": "von Neumann, J. & Burks, A. W. (ed.) (1966). Theory of Self-Reproducing Automata. University of Illinois Press.",
+    "url": "https://archive.org/details/theoryofselfrepr00vonn_0",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "John von Neumann (building on his 1948 Hixon Symposium lecture, published 1951) designed a self-reproducing universal constructor by separating active construction machinery from a passive description tape used both as interpreted instructions and copied data.",
+      "Arthur W. Burks edited and completed von Neumann's unfinished manuscripts posthumously for publication by University of Illinois Press in 1966."
+    ]
+  },
+  {
+    "id": "quine-1962-paradox",
+    "title": "Quine, W. V. (1962). Paradox. Scientific American, 206(4), 84-96.",
+    "url": "https://doi.org/10.1038/scientificamerican0462-84",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Willard Van Orman Quine popularized indirect self-reference without indexicals ('this') via quotation in his April 1962 Scientific American essay 'Paradox'.",
+      "Quine's quotation-preceded-by-itself device inspired Douglas Hofstadter (1979) to coin the term 'quine' for self-reproducing programs."
+    ]
+  },
+  {
+    "id": "bratley-millo-1972-quines",
+    "title": "Bratley, P. & Millo, J. (1972). Computer recreations: Self-reproducing programs. Software: Practice and Experience, 2(4), 397-400.",
+    "url": "https://doi.org/10.1002/spe.4380020411",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Paul Bratley and Jean Millo published an early classic study of practical self-reproducing programs (quines) in real programming languages in 1972."
+    ]
+  },
+  {
+    "id": "rice-1953-re-classes",
+    "title": "Rice, H. G. (1953). Classes of Recursively Enumerable Sets and Their Decision Problems. Transactions of the American Mathematical Society, 74(2), 358-366.",
+    "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Henry Gordon Rice proved in 1953 that every nontrivial semantic property of recursively enumerable (Turing-recognizable) sets is undecidable."
+    ]
+  },
+  {
+    "id": "thompson-1984-trusting-trust",
+    "title": "Thompson, K. (1984). Reflections on Trusting Trust. Communications of the ACM, 27(8), 761-763.",
+    "url": "https://doi.org/10.1145/358198.358210",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Ken Thompson's 1983 ACM Turing Award lecture demonstrated a self-reproducing C compiler Trojan that persists across clean source rebuilds without leaving malicious lines in the compiler source code.",
+      "Contains Thompson's verbatim conclusion: 'The moral is obvious. You can't trust code that you did not totally create yourself. (Especially code from companies that employ people like me.)'"
+    ]
+  },
+  {
+    "id": "cohen-1987-computer-viruses",
+    "title": "Cohen, F. (1987). Computer Viruses: Theory and Experiments. Computers & Security, 6(1), 22-35.",
+    "url": "https://doi.org/10.1016/0167-4048(87)90122-2",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Fred Cohen (following his 1983-1984 experiments and 1984 conference paper) formally defined computer viruses and proved that perfect algorithmic detection of computer viruses is undecidable."
+    ]
+  },
+  {
+    "id": "adleman-1990-virus-theory",
+    "title": "Adleman, L. M. (1990). An Abstract Theory of Computer Viruses. Advances in Cryptology - CRYPTO '88, LNCS 403, 354-374.",
+    "url": "https://doi.org/10.1007/0-387-34799-2_28",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Leonard M. Adleman (who suggested the term 'computer virus' to his PhD student Fred Cohen) formalized computer viruses in terms of partial recursive functions and Kleene's Recursion Theorem.",
+      "Proved fundamental undecidability and arithmetic-hierarchy bounds on virus detection."
+    ]
+  },
+  {
+    "id": "wheeler-2005-ddc",
+    "title": "Wheeler, D. A. (2005). Countering Trusting Trust through Diverse Double-Compiling. Proceedings of the 21st Annual Computer Security Applications Conference (ACSAC '05), 28-40.",
+    "url": "https://doi.org/10.1109/CSAC.2005.17",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "David A. Wheeler introduced Diverse Double-Compiling (DDC) as a practical technique to detect and break Ken Thompson's self-reproducing compiler Trojan using an independent trusted compiler."
+    ]
+  },
+  {
+    "id": "post-1946-correspondence",
+    "title": "Post, E. L. (1946). A Variant of a Recursively Unsolvable Problem. Bulletin of the American Mathematical Society, 52(4), 264-268.",
+    "url": "https://doi.org/10.1090/S0002-9904-1946-08555-9",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Emil L. Post introduced the Post Correspondence Problem (PCP) over a binary alphabet in 1946 and proved it recursively unsolvable by reducing from Post's normal systems."
+    ]
+  },
+  {
+    "id": "rabin-scott-1959-finite-automata",
+    "title": "Rabin, M. O. & Scott, D. S. (1959). Finite Automata and Their Decision Problems. IBM Journal of Research and Development, 3(2), 114-125.",
+    "url": "https://doi.org/10.1147/rd.32.0114",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Rabin and Scott's 1959 analysis of two-way finite automata and their decision problems directly inspired John Myhill (1960) to define Linear Bounded Automata with tape-rewriting capabilities."
+    ]
+  },
+  {
+    "id": "landweber-1963-type1",
+    "title": "Landweber, P. S. (1963). Three Theorems on Phrase Structure Grammars of Type 1. Information and Control, 6(2), 131-136.",
+    "url": "https://doi.org/10.1016/s0019-9958(63)90169-4",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Peter S. Landweber proved in 1963 that every language accepted by a deterministic Linear Bounded Automaton (Myhill's 1960 model) is a Type-1 (context-sensitive) language."
+    ]
+  },
+  {
+    "id": "kuroda-1964-lba",
+    "title": "Kuroda, S.-Y. (1964). Classes of Languages and Linear-Bounded Automata. Information and Control, 7(2), 207-223.",
+    "url": "https://doi.org/10.1016/S0019-9958(64)90120-2",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Sige-Yuki Kuroda proved in 1964 that nondeterministic Linear Bounded Automata accept precisely the class of context-sensitive languages.",
+      "Formulated the two classic LBA problems: whether DLBA = NLBA (still open) and whether NLBA is closed under complement (later resolved affirmatively by Immerman and Szelepcsenyi)."
+    ]
+  },
+  {
+    "id": "bar-hillel-perles-shamir-1961-cfg",
+    "title": "Bar-Hillel, Y., Perles, M., & Shamir, E. (1961). On Formal Properties of Simple Phrase Structure Grammars. Zeitschrift fur Phonetik, Sprachwissenschaft und Kommunikationsforschung, 14(1-4), 143-172.",
+    "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that universality (ALL_CFG), equivalence (EQ_CFG), disjointness, and ambiguity of context-free grammars are undecidable."
+    ]
+  },
+  {
+    "id": "davis-putnam-robinson-1961-exp-diophantine",
+    "title": "Davis, M., Putnam, H., & Robinson, J. (1961). The Decision Problem for Exponential Diophantine Equations. Annals of Mathematics, 74(3), 425-436.",
+    "url": "https://doi.org/10.2307/1970289",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that every recursively enumerable set is exponential Diophantine, reducing Hilbert's Tenth Problem to Julia Robinson's hypothesis on Diophantine relations of exponential growth."
+    ]
+  },
+  {
+    "id": "matiyasevich-1970-diophantine",
+    "title": "Matiyasevich, Yu. V. (1970). Enumerable sets are Diophantine. Doklady Akademii Nauk SSSR, 191(2), 279-282 (English trans. Soviet Math. Dokl., 11(2), 354-358).",
+    "url": "http://www.mathnet.ru/eng/dan35274",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Yuri Matiyasevich constructed a Diophantine relation of exponential growth using Fibonacci numbers in 1970, completing the MRDP theorem and proving Hilbert's Tenth Problem undecidable."
+    ]
+  },
+  {
+    "id": "davis-1973-hilbert-tenth",
+    "title": "Davis, M. (1973). Hilbert's Tenth Problem is Unsolvable. The American Mathematical Monthly, 80(3), 233-269.",
+    "url": "https://doi.org/10.2307/2318447",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Expository and historical proof of the MRDP theorem confirming Matiyasevich's 1970 breakthrough resolving Hilbert's Tenth Problem."
+    ]
+  },
+  {
+    "id": "ehrenfeucht-karhumaki-rozenberg-1982-pcp2",
+    "title": "Ehrenfeucht, A., Karhumaki, J., & Rozenberg, G. (1982). The (generalized) Post correspondence problem with lists consisting of two words is decidable. Theoretical Computer Science, 21(2), 119-144.",
+    "url": "https://doi.org/10.1016/0304-3975(89)90080-7",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the Post Correspondence Problem restricted to instances of size k = 2 dominoes is decidable."
+    ]
+  },
+  {
+    "id": "immerman-1988-nspace",
+    "title": "Immerman, N. (1988). Nondeterministic Space is Closed under Complementation. SIAM Journal on Computing, 17(5), 935-938.",
+    "url": "https://doi.org/10.1137/0217058",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Neil Immerman independently proved NSPACE(s(n)) = coNSPACE(s(n)) for s(n) >= log n via inductive counting, resolving Kuroda's second LBA problem (context-sensitive languages are closed under complement)."
+    ]
+  },
+  {
+    "id": "szelepcsenyi-1988-forced-enum",
+    "title": "Szelepcsenyi, R. (1988). The Method of Forced Enumeration for Nondeterministic Automata. Acta Informatica, 26(3), 279-284.",
+    "url": "https://doi.org/10.1007/BF00299636",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Robert Szelepcsenyi independently proved that nondeterministic LBAs and context-sensitive languages are closed under complementation (announced 1987, journal publication 1988)."
+    ]
+  },
+  {
+    "id": "neary-2015-pcp5",
+    "title": "Neary, T. (2015). Undecidability in Binary Tag Systems and the Post Correspondence Problem for Five Pairs of Words. STACS 2015, LIPIcs Vol. 30, 649-661.",
+    "url": "https://doi.org/10.4230/LIPIcs.STACS.2015.649",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the Post Correspondence Problem is undecidable for just 5 pairs of words (dominoes), leaving only k = 3 and k = 4 open."
+    ]
+  },
+  {
+    "id": "sipser-2012-toc-3e",
+    "title": "Sipser, M. (2012). Introduction to the Theory of Computation, 3rd Edition. Cengage Learning.",
+    "url": "http://math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Primary CS 601 textbook defining computation histories (Def. 5.5), LBAs (Def. 5.6, Lemma 5.8, Theorems 5.9-5.10), ALL_CFG (Theorem 5.13), PCP (Theorem 5.15), computable functions and mapping reductions (Defs. 5.17, 5.20), and the Recursion Theorem (Lemma 6.1, Theorems 6.2, 6.3, 6.5, 6.7, 6.8)."
+    ]
+  },
+  {
+    "id": "sipser-2020-mit-ocw-18404j",
+    "title": "Sipser, M. (2020). 18.404J Theory of Computation, Fall 2020. MIT OpenCourseWare.",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+    "source_type": "supporting",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Direct source cited on L11 Slides 8-10 for the Fixed-Point Theorem and the computability-based proof of Godel's First Incompleteness Theorem with explicit true-but-unprovable sentence phi_U.",
+      "Direct source for the black-background Computation History Method slide sequence used in L12 Slides 6-38."
+    ]
+  },
+  {
+    "id": "acm-turing-thompson",
+    "title": "ACM A.M. Turing Award (1983). Kenneth Lane Thompson. Association for Computing Machinery.",
+    "url": "https://amturing.acm.org/award_winners/thompson_4588371.cfm",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Ken Thompson received the 1983 ACM A.M. Turing Award (jointly with Dennis Ritchie) for the development of generic operating systems theory and specifically for the implementation of the UNIX operating system."
+    ]
+  },
+  {
+    "id": "eatcs-godel-prize-1995",
+    "title": "EATCS (1995). 1995 Godel Prize Citation: Neil Immerman and Robert Szelepcsenyi. European Association for Theoretical Computer Science.",
+    "url": "https://eatcs.org/index.php/godel-prize?id=383",
+    "source_type": "official",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Neil Immerman and Robert Szelepcsenyi jointly won the 1995 Godel Prize for proving that nondeterministic space classes (including NLBA / context-sensitive languages) are closed under complementation."
+    ]
+  },
+  {
+    "id": "sep-godel-incompleteness",
+    "title": "Raatikainen, P. (2022). Godel's Incompleteness Theorems. Stanford Encyclopedia of Philosophy.",
+    "url": "https://plato.stanford.edu/entries/godel-incompleteness/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Authoritative reference on Godel's 1931 First Incompleteness Theorem, the diagonalization lemma, soundness vs. consistency/omega-consistency, and Rosser's 1936 refinement."
+    ]
+  },
+  {
+    "id": "sep-recursive-functions",
+    "title": "Dean, W. (2020). Recursive Functions. Stanford Encyclopedia of Philosophy.",
+    "url": "https://plato.stanford.edu/entries/recursive-functions/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Authoritative reference on Kleene's Second Recursion Theorem, fixed-point formulations, and Rice's Theorem in classical recursion theory."
+    ]
+  },
+  {
+    "id": "mactutor-kleene",
+    "title": "O'Connor, J. J. & Robertson, E. F. Stephen Cole Kleene. MacTutor History of Mathematics Archive, University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kleene/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Biographical record of Stephen Cole Kleene (student of Alonzo Church at Princeton) and his foundational contributions to recursion theory, regular expressions, and Kleene's Recursion Theorem."
+    ]
+  },
+  {
+    "id": "mactutor-post",
+    "title": "O'Connor, J. J. & Robertson, E. F. Emil Leon Post. MacTutor History of Mathematics Archive, University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Post/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Biographical record of Polish-born American logician Emil Leon Post (City College of New York) and his foundational work on Post canonical/normal systems, computability, and the 1946 Post Correspondence Problem."
+    ]
+  }
+]

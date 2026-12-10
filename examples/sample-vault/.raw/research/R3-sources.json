@@ -1,0 +1,349 @@
+[
+  {
+    "id": "turing-1936-computable-numbers",
+    "title": "Turing, A. M. (1936–1937). On Computable Numbers, with an Application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42(1), 230–265.",
+    "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Submitted May 28, 1936 and read November 12, 1936 to the London Mathematical Society.",
+      "Introduced the Turing machine model of effective computation and the universal computing machine (Section 6: 'It is possible to invent a single machine which can be used to compute any computable sequence.').",
+      "Proved the unsolvability of the circle-free/printing decision problem via diagonalization and used it to settle Hilbert and Ackermann's Entscheidungsproblem negatively."
+    ]
+  },
+  {
+    "id": "turing-1937-correction",
+    "title": "Turing, A. M. (1938 [1937]). On Computable Numbers, with an Application to the Entscheidungsproblem. A Correction. Proceedings of the London Mathematical Society, s2-43(6), 544–546.",
+    "url": "https://doi.org/10.1112/plms/s2-43.6.544",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Published a technical correction to the proof details of Turing's 1936 paper in the Proceedings of the London Mathematical Society."
+    ]
+  },
+  {
+    "id": "turing-1937-lambda-definability",
+    "title": "Turing, A. M. (1937). Computability and λ-Definability. The Journal of Symbolic Logic, 2(4), 153–163.",
+    "url": "https://doi.org/10.2307/2268280",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved formally that the class of Turing-computable functions coincides with Alonzo Church's class of λ-definable functions, establishing the formal equivalence underpinning the Church–Turing thesis."
+    ]
+  },
+  {
+    "id": "church-1936-unsolvable-problem",
+    "title": "Church, A. (1936). An Unsolvable Problem of Elementary Number Theory. American Journal of Mathematics, 58(2), 345–363.",
+    "url": "https://doi.org/10.2307/2371045",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proposed identifying effectively calculable functions with λ-definable (equivalently general recursive) functions and exhibited the first published undecidable decision problem.",
+      "Follows Church's April 1935 announcement to the American Mathematical Society."
+    ]
+  },
+  {
+    "id": "church-1936-entscheidungsproblem",
+    "title": "Church, A. (1936). A Note on the Entscheidungsproblem. The Journal of Symbolic Logic, 1(1), 40–41.",
+    "url": "https://doi.org/10.2307/2269326",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that the Entscheidungsproblem for first-order predicate logic is unsolvable, independently of and slightly prior to Turing's 1936 paper."
+    ]
+  },
+  {
+    "id": "post-1936-finite-combinatory",
+    "title": "Post, E. L. (1936). Finite Combinatory Processes—Formulation 1. The Journal of Symbolic Logic, 1(3), 103–105.",
+    "url": "https://doi.org/10.2307/2269031",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Independently proposed a machine-like symbol-manipulation model of computation ('Formulation 1') consisting of a worker moving left/right across boxes and marking/erasing symbols."
+    ]
+  },
+  {
+    "id": "post-1943-combinatorial-decision",
+    "title": "Post, E. L. (1943). Formal Reductions of the General Combinatorial Decision Problem. American Journal of Mathematics, 65(2), 197–215.",
+    "url": "https://doi.org/10.2307/2371809",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced Post canonical systems and normal/tag systems (FIFO string-rewriting mechanisms) as general models of combinatorial computation."
+    ]
+  },
+  {
+    "id": "post-1944-recursively-enumerable",
+    "title": "Post, E. L. (1944). Recursively Enumerable Sets of Positive Integers and Their Decision Problems. Bulletin of the American Mathematical Society, 50(5), 284–316.",
+    "url": "https://doi.org/10.1090/S0002-9904-1944-08111-1",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Popularized the enumerator ('list generator') view of recursively enumerable (Turing-recognizable) sets.",
+      "Formalized many-one reducibility (mapping reducibility, ≤_m) and Turing reducibility (≤_T) and posed Post's Problem."
+    ]
+  },
+  {
+    "id": "hilbert-1902-mathematical-problems",
+    "title": "Hilbert, D. (1902 [1900]). Mathematical Problems (trans. Mary Frances Winston Newson). Bulletin of the American Mathematical Society, 8(10), 437–479.",
+    "url": "https://doi.org/10.1090/S0002-9904-1902-00923-3",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "English translation of Hilbert's August 8, 1900 Paris International Congress of Mathematicians address presenting 23 published problems (10 spoken orally).",
+      "Contains the verbatim statement of Hilbert's Tenth Problem asking for a finite-operation process to decide solvability of Diophantine equations in rational integers."
+    ]
+  },
+  {
+    "id": "hilbert-ackermann-1928-logik",
+    "title": "Hilbert, D., & Ackermann, W. (1928). Grundzüge der theoretischen Logik. Berlin: Julius Springer.",
+    "url": "https://doi.org/10.1007/978-3-662-41928-1",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Formally posed the Entscheidungsproblem (Decision Problem) for first-order predicate logic as the main problem of mathematical logic."
+    ]
+  },
+  {
+    "id": "godel-1931-incompleteness",
+    "title": "Gödel, K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. Monatshefte für Mathematik und Physik, 38, 173–198.",
+    "url": "https://doi.org/10.1007/bf01700692",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved the First and Second Incompleteness Theorems: any consistent, effectively axiomatized formal system expressing elementary arithmetic is incomplete and cannot prove its own consistency.",
+      "Introduced Gödel numbering to encode syntactic objects as integers."
+    ]
+  },
+  {
+    "id": "cantor-1891-diagonal",
+    "title": "Cantor, G. (1891). Ueber eine elementare Frage der Mannigfaltigkeitslehre. Jahresbericht der Deutschen Mathematiker-Vereinigung, 1, 75–78.",
+    "url": "http://eudml.org/doc/144383",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Introduced the diagonalization argument and proved Cantor's Theorem that |S| < |P(S)| for every set S, establishing uncountability of infinite binary sequences."
+    ]
+  },
+  {
+    "id": "davis-putnam-robinson-1961-exponential",
+    "title": "Davis, M., Putnam, H., & Robinson, J. (1961). The Decision Problem for Exponential Diophantine Equations. Annals of Mathematics, 74(3), 425–436.",
+    "url": "https://doi.org/10.2307/1970289",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that every recursively enumerable set is exponential Diophantine and that exponential Diophantine solvability is undecidable, reducing Hilbert's Tenth Problem to showing exponentiation is Diophantine."
+    ]
+  },
+  {
+    "id": "matiyasevich-1970-diophantine",
+    "title": "Matiyasevich, Yu. V. (1970). Диофантовость перечислимых множеств [Enumerable sets are Diophantine]. Doklady Akademii Nauk SSSR, 191(2), 279–282 (English trans.: Soviet Math. Doklady, 11, 354–358).",
+    "url": "http://www.mathnet.ru/rus/dan35274",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Constructed a Diophantine relation of exponential growth using Fibonacci numbers, completing the MRDP Theorem and proving Hilbert's Tenth Problem is undecidable."
+    ]
+  },
+  {
+    "id": "rice-1953-classes-re-sets",
+    "title": "Rice, H. G. (1953). Classes of Recursively Enumerable Sets and Their Decision Problems. Transactions of the American Mathematical Society, 74(2), 358–366.",
+    "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved Rice's Theorem: every nontrivial semantic (extensional) property of the recursively enumerable languages recognized by Turing machines is undecidable."
+    ]
+  },
+  {
+    "id": "minsky-1961-tag-turing",
+    "title": "Minsky, M. L. (1961). Recursive Unsolvability of Post's Problem of 'Tag' and Other Topics in Theory of Turing Machines. Annals of Mathematics, 74(3), 437–455.",
+    "url": "https://doi.org/10.2307/1970290",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that restricted-memory models including 2-counter (hence 2-stack) machines and Post's FIFO tag systems can simulate arbitrary Turing machines and have undecidable halting problems."
+    ]
+  },
+  {
+    "id": "rabin-scott-1959-finite-automata",
+    "title": "Rabin, M. O., & Scott, D. (1959). Finite Automata and Their Decision Problems. IBM Journal of Research and Development, 3(2), 114–125.",
+    "url": "https://doi.org/10.1147/rd.32.0114",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Established decidability of emptiness (E_DFA), finiteness, and equivalence (EQ_DFA) for finite automata, as well as equivalence of two-way read-only finite automata with regular languages.",
+      "Honored with the 1976 ACM A.M. Turing Award."
+    ]
+  },
+  {
+    "id": "hartmanis-stearns-1965-complexity",
+    "title": "Hartmanis, J., & Stearns, R. E. (1965). On the Computational Complexity of Algorithms. Transactions of the American Mathematical Society, 117, 285–306.",
+    "url": "https://doi.org/10.1090/S0002-9947-1965-0170805-7",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Established time-complexity analysis of Turing machines, including the quadratic O(t^2(n)) single-tape simulation of multitape Turing machines.",
+      "Honored with the 1993 ACM A.M. Turing Award."
+    ]
+  },
+  {
+    "id": "hennie-stearns-1966-two-tape",
+    "title": "Hennie, F. C., & Stearns, R. E. (1966). Two-Tape Simulation of Multitape Turing Machines. Journal of the ACM, 13(4), 533–546.",
+    "url": "https://doi.org/10.1145/321356.321362",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Proved that any k-tape Turing machine running in time t(n) can be simulated by a 2-tape Turing machine in O(t(n) log t(n)) time."
+    ]
+  },
+  {
+    "id": "bernstein-vazirani-1997-quantum",
+    "title": "Bernstein, E., & Vazirani, U. (1997). Quantum Complexity Theory. SIAM Journal on Computing, 26(5), 1411–1473.",
+    "url": "https://doi.org/10.1137/S0097539796300921",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Formalized quantum Turing machines and showed they compute the same class of decidable and recognizable languages as classical Turing machines (preserving the computability-level Church–Turing thesis)."
+    ]
+  },
+  {
+    "id": "wilkes-renwick-1949-edsac",
+    "title": "Wilkes, M. V., & Renwick, W. (1949). The EDSAC—an electronic calculating machine. Journal of Scientific Instruments, 26(12), 385–391.",
+    "url": "https://doi.org/10.1088/0950-7671/26/12/301",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Documented the Cambridge EDSAC stored-program computer and its ultrasonic mercury delay-line memory, which stored bits as cycling FIFO acoustic pulses (the historical motivation for PS3-1 Problem 3)."
+    ]
+  },
+  {
+    "id": "sipser-2012-toc-3e",
+    "title": "Sipser, M. (2012). Introduction to the Theory of Computation (3rd ed.). Boston, MA: Cengage Learning.",
+    "url": "https://www-math.mit.edu/~sipser/book.html",
+    "source_type": "primary",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": true,
+    "confidence": "high",
+    "claims": [
+      "Course textbook providing Definition 3.3 (TM), Definitions 3.5–3.6, Theorems 3.13, 3.16, 3.21, Theorems 4.1–4.8, 4.11, 4.17, 4.22, Corollaries 4.18, 4.23, Theorems 5.1–5.3, Definitions 5.17, 5.20, Theorems 5.22, 5.28, 5.30, and Corollaries 5.23, 5.29."
+    ]
+  },
+  {
+    "id": "sep-church-turing-thesis",
+    "title": "Copeland, B. J. (2020). The Church-Turing Thesis. Stanford Encyclopedia of Philosophy.",
+    "url": "https://plato.stanford.edu/entries/church-turing/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Documents the historical development of the Church–Turing thesis across Church (1936), Turing (1936), Post (1936), and Kleene's (1952) naming of 'Church's thesis' and 'Turing's thesis'.",
+      "Distinguishes the computability-level Church–Turing thesis from physical/complexity-theoretic variants."
+    ]
+  },
+  {
+    "id": "sep-turing-machines",
+    "title": "De Mol, L. (2018). Turing Machines. Stanford Encyclopedia of Philosophy.",
+    "url": "https://plato.stanford.edu/entries/turing-machine/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Details the origins of Turing's 1936 machine in Max Newman's 1935 Cambridge lectures and Martin Davis's (1958) formalization and naming of the halting problem."
+    ]
+  },
+  {
+    "id": "mactutor-alan-turing",
+    "title": "O'Connor, J. J., & Robertson, E. F. Alan Mathison Turing. MacTutor History of Mathematics Archive, University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Biographical and chronological verification of Alan Turing's fellowship at King's College, Cambridge, his 1936 paper, and his subsequent PhD study under Alonzo Church at Princeton."
+    ]
+  },
+  {
+    "id": "mactutor-georg-cantor",
+    "title": "O'Connor, J. J., & Robertson, E. F. Georg Ferdinand Ludwig Philipp Cantor. MacTutor History of Mathematics Archive, University of St Andrews.",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+    "source_type": "authority",
+    "retrieved": "2026-12-10",
+    "refresh_due": "2027-12-10",
+    "evergreen": false,
+    "confidence": "high",
+    "claims": [
+      "Biographical verification of Cantor's 1874 uncountability proof of the reals, Leopold Kronecker's opposition to completed infinities, and Cantor's 1891 diagonal proof."
+    ]
+  }
+]

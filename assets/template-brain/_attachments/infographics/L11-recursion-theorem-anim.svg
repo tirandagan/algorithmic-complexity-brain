@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Animated execution of the Recursion Theorem machine R = ABT">
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="a-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#b06000"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#188038"/>
+    </marker>
+  </defs>
+
+  <style>
+    /* 15s total loop:
+       0-18%  Step 1: Initial state, tape holds w
+       18-38% Step 2: Module A runs, appends &lt;BT&gt;
+       38-60% Step 3: Module B applies q'(&lt;BT&gt;) = &lt;A&gt;
+       60-78% Step 4: Module B combines &lt;ABT&gt; = &lt;R&gt; on tape beside w
+       78-100% Step 5: Module T runs on (&lt;R&gt;, w) -&gt; t(&lt;R&gt;, w) + hold pause */
+    @keyframes hiA {
+      0%,17% { opacity: 0; }
+      18%,37% { opacity: 1; }
+      38%,100% { opacity: 0; }
+    }
+    @keyframes hiB {
+      0%,37% { opacity: 0; }
+      38%,77% { opacity: 1; }
+      78%,100% { opacity: 0; }
+    }
+    @keyframes hiT {
+      0%,77% { opacity: 0; }
+      78%,100% { opacity: 1; }
+    }
+    @keyframes showBT {
+      0%,19% { opacity: 0; }
+      22%,59% { opacity: 1; }
+      60%,100% { opacity: 0; }
+    }
+    @keyframes showQ {
+      0%,39% { opacity: 0; }
+      42%,61% { opacity: 1; }
+      62%,100% { opacity: 0; }
+    }
+    @keyframes showRw {
+      0%,59% { opacity: 0; }
+      62%,79% { opacity: 1; }
+      80%,100% { opacity: 0.35; }
+    }
+    @keyframes showOut {
+      0%,79% { opacity: 0; }
+      82%,100% { opacity: 1; }
+    }
+    @keyframes cap1 { 0%,17% { opacity: 1; } 18%,100% { opacity: 0; } }
+    @keyframes cap2 { 0%,17% { opacity: 0; } 18%,37% { opacity: 1; } 38%,100% { opacity: 0; } }
+    @keyframes cap3 { 0%,37% { opacity: 0; } 38%,59% { opacity: 1; } 60%,100% { opacity: 0; } }
+    @keyframes cap4 { 0%,59% { opacity: 0; } 60%,77% { opacity: 1; } 78%,100% { opacity: 0; } }
+    @keyframes cap5 { 0%,77% { opacity: 0; } 78%,100% { opacity: 1; } }
+
+    .hi-a { animation: hiA 15s infinite; }
+    .hi-b { animation: hiB 15s infinite; }
+    .hi-t { animation: hiT 15s infinite; }
+    .bt-cell { animation: showBT 15s infinite; }
+    .q-pop { animation: showQ 15s infinite; }
+    .rw-cell { animation: showRw 15s infinite; }
+    .out-cell { animation: showOut 15s infinite; }
+    .c1 { animation: cap1 15s infinite; }
+    .c2 { animation: cap2 15s infinite; }
+    .c3 { animation: cap3 15s infinite; }
+    .c4 { animation: cap4 15s infinite; }
+    .c5 { animation: cap5 15s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hi-a, .hi-b, .hi-t, .bt-cell, .q-pop, .rw-cell, .out-cell { animation: none; opacity: 1; }
+      .c1, .c2, .c3, .c4 { animation: none; opacity: 0; }
+      .c5 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <!-- Opaque rounded background -->
+  <rect x="0" y="0" width="960" height="560" rx="14" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L11 · Animated Trace: How R = ABT Obtains &lt;R&gt; on Input w</text>
+  <text x="32" y="66" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Watch control pass A → B → T while B reconstructs &lt;A&gt; via q'(&lt;BT&gt;) without ever hardcoding &lt;A&gt;</text>
+
+  <!-- Outer Machine Box R = ABT -->
+  <rect x="32" y="88" width="896" height="196" rx="12" fill="#ffffff" stroke="#1d1d1f" stroke-width="2"/>
+  <rect x="44" y="76" width="170" height="26" rx="6" fill="#1d1d1f"/>
+  <text x="129" y="94" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#ffffff">TM  R = A B T</text>
+
+  <!-- Room A -->
+  <rect x="56" y="114" width="248" height="148" rx="10" fill="#fbfaf7" stroke="#b06000" stroke-width="2"/>
+  <rect class="hi-a" x="56" y="114" width="248" height="148" rx="10" fill="#feefc3" stroke="#b06000" stroke-width="3.5"/>
+  <text x="180" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#b06000">Stage A = P'_&lt;BT&gt;</text>
+  <text x="180" y="170" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Preserves w on tape</text>
+  <text x="180" y="194" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Appends stored string:</text>
+  <rect x="116" y="206" width="128" height="36" rx="6" fill="#ffffff" stroke="#b06000" stroke-width="1.5"/>
+  <text x="180" y="229" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000">"&lt;BT&gt;"</text>
+
+  <!-- Arrow A -> B -->
+  <line x1="304" y1="188" x2="346" y2="188" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#a-blue)"/>
+
+  <!-- Room B -->
+  <rect x="352" y="114" width="268" height="148" rx="10" fill="#fbfaf7" stroke="#1a73e8" stroke-width="2"/>
+  <rect class="hi-b" x="352" y="114" width="268" height="148" rx="10" fill="#d3e3fd" stroke="#1a73e8" stroke-width="3.5"/>
+  <text x="486" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1a73e8">Stage B (rebuilder)</text>
+  <text x="486" y="170" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">1. Read &lt;BT&gt; from tape</text>
+  <text x="486" y="194" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">2. Run q'(&lt;BT&gt;) = &lt;A&gt;</text>
+  <text x="486" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">3. Join &lt;A&gt;+&lt;BT&gt; = &lt;R&gt;</text>
+  <text x="486" y="242" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">(No &lt;A&gt; hardcoded here!)</text>
+
+  <!-- Arrow B -> T -->
+  <line x1="620" y1="188" x2="662" y2="188" stroke="#188038" stroke-width="2.5" marker-end="url(#a-green)"/>
+
+  <!-- Room T -->
+  <rect x="668" y="114" width="236" height="148" rx="10" fill="#fbfaf7" stroke="#7b1fa2" stroke-width="2"/>
+  <rect class="hi-t" x="668" y="114" width="236" height="148" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="3.5"/>
+  <text x="786" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" fill="#7b1fa2">Stage T (any TM)</text>
+  <text x="786" y="174" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Receives (&lt;R&gt;, w)</text>
+  <text x="786" y="200" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">Computes:</text>
+  <rect x="706" y="212" width="160" height="34" rx="6" fill="#ffffff" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="786" y="234" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#7b1fa2">t(&lt;R&gt;, w)</text>
+
+  <!-- q' popup badge during Step 3 -->
+  <g class="q-pop">
+    <rect x="368" y="294" width="236" height="44" rx="8" fill="#1a73e8"/>
+    <text x="486" y="321" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#ffffff">q'("&lt;BT&gt;") =&gt; "&lt;A&gt;"</text>
+  </g>
+
+  <!-- Live Tape Strip -->
+  <text x="36" y="356" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Live Tape Contents:</text>
+  <rect x="32" y="368" width="896" height="62" rx="10" fill="#ffffff" stroke="#5f6368" stroke-width="2"/>
+
+  <!-- Initial w always visible on left before Step 4 -->
+  <rect x="46" y="380" width="96" height="38" rx="6" fill="#fbfaf7" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="94" y="405" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1d1d1f">w</text>
+
+  <!-- Step 2-3: <BT> appended -->
+  <g class="bt-cell">
+    <rect x="152" y="380" width="176" height="38" rx="6" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+    <text x="240" y="405" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#b06000"># &lt;BT&gt; (data)</text>
+  </g>
+
+  <!-- Step 4: <R>, w assembled -->
+  <g class="rw-cell">
+    <rect x="46" y="380" width="380" height="38" rx="6" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+    <text x="236" y="405" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#1a73e8">&lt;A&gt;&lt;BT&gt; = &lt;R&gt;  #  w</text>
+  </g>
+
+  <!-- Step 5: Output t(<R>, w) -->
+  <g class="out-cell">
+    <line x1="442" y1="399" x2="548" y2="399" stroke="#188038" stroke-width="2.5" marker-end="url(#a-green)"/>
+    <text x="495" y="391" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">T halts</text>
+    <rect x="556" y="380" width="356" height="38" rx="6" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+    <text x="734" y="405" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#188038">r(w) = t(&lt;R&gt;, w)  [MATCH!]</text>
+  </g>
+
+  <!-- Synchronized Step Caption Box -->
+  <rect x="32" y="446" width="896" height="46" rx="8" fill="#1d1d1f"/>
+  <text class="c1" x="480" y="474" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Step 1/5: R starts on input w - &lt;R&gt; was NEVER passed as input.</text>
+  <text class="c2" x="480" y="474" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#fdd663">Step 2/5: Stage A preserves w, appends its hardcoded string &lt;BT&gt;, and jumps to B.</text>
+  <text class="c3" x="480" y="474" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#8ab4f8">Step 3/5: Stage B reads &lt;BT&gt; and runs q'(&lt;BT&gt;), a Lemma 6.1 variant, to compute &lt;A&gt; dynamically.</text>
+  <text class="c4" x="480" y="474" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#8ab4f8">Step 4/5: Stage B combines &lt;A&gt; and &lt;BT&gt; into &lt;ABT&gt; = &lt;R&gt;, writes (&lt;R&gt;, w), and jumps to T.</text>
+  <text class="c5" x="480" y="474" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#81c995">Step 5/5: Stage T computes t(&lt;R&gt;, w). Thus R(w) = T(&lt;R&gt;, w) for every input w!</text>
+
+  <!-- Takeaway footer -->
+  <text x="480" y="534" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#5f6368">Takeaway: B never stores &lt;A&gt;; it recovers &lt;A&gt; on the fly from &lt;BT&gt; using q'.</text>
+</svg>

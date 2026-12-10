@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 636" width="960" height="636">
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="636" rx="18" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="480" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1d1d1f">L14: Anatomy of the Cook-Levin Tableau (X ≤ₚ CNFSAT)</text>
+  <text x="480" y="64" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Encoding an accepting T-step computation history of polynomial-time NTM Mₓ on w as φ = φ<tspan dy="4" font-size="14">cell</tspan><tspan dy="-4" dx="4">∧ φ</tspan><tspan dy="4" font-size="14">start</tspan><tspan dy="-4" dx="4">∧ φ</tspan><tspan dy="4" font-size="14">move</tspan><tspan dy="-4" dx="4">∧ φ</tspan><tspan dy="4" font-size="14">accept</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- LEFT: T x (T+3) Tableau Grid -->
+  <rect x="28" y="84" width="492" height="482" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="274" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">T × (T + 3) Computation Tableau (C = Q ∪ Γ ∪ {#})</text>
+  <text x="274" y="132" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">Variables x<tspan dy="4" font-size="14">i,j,s</tspan><tspan dy="-4" dx="8">= TRUE iff cell (i,j) holds symbol s</tspan></text>
+
+  <!-- Grid: 6 rows x 8 cols (48x48 cells starting at x=66, y=150) -->
+  <g transform="translate(66, 152)" font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <!-- Column indices -->
+    <text x="26" y="-6" font-size="14" fill="#5f6368">1</text>
+    <text x="78" y="-6" font-size="14" fill="#5f6368">2</text>
+    <text x="130" y="-6" font-size="14" fill="#5f6368">3</text>
+    <text x="182" y="-6" font-size="14" fill="#5f6368">4</text>
+    <text x="234" y="-6" font-size="14" fill="#5f6368">5</text>
+    <text x="286" y="-6" font-size="14" fill="#5f6368">6</text>
+    <text x="338" y="-6" font-size="14" fill="#5f6368">7</text>
+    <text x="390" y="-6" font-size="14" fill="#5f6368">T+3</text>
+
+    <!-- Row 1: phi_start (green highlight) -->
+    <rect x="0" y="4" width="416" height="44" fill="#ceead6" fill-opacity="0.7" stroke="#188038" stroke-width="2.5"/>
+    <text x="-18" y="31" font-size="14" fill="#188038" font-weight="700">1</text>
+    <text x="26" y="31" fill="#1d1d1f">#</text>
+    <text x="78" y="31" fill="#188038" font-weight="700">q₀</text>
+    <text x="130" y="31" fill="#1d1d1f">w₁</text>
+    <text x="182" y="31" fill="#1d1d1f">w₂</text>
+    <text x="234" y="31" fill="#1d1d1f">w₃</text>
+    <text x="286" y="31" fill="#5f6368">␣</text>
+    <text x="338" y="31" fill="#5f6368">␣</text>
+    <text x="390" y="31" fill="#1d1d1f">#</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="48" width="416" height="44" fill="#fbfaf7" stroke="#d9d6cf"/>
+    <text x="-18" y="75" font-size="14" fill="#5f6368">2</text>
+    <text x="26" y="75" fill="#1d1d1f">#</text>
+    <text x="78" y="75" fill="#1d1d1f">a</text>
+    <text x="130" y="75" fill="#1a73e8" font-weight="700">q₁</text>
+    <text x="182" y="75" fill="#1d1d1f">w₂</text>
+    <text x="234" y="75" fill="#1d1d1f">w₃</text>
+    <text x="286" y="75" fill="#5f6368">␣</text>
+    <text x="338" y="75" fill="#5f6368">␣</text>
+    <text x="390" y="75" fill="#1d1d1f">#</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="92" width="416" height="44" fill="#fbfaf7" stroke="#d9d6cf"/>
+    <text x="-18" y="119" font-size="14" fill="#5f6368">3</text>
+    <text x="26" y="119" fill="#1d1d1f">#</text>
+    <text x="78" y="119" fill="#d93025" font-weight="700">q₂</text>
+    <text x="130" y="119" fill="#1d1d1f">a</text>
+    <text x="182" y="119" fill="#1d1d1f">c</text>
+    <text x="234" y="119" fill="#1d1d1f">w₃</text>
+    <text x="286" y="119" fill="#5f6368">␣</text>
+    <text x="338" y="119" fill="#5f6368">␣</text>
+    <text x="390" y="119" fill="#1d1d1f">#</text>
+
+    <!-- 2x3 Window Highlight (phi_move) across rows 2-3, cols 2-4 -->
+    <rect x="52" y="48" width="156" height="88" fill="#fad2cf" fill-opacity="0.35" stroke="#d93025" stroke-width="3"/>
+
+    <!-- Row 4 -->
+    <rect x="0" y="136" width="416" height="44" fill="#fbfaf7" stroke="#d9d6cf"/>
+    <text x="-18" y="163" font-size="14" fill="#5f6368">4</text>
+    <text x="26" y="163" fill="#1d1d1f">#</text>
+    <text x="78" y="163" fill="#1d1d1f">a</text>
+    <text x="130" y="163" fill="#7b1fa2" font-weight="700">q₃</text>
+    <text x="182" y="163" fill="#1d1d1f">c</text>
+    <text x="234" y="163" fill="#1d1d1f">w₃</text>
+    <text x="286" y="163" fill="#5f6368">␣</text>
+    <text x="338" y="163" fill="#5f6368">␣</text>
+    <text x="390" y="163" fill="#1d1d1f">#</text>
+
+    <!-- Single cell highlight (phi_cell) at (4,6) -->
+    <rect x="260" y="136" width="52" height="44" fill="#d3e3fd" fill-opacity="0.7" stroke="#1a73e8" stroke-width="3"/>
+    <text x="286" y="163" fill="#1a73e8" font-weight="700">␣</text>
+
+    <!-- Row 5 (ellipsis) -->
+    <rect x="0" y="180" width="416" height="44" fill="#fbfaf7" stroke="#d9d6cf"/>
+    <text x="-18" y="207" font-size="14" fill="#5f6368">⋮</text>
+    <text x="26" y="207" fill="#1d1d1f">#</text>
+    <text x="208" y="207" fill="#5f6368">… intermediate steps …</text>
+    <text x="390" y="207" fill="#1d1d1f">#</text>
+
+    <!-- Row T: phi_accept -->
+    <rect x="0" y="224" width="416" height="44" fill="#fbfaf7" stroke="#d9d6cf"/>
+    <text x="-18" y="251" font-size="14" fill="#b06000" font-weight="700">T</text>
+    <text x="26" y="251" fill="#1d1d1f">#</text>
+    <text x="78" y="251" fill="#1d1d1f">a</text>
+    <text x="130" y="251" fill="#1d1d1f">c</text>
+    <rect x="156" y="224" width="52" height="44" fill="#feefc3" stroke="#b06000" stroke-width="3"/>
+    <text x="182" y="251" fill="#b06000" font-weight="700">qₐ</text>
+    <text x="234" y="251" fill="#1d1d1f">w₃</text>
+    <text x="286" y="251" fill="#5f6368">␣</text>
+    <text x="338" y="251" fill="#5f6368">␣</text>
+    <text x="390" y="251" fill="#1d1d1f">#</text>
+
+    <!-- Vertical gridlines -->
+    <g stroke="#d9d6cf" stroke-width="1">
+      <line x1="52" y1="4" x2="52" y2="268"/>
+      <line x1="104" y1="4" x2="104" y2="268"/>
+      <line x1="156" y1="4" x2="156" y2="268"/>
+      <line x1="208" y1="4" x2="208" y2="268"/>
+      <line x1="260" y1="4" x2="260" y2="268"/>
+      <line x1="312" y1="4" x2="312" y2="268"/>
+      <line x1="364" y1="4" x2="364" y2="268"/>
+    </g>
+  </g>
+
+  <!-- Legend below grid -->
+  <g transform="translate(46, 450)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+    <text x="24" y="13" fill="#1d1d1f">φ<tspan dy="4" font-size="14">cell</tspan><tspan dy="-4">: 1 symbol per cell</tspan></text>
+    <rect x="240" y="0" width="16" height="16" rx="3" fill="#ceead6" stroke="#188038" stroke-width="2"/>
+    <text x="264" y="13" fill="#1d1d1f">φ<tspan dy="4" font-size="14">start</tspan><tspan dy="-4">: Row 1 = #q₀w␣…#</tspan></text>
+    <rect x="0" y="30" width="16" height="16" rx="3" fill="#fad2cf" stroke="#d93025" stroke-width="2"/>
+    <text x="24" y="43" fill="#1d1d1f">φ<tspan dy="4" font-size="14">move</tspan><tspan dy="-4">: every 2×3 window legal</tspan></text>
+    <rect x="240" y="30" width="16" height="16" rx="3" fill="#feefc3" stroke="#b06000" stroke-width="2"/>
+    <text x="264" y="43" fill="#1d1d1f">φ<tspan dy="4" font-size="14">accept</tspan><tspan dy="-4">: some cell holds qₐ</tspan></text>
+  </g>
+  <rect x="46" y="514" width="456" height="34" rx="6" fill="#f3e5f5"/>
+  <text x="274" y="536" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7b1fa2">Size: O(T²) literals × O(log T) bits = O(n²ᵏ log n)</text>
+
+  <!-- RIGHT: Four Subformula Cards -->
+  <rect x="536" y="84" width="396" height="482" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="734" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">Four CNF Clauses &amp; Exact Counts (T = nᵏ)</text>
+
+  <!-- Card 1: phi_cell -->
+  <rect x="554" y="122" width="360" height="114" rx="8" fill="#d3e3fd" fill-opacity="0.35" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="568" y="144" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#1a73e8">1. φ<tspan dy="4" font-size="14">cell</tspan><tspan dy="-4" dx="8">(at least 1 &amp; at most 1)</tspan></text>
+  <text x="568" y="166" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">⋀<tspan dy="4" font-size="14">i,j</tspan><tspan dy="-4" dx="8">[ (⋁<tspan dy="4" font-size="14">s</tspan><tspan dy="-4" dx="8">x<tspan dy="4" font-size="14">i,j,s</tspan><tspan dy="-4">)</tspan></tspan></tspan></text>
+  <text x="568" y="186" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">&#160;&#160;&#160;∧ ⋀<tspan dy="4" font-size="14">s≠t</tspan><tspan dy="-4" dx="8">(¬x<tspan dy="4" font-size="14">i,j,s</tspan><tspan dy="-4" dx="8">∨ ¬x<tspan dy="4" font-size="14">i,j,t</tspan><tspan dy="-4">) ]</tspan></tspan></tspan></text>
+  <text x="568" y="208" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Clauses: T(T+3)·(1 + C(|C|,2)) = O(n²ᵏ)</text>
+  <text x="568" y="226" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1a73e8">Already CNF; no blank or double symbols.</text>
+
+  <!-- Card 2: phi_start -->
+  <rect x="554" y="246" width="360" height="92" rx="8" fill="#ceead6" fill-opacity="0.35" stroke="#188038" stroke-width="1.5"/>
+  <text x="568" y="268" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">2. φ<tspan dy="4" font-size="14">start</tspan><tspan dy="-4" dx="8">(pin initial row)</tspan></text>
+  <text x="568" y="290" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">x<tspan dy="4" font-size="14">1,1,#</tspan><tspan dy="-4" dx="8">∧ x</tspan><tspan dy="4" font-size="14">1,2,q₀</tspan><tspan dy="-4" dx="8">∧ x</tspan><tspan dy="4" font-size="14">1,3,w₁</tspan><tspan dy="-4" dx="8">∧ …</tspan></text>
+  <text x="568" y="310" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">&#160;&#160;∧ x<tspan dy="4" font-size="14">1,T+2,␣</tspan><tspan dy="-4" dx="8">∧ x</tspan><tspan dy="4" font-size="14">1,T+3,#</tspan><tspan dy="-4"></tspan></text>
+  <text x="568" y="330" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Clauses: T + 3 unit clauses = O(nᵏ)</text>
+
+  <!-- Card 3: phi_move -->
+  <rect x="554" y="348" width="360" height="114" rx="8" fill="#fad2cf" fill-opacity="0.35" stroke="#d93025" stroke-width="1.5"/>
+  <text x="568" y="370" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#d93025">3. φ<tspan dy="4" font-size="14">move</tspan><tspan dy="-4" dx="8">(local 2×3 legality)</tspan></text>
+  <text x="568" y="392" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">For every window and every illegal 6-tuple:</text>
+  <text x="568" y="412" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">(¬x₁ ∨ ¬x₂ ∨ ¬x₃ ∨ ¬x₄ ∨ ¬x₅ ∨ ¬x₆)</text>
+  <text x="568" y="434" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">(T−1)(T+1) windows × ≤ |C|⁶ clauses = O(n²ᵏ)</text>
+  <text x="568" y="452" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#d93025">Why 2×3? The center cell sees both neighbors.</text>
+
+  <!-- Card 4: phi_accept -->
+  <rect x="554" y="472" width="360" height="80" rx="8" fill="#feefc3" fill-opacity="0.6" stroke="#b06000" stroke-width="1.5"/>
+  <text x="568" y="494" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000">4. φ<tspan dy="4" font-size="14">accept</tspan><tspan dy="-4" dx="8">(acceptance reached)</tspan></text>
+  <text x="568" y="516" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">⋁<tspan dy="4" font-size="14">i,j</tspan><tspan dy="-4" dx="8">x</tspan><tspan dy="4" font-size="14">i,j,qₐ</tspan><tspan dy="-4" dx="8"> (1≤i≤T, 1≤j≤T+3)</tspan></text>
+  <text x="568" y="538" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Clauses: 1 long OR clause of T(T+3) literals</text>
+
+  <!-- Takeaway -->
+  <rect x="28" y="580" width="904" height="38" rx="8" fill="#feefc3" stroke="#b06000" stroke-width="1.2"/>
+  <text x="480" y="604" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: Global polynomial-time computation reduces to O(n²ᵏ) purely local 2×3 CNF window constraints.</text>
+</svg>

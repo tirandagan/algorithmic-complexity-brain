@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Tennis DFA State Minimization from 20 states to 17 states">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#188038"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d93025"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="952" height="552" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L01 · Why Equivalent States Collapse: The Tennis DFA (20 → 17 States)</text>
+  <text x="480" y="66" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">A minimal DFA forgets score history and remembers only the future winning-suffix behavior (L01 Slides 14-17)</text>
+
+  <!-- Left panel: Before merging (Endgame subgraph of 20-state DFA) -->
+  <rect x="28" y="88" width="440" height="392" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="248" y="114" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">Before Merging (Score-Tracking DFA · 20 states)</text>
+
+  <!-- Equivalence Halos -->
+  <rect x="52" y="136" width="234" height="62" rx="31" fill="#ceead6" fill-opacity="0.45" stroke="#188038" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="52" y="232" width="234" height="62" rx="31" fill="#d3e3fd" fill-opacity="0.55" stroke="#1a73e8" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="52" y="328" width="234" height="62" rx="31" fill="#feefc3" fill-opacity="0.6" stroke="#b06000" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Edges left -->
+  <path d="M 134 167 L 200 245" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="172" y="200" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+  <path d="M 134 359 L 200 280" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="172" y="330" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+  <path d="M 112 239 L 112 197" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="97" y="222" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+  <path d="M 112 287 L 112 329" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="97" y="313" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+
+  <!-- Deuce <-> AD edges -->
+  <path d="M 225 239 Q 214 218 225 196" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="205" y="221" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+  <path d="M 248 196 Q 259 218 248 239" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="261" y="221" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+
+  <path d="M 225 287 Q 214 309 225 331" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="207" y="315" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+  <path d="M 248 331 Q 259 309 248 287" fill="none" stroke="#5f6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="261" y="315" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+
+  <!-- Winning / Losing edges left -->
+  <path d="M 134 150 Q 250 116 358 158" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="255" y="131" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">w</text>
+  <path d="M 268 167 L 354 167" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="312" y="160" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">w</text>
+
+  <path d="M 134 378 Q 250 412 358 370" fill="none" stroke="#d93025" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="255" y="405" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">l</text>
+  <path d="M 268 359 L 354 359" fill="none" stroke="#d93025" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="312" y="352" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">l</text>
+
+  <!-- Nodes left -->
+  <circle cx="112" cy="167" r="24" fill="#ffffff" stroke="#188038" stroke-width="2.2"/>
+  <text x="112" y="172" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">40-30</text>
+  <circle cx="236" cy="167" r="28" fill="#ffffff" stroke="#188038" stroke-width="2.2"/>
+  <text x="236" y="172" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">AD S</text>
+
+  <circle cx="112" cy="263" r="24" fill="#ffffff" stroke="#1a73e8" stroke-width="2.2"/>
+  <text x="112" y="268" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">30-30</text>
+  <circle cx="236" cy="263" r="28" fill="#ffffff" stroke="#1a73e8" stroke-width="2.2"/>
+  <text x="236" y="268" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">deuce</text>
+
+  <circle cx="112" cy="359" r="24" fill="#ffffff" stroke="#b06000" stroke-width="2.2"/>
+  <text x="112" y="364" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">30-40</text>
+  <circle cx="236" cy="359" r="28" fill="#ffffff" stroke="#b06000" stroke-width="2.2"/>
+  <text x="236" y="364" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">AD R</text>
+
+  <!-- Sinks left -->
+  <circle cx="402" cy="167" r="36" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+  <circle cx="402" cy="167" r="30" fill="none" stroke="#188038" stroke-width="2"/>
+  <text x="402" y="172" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Win</text>
+
+  <circle cx="402" cy="359" r="36" fill="#fad2cf" stroke="#d93025" stroke-width="2.2"/>
+  <text x="402" y="364" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Lose</text>
+
+  <text x="248" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Each dashed pair accepts the EXACT same future suffixes x ∈ {w, l}*</text>
+
+  <!-- Middle arrow -->
+  <path d="M 476 263 L 508 263" fill="none" stroke="#7b1fa2" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+
+  <!-- Right panel: After merging (Minimal 17-state DFA) -->
+  <rect x="518" y="88" width="414" height="392" rx="12" fill="#ffffff" stroke="#d9d6cf" stroke-width="1.5"/>
+  <text x="725" y="114" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1d1d1f">After Merging (Minimal DFA · 17 states)</text>
+
+  <!-- Edges right -->
+  <path d="M 624 235 Q 612 214 624 195" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="603" y="219" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+  <path d="M 652 195 Q 664 214 652 235" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="668" y="219" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+
+  <path d="M 624 291 Q 612 311 624 330" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="605" y="316" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">l</text>
+  <path d="M 652 330 Q 664 311 652 291" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="668" y="316" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">w</text>
+
+  <path d="M 676 167 L 792 167" fill="none" stroke="#188038" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  <text x="734" y="159" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">w</text>
+
+  <path d="M 676 359 L 792 359" fill="none" stroke="#d93025" stroke-width="2.4" marker-end="url(#arrRed)"/>
+  <text x="734" y="351" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">l</text>
+
+  <!-- Self loops on sinks right -->
+  <path d="M 862 150 C 906 130, 906 204, 862 184" fill="none" stroke="#188038" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="900" y="172" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">w,l</text>
+  <path d="M 862 342 C 906 322, 906 396, 862 376" fill="none" stroke="#d93025" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="900" y="364" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#d93025">w,l</text>
+
+  <!-- Merged nodes right -->
+  <rect x="572" y="141" width="104" height="52" rx="26" fill="#ceead6" stroke="#188038" stroke-width="2.4"/>
+  <text x="624" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">[+1 pt]</text>
+  <text x="624" y="182" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">40-30/AD S</text>
+
+  <rect x="572" y="237" width="104" height="52" rx="26" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2.4"/>
+  <text x="624" y="260" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">[tied]</text>
+  <text x="624" y="278" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">30-30/deuce</text>
+
+  <rect x="572" y="333" width="104" height="52" rx="26" fill="#feefc3" stroke="#b06000" stroke-width="2.4"/>
+  <text x="624" y="356" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#b06000">[-1 pt]</text>
+  <text x="624" y="374" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">30-40/AD R</text>
+
+  <!-- Sinks right -->
+  <circle cx="834" cy="167" r="36" fill="#ceead6" stroke="#188038" stroke-width="2.2"/>
+  <circle cx="834" cy="167" r="30" fill="none" stroke="#188038" stroke-width="2"/>
+  <text x="834" y="172" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#188038">Win</text>
+
+  <circle cx="834" cy="359" r="36" fill="#fad2cf" stroke="#d93025" stroke-width="2.2"/>
+  <text x="834" y="364" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#d93025">Lose</text>
+
+  <text x="725" y="432" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">12 earlier scores + 3 merged endgame states</text>
+  <text x="725" y="454" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">+ 2 absorbing sinks = 17 minimal states</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="28" y="494" width="904" height="44" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="480" y="521" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#7b1fa2">Takeaway: States merge iff ∀x ∈ Σ*, Δ(p, x) ∈ F ⇔ Δ(q, x) ∈ F - state equivalence (Myhill-Nerode on states)</text>
+</svg>

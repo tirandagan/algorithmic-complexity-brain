@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <rect x="8" y="8" width="944" height="564" rx="16" fill="#fbfaf7" stroke="#d9d6cf" stroke-width="2"/>
+  <text x="480" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d1d1f">L19: Three Tries to Prove TQBF Is PSPACE-Hard</text>
+  <text x="480" y="65" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">How Stockmeyer &amp; Meyer (1973) used a universal quantifier to fold an exponential formula into O(n^(2k)) size</text>
+
+  <!-- Panel 1: 1st Try (Cook-Levin Tableau) -->
+  <rect x="24" y="86" width="290" height="412" rx="12" fill="#ffffff" stroke="#d93025" stroke-width="2"/>
+  <rect x="24" y="86" width="290" height="40" rx="12" fill="#fad2cf"/>
+  <text x="169" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#d93025">1st Try: Cook-Levin Tableau</text>
+
+  <rect x="76" y="148" width="186" height="214" fill="#fbfaf7" stroke="#1d1d1f" stroke-width="1.8"/>
+  <line x1="76" y1="176" x2="262" y2="176" stroke="#5f6368" stroke-width="1.2"/>
+  <line x1="76" y1="204" x2="262" y2="204" stroke="#5f6368" stroke-width="1.2"/>
+  <line x1="76" y1="334" x2="262" y2="334" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="169" y="167" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">q0 w1 ... wn _ _</text>
+  <text x="169" y="195" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">a q7 w2 ...</text>
+  <text x="169" y="274" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#d93025">d^(n^k) rows!</text>
+  <text x="169" y="353" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#188038">... q_accept ...</text>
+  <text x="169" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#5f6368">&lt;---- n^k cols ----&gt;</text>
+
+  <rect x="42" y="384" width="254" height="96" rx="8" fill="#fad2cf" fill-opacity="0.45"/>
+  <text x="169" y="410" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">Size = n^k * d^(n^k)</text>
+  <text x="169" y="434" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">EXPONENTIAL - fails!</text>
+  <text x="169" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Cannot build in poly time</text>
+
+  <!-- Panel 2: 2nd Try (Savitch Pure-Exists Tree) -->
+  <rect x="335" y="86" width="290" height="412" rx="12" fill="#ffffff" stroke="#b06000" stroke-width="2"/>
+  <rect x="335" y="86" width="290" height="40" rx="12" fill="#feefc3"/>
+  <text x="480" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#b06000">2nd Try: Pure-Exists Halving</text>
+
+  <text x="480" y="152" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1d1d1f">E c_mid [ phi(b/2) ^ phi(b/2) ]</text>
+  <!-- Binary tree doubling -->
+  <line x1="480" y1="164" x2="415" y2="210" stroke="#b06000" stroke-width="2.2"/>
+  <line x1="480" y1="164" x2="545" y2="210" stroke="#b06000" stroke-width="2.2"/>
+  <rect x="360" y="210" width="110" height="32" rx="6" fill="#feefc3" stroke="#b06000"/><text x="415" y="231" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">phi(b/2)</text>
+  <rect x="490" y="210" width="110" height="32" rx="6" fill="#feefc3" stroke="#b06000"/><text x="545" y="231" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">phi(b/2)</text>
+
+  <line x1="415" y1="242" x2="380" y2="282" stroke="#b06000" stroke-width="1.8"/>
+  <line x1="415" y1="242" x2="450" y2="282" stroke="#b06000" stroke-width="1.8"/>
+  <line x1="545" y1="242" x2="510" y2="282" stroke="#b06000" stroke-width="1.8"/>
+  <line x1="545" y1="242" x2="580" y2="282" stroke="#b06000" stroke-width="1.8"/>
+  <rect x="348" y="282" width="60" height="28" rx="5" fill="#feefc3" stroke="#b06000"/><text x="378" y="301" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14">b/4</text>
+  <rect x="418" y="282" width="60" height="28" rx="5" fill="#feefc3" stroke="#b06000"/><text x="448" y="301" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14">b/4</text>
+  <rect x="482" y="282" width="60" height="28" rx="5" fill="#feefc3" stroke="#b06000"/><text x="512" y="301" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14">b/4</text>
+  <rect x="552" y="282" width="60" height="28" rx="5" fill="#feefc3" stroke="#b06000"/><text x="582" y="301" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14">b/4</text>
+  <text x="480" y="344" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#b06000">Doubles at each of O(n^k) levels!</text>
+
+  <rect x="353" y="384" width="254" height="96" rx="8" fill="#feefc3" fill-opacity="0.6"/>
+  <text x="480" y="410" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#d93025">S(b) = 2*S(b/2) + O(n^k)</text>
+  <text x="480" y="434" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">STILL EXPONENTIAL: 2^O(n^k)</text>
+  <text x="480" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5f6368">Writing phi twice blows up!</text>
+
+  <!-- Panel 3: 3rd Try (Universal Folding!) -->
+  <rect x="646" y="86" width="290" height="412" rx="12" fill="#ffffff" stroke="#188038" stroke-width="2.5"/>
+  <rect x="646" y="86" width="290" height="40" rx="12" fill="#ceead6"/>
+  <text x="791" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#188038">3rd Try: Universal Folding!</text>
+
+  <rect x="662" y="142" width="258" height="58" rx="8" fill="#ceead6" fill-opacity="0.6" stroke="#188038" stroke-width="1.8"/>
+  <text x="791" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">E c_mid  A (cg, ch) in</text>
+  <text x="791" y="186" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#1d1d1f">{(c1,c_mid),(c_mid,c2)}</text>
+
+  <line x1="791" y1="200" x2="791" y2="226" stroke="#188038" stroke-width="3"/>
+  <rect x="688" y="226" width="206" height="36" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+  <text x="791" y="249" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">ONE copy: phi(cg,ch,b/2)</text>
+
+  <line x1="791" y1="262" x2="791" y2="288" stroke="#188038" stroke-width="3"/>
+  <rect x="688" y="288" width="206" height="36" rx="8" fill="#d3e3fd" stroke="#1a73e8" stroke-width="2"/>
+  <text x="791" y="311" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#1a73e8">ONE copy: phi(..., b/4)</text>
+
+  <line x1="791" y1="324" x2="791" y2="348" stroke="#188038" stroke-width="3" stroke-dasharray="4,4"/>
+  <text x="791" y="368" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">Single spine of O(n^k) levels!</text>
+
+  <rect x="664" y="384" width="254" height="96" rx="8" fill="#ceead6" fill-opacity="0.65"/>
+  <text x="791" y="410" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#188038">S(b) = S(b/2) + O(n^k)</text>
+  <text x="791" y="434" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#188038">Size = O(n^k * n^k) = O(n^(2k))</text>
+  <text x="791" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1d1d1f">POLYNOMIAL - succeeds!</text>
+
+  <!-- Takeaway -->
+  <rect x="24" y="514" width="912" height="44" rx="10" fill="#feefc3" stroke="#b06000" stroke-width="1.5"/>
+  <text x="480" y="542" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1d1d1f">Takeaway: Replacing phi(A) ^ phi(B) with A z in {A,B} [phi(z)] turns exponential doubling into polynomial addition!</text>
+</svg>
