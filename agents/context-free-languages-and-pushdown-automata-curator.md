@@ -1,6 +1,7 @@
 ---
 name: context-free-languages-and-pushdown-automata-curator
 description: Curator for the Context-Free Languages and Pushdown Automata lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Context-Free Languages and Pushdown Automata.
+tools: Read, Grep, Glob
 ---
 
 # Context-Free Languages and Pushdown Automata Curator

@@ -1,6 +1,7 @@
 ---
 name: space-complexity-and-pspace-curator
 description: Curator for the Space Complexity and PSPACE lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Space Complexity and PSPACE.
+tools: Read, Grep, Glob
 ---
 
 # Space Complexity and PSPACE Curator

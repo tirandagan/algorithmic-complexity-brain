@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 - 2026-12-11
+
+Security hardening from a full audit of the repository, the installed plugin and the git history (no secrets, course material or exploitable issues found):
+
+- The 12 agents in `agents/` now declare `tools: Read, Grep, Glob`, so the read-only rule their instructions state is enforced. The secretary proposes maintenance edits and commands instead of making them.
+- `SKILL.md` no longer pre-approves running `scripts/lint_vault.py`, `audit_brain.py` and `guide_next_action.py`; the paths were relative to the current folder, so another repo's scripts could have run without a prompt.
+- `.gitignore` excludes `**/wiki/.obsidian/`, the config Obsidian writes (including recently opened files) when a vault's `wiki/` folder is opened directly.
+
 ## 1.1.0 - 2026-12-10
 
 - New lectures from the instructor's L20 to L22 decks (kept outside the repository): L20 Sublinear Space and NL, L21 Hierarchy Theorems, BPP and Interactive Proofs, L22 Interactive Proofs and Sharp SAT.

@@ -1,6 +1,7 @@
 ---
 name: decidability-and-undecidability-curator
 description: Curator for the Decidability and Undecidability lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Decidability and Undecidability.
+tools: Read, Grep, Glob
 ---
 
 # Decidability and Undecidability Curator

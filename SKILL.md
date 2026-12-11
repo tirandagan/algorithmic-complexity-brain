@@ -7,7 +7,7 @@ description: >
   "import sources", "synthesize plan", "render report", or wants a persistent
   vault-backed operating system for Theory of computation and computational complexity at the PhD core-course level, following Stevens CS 601 Algorithmic Complexity (Fall 2026, instructor Sandeep Bhatt) and Michael Sipser's Introduction to the Theory of Computation (3rd edition): finite automata, nondeterminism, regular expressions and Kleene's theorem, the pumping lemma and DFA minimization; context-free grammars, Chomsky normal form, pushdown automata, the CFG-PDA equivalence and the CFL pumping lemma; Turing machines and their variants, the Church-Turing thesis, recognizable versus decidable languages, diagonalization and the halting problem; undecidability by reduction, mapping reducibility, Rice's theorem, the recursion theorem, the computation-history method, linear bounded automata and the Post Correspondence Problem; time complexity, P, NP, the Cook-Levin theorem and NP-completeness reductions; approximation algorithms for NP-hard optimization problems; and space complexity, Savitch's theorem, PSPACE-completeness, TQBF, formula games and generalized geography; taught through story-driven notes, illustrations, animated infographics, visual concept maps and interactive labs, grounded in Sipser and the original primary-source papers.
 argument-hint: "new | ingest | synthesize | report | visuals | lint | next"
-allowed-tools: Read Grep Glob Bash(python3 scripts/lint_vault.py *) Bash(python3 scripts/audit_brain.py *) Bash(python3 scripts/guide_next_action.py *)
+allowed-tools: Read Grep Glob
 license: Apache-2.0
 ---
 

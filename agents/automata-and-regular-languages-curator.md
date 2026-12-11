@@ -1,6 +1,7 @@
 ---
 name: automata-and-regular-languages-curator
 description: Curator for the Automata and Regular Languages lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Automata and Regular Languages.
+tools: Read, Grep, Glob
 ---
 
 # Automata and Regular Languages Curator

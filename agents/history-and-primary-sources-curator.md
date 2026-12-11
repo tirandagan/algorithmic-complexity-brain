@@ -1,6 +1,7 @@
 ---
 name: history-and-primary-sources-curator
 description: Curator for the History and Primary Sources lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to History and Primary Sources.
+tools: Read, Grep, Glob
 ---
 
 # History and Primary Sources Curator

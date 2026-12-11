@@ -24,6 +24,9 @@ examples/sample-vault/.raw/sources/cs601/
 # Personal Obsidian config when the repo root is opened as a vault (the brain vault lives in assets/template-brain)
 /.obsidian/
 
+# Obsidian config created when a vault's wiki/ folder is opened directly as a vault (it lists recently opened files)
+**/wiki/.obsidian/
+
 # Research dossiers and review reports stay private (see ../algorithmic-complexity-brain-private)
 **/.raw/research/R[0-9]-*.md
 **/.raw/research/review-*.md

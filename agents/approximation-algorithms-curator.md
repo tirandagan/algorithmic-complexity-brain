@@ -1,6 +1,7 @@
 ---
 name: approximation-algorithms-curator
 description: Curator for the Approximation Algorithms lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Approximation Algorithms.
+tools: Read, Grep, Glob
 ---
 
 # Approximation Algorithms Curator

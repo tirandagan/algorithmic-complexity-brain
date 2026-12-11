@@ -1,6 +1,7 @@
 ---
 name: proof-techniques-curator
 description: Curator for the Proof Techniques lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Proof Techniques.
+tools: Read, Grep, Glob
 ---
 
 # Proof Techniques Curator

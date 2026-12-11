@@ -1,6 +1,7 @@
 ---
 name: np-completeness-and-reductions-curator
 description: Curator for the NP-Completeness and Reductions lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to NP-Completeness and Reductions.
+tools: Read, Grep, Glob
 ---
 
 # NP-Completeness and Reductions Curator

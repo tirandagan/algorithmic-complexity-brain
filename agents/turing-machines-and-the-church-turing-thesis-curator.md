@@ -1,6 +1,7 @@
 ---
 name: turing-machines-and-the-church-turing-thesis-curator
 description: Curator for the Turing Machines and the Church-Turing Thesis lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Turing Machines and the Church-Turing Thesis.
+tools: Read, Grep, Glob
 ---
 
 # Turing Machines and the Church-Turing Thesis Curator

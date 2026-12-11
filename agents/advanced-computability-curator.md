@@ -1,6 +1,7 @@
 ---
 name: advanced-computability-curator
 description: Curator for the Advanced Computability lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Advanced Computability.
+tools: Read, Grep, Glob
 ---
 
 # Advanced Computability Curator

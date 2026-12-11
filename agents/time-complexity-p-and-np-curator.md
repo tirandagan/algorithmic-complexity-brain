@@ -1,6 +1,7 @@
 ---
 name: time-complexity-p-and-np-curator
 description: Curator for the Time Complexity, P and NP lane in Algorithmic Complexity Brain. Use when maintaining source coverage, questions, canon folds, and deliverables related to Time Complexity, P and NP.
+tools: Read, Grep, Glob
 ---
 
 # Time Complexity, P and NP Curator
