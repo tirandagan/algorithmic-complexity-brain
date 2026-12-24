@@ -1,5 +1,5 @@
 # Brainstein spec v3
-# Fill this file before running `brainstein new --spec <file> --out <dir>`.
+# Fill this file before running `knows new --spec <file> --out <dir>`.
 spec_version: 3
 slug: "algorithmic-complexity-brain"
 title: "Algorithmic Complexity Brain"
