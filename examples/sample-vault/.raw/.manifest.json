@@ -10,7 +10,7 @@
   "sources": [
     {
       "path": ".raw/sources/sample-source.md",
-      "sha256": "eda6099f6ec6d23ef64c62475fbd2629abfcda113d1b252cd4a175ec1041252b",
+      "sha256": "cc8f4f786aef4174e1dd5494b16bacb3a5e43928e90543fbfb0d5d2cac32b3fb",
       "retrieved": "2026-05-16",
       "source_type": "fixture"
     }

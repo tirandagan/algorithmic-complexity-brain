@@ -27,7 +27,7 @@ Official course material, the textbook author's page, the university's own polic
 
 | Source | URL | Retrieved | Version | Confidence | Notes |
 |---|---|---:|---|---|---|
-| CS 601 Fall 2026 lecture slides L1-L19 | local copy, outside the repository | 2026-12-09 | Fall 2026 | evidence-based | Instructor's material; never committed |
+| CS 601 Fall 2026 lecture slides L1-L22 | local copy, outside the repository | 2026-12-09 | Fall 2026 | evidence-based | Instructor's material; never committed |
 | CS 601 Fall 2026 lecture slides L20-L22 | local copy, outside the repository | 2026-12-10 | Fall 2026 | evidence-based | Added by the operator on 2026-12-10; several slides credited to Sipser's MIT OCW course |
 | CS 601 Fall 2026 problem sets PS1-PS6 | local copy, outside the repository | 2026-12-09 | Fall 2026 | evidence-based | Coached, never solved |
 | Sipser, Introduction to the Theory of Computation, 3rd ed. | https://math.mit.edu/~sipser/book.html | 2026-12-10 | 3rd ed. (2012) | evidence-based | Ledger id `sipser-2012-itoc3` |

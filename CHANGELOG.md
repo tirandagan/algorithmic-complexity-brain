@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2 - 2026-12-26
+
+Coverage and audit fixes after checking the brain against the full CS 601 Fall 2026 course (all 22 lecture decks and 6 problem sets confirmed ingested and covered):
+
+- Coverage statements now say L1 to L22 instead of L1 to L19: the secretary agent, `THIRD_PARTY_NOTICES.md`, the product spec, the source map, the adapter plan and manifest, current requirements and the brain spec.
+- The domain description (skill, plugin, agents, note frontmatter) now lists the Act IV topics: log space, NL-completeness, NL = coNL, the space and time hierarchy theorems, BPP and interactive proofs.
+- Two eval cases (`l21-iso-protocol`, `l22-sumcheck`) require the whole words "isomorphism" and "arithmetization" instead of the stems "isomorph" and "arithmetiz", which the Knows.md whole-word matcher rejected. The Knows.md audit now scores 100 (it was 74).
+- `tests/fixtures/sample-vault.sha256` re-pinned for the updated sample vault.
+
 ## 1.1.1 - 2026-12-11
 
 Security hardening from a full audit of the repository, the installed plugin and the git history (no secrets, course material or exploitable issues found):

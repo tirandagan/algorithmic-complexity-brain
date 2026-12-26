@@ -4,7 +4,7 @@ Status: required before domain-adapted maturity.
 
 ## Raw Input Types
 
-- CS 601 Fall 2026 lecture slides L1 to L19 (PDF) supplied by the operator, indexed by filename and never re-hosted publicly
+- CS 601 Fall 2026 lecture slides L1 to L22 (PDF) supplied by the operator, indexed by filename and never re-hosted publicly
 - CS 601 Fall 2026 problem sets PS1 to PS6 (PDF) supplied by the operator, used to map topics and coach, never solved verbatim
 - The operator's own interactive course app computation-theory-app (TypeScript engines and labs for DFA, NFA, subset construction, minimization, regex, pumping, CFG, CYK, PDA, Turing machines, reductions, PCP and SAT)
 - The operator's own notes, questions and attempted proofs

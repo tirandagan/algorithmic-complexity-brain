@@ -8,7 +8,7 @@ This brain contains original explanations, diagrams, labs and practice problems.
 
 ## Course materials
 
-- Stevens CS 601 Fall 2026 lecture slides (L1 to L19) and problem sets (PS1 to PS6), instructor Sandeep Bhatt. Used locally for study and topic mapping only. They are kept outside this repository, are not part of any release or public site, and are not redistributed. Short attributed quotes in lecture notes are used for commentary.
+- Stevens CS 601 Fall 2026 lecture slides (L1 to L22) and problem sets (PS1 to PS6), instructor Sandeep Bhatt. Used locally for study and topic mapping only. They are kept outside this repository, are not part of any release or public site, and are not redistributed. Short attributed quotes in lecture notes are used for commentary.
 
 ## Research papers and references
 
