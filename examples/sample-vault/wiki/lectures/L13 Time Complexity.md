@@ -4,7 +4,7 @@ title: "L13 Time Complexity"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 13
 sipser: "7.1, 7.2"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Chomsky Normal Form]]"
   - "[[L12 The Computation History Method]]"
   - "[[L14 NP and the Cook-Levin Theorem]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1090/S0002-9947-1965-0170805-7"
   - "https://doi.org/10.4153/CJM-1965-045-4"
@@ -306,6 +307,19 @@ $89 = 1\cdot 55 + 34$, $55 = 1\cdot 34 + 21$, $34 = 1\cdot 21 + 13$, $21 = 1\cdo
 - Forward: [[L15 NP-Complete Problems]] reuses the bits-versus-value lesson for $\mathrm{SUBSET\text{-}SUM}$ and knapsack.
 - Forward: [[L18 Space Complexity]] swaps time for space, where removing nondeterminism costs only a square ([[Savitch's Theorem]]).
 - Real world: parser generators and natural-language parsers descend from CYK; Euclid's algorithm and fast modular arithmetic run inside every RSA and Diffie-Hellman handshake; AKS showed primality is in $\mathbf{P}$, although practical systems still use faster randomized tests.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [04:46](https://www.youtube.com/watch?v=asjAc90L8rE&t=286s) MIT Lecture 12, worst-case running time and big-O: groups inputs by length, takes the maximum step count, and brings in big-O while stating the $n^2$ bound for $\{0^k1^k\}$. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [31:45](https://www.youtube.com/watch?v=asjAc90L8rE&t=1905s) MIT Lecture 12, time complexity classes $\mathrm{TIME}(t(n))$: defines running in time $t(n)$ on a one-tape machine and draws the nested classes, noting every regular language sits in linear time. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [14:54](https://www.youtube.com/watch?v=asjAc90L8rE&t=894s) MIT Lecture 12, the $O(n\log n)$ halving machine: crosses off every other symbol each pass and uses the parity of what remains to catch unequal counts. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [19:58](https://www.youtube.com/watch?v=asjAc90L8rE&t=1198s) MIT Lecture 12, why one tape cannot beat $n\log n$ here: states that anything a one-tape machine decides in $o(n\log n)$ time is regular, without proving it. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [24:15](https://www.youtube.com/watch?v=asjAc90L8rE&t=1455s) MIT Lecture 12, two tapes give $O(n)$, so time depends on the model: copies the 0s to a second tape and matches them in one pass, then contrasts this model dependence with computability. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [46:30](https://www.youtube.com/watch?v=asjAc90L8rE&t=2790s) MIT Lecture 12, Theorem 7.8: multitape to one tape squares the time: reanalyzes the old simulation: each simulated step costs a scan of $O(t(n))$ cells, and there are $t(n)$ steps. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [52:57](https://www.youtube.com/watch?v=asjAc90L8rE&t=3177s) MIT Lecture 12, the class $\mathbf{P}$: defines P as the union of $\mathrm{TIME}(n^k)$ and argues it is the same for every reasonable deterministic model and a rough test for practical solvability. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
+- [58:16](https://www.youtube.com/watch?v=asjAc90L8rE&t=3496s) MIT Lecture 12, $\mathrm{PATH} \in \mathbf{P}$: defines directed s-t reachability and solves it by repeatedly marking nodes reachable from marked ones. ([[Sipser 18404 Lecture 12 - Time Complexity|transcript]])
 
 ## Sources
 

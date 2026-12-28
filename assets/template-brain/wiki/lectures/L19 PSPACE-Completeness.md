@@ -4,7 +4,7 @@ title: "L19 PSPACE-Completeness"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 19
 sipser: "8.3"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Space Complexity]]"
   - "[[L18 Space Complexity]]"
   - "[[L14 NP and the Cook-Levin Theorem]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1145/800125.804029"
   - "https://doi.org/10.1016/S0022-0000(70)80006-X"
@@ -334,6 +335,19 @@ $\phi_1 = \forall x \exists y\,[(x \lor y) \land (\bar x \lor \bar y)]$: Player 
 - **Forward:** [[Complexity Class Zoo]] places PSPACE between NP and EXPTIME; [[P versus NP]] has a sibling here, $\text{NP} \stackrel{?}{=} \text{PSPACE}$, still open.
 - **Forward (beyond CS 601):** bounded quantifier alternation defines the polynomial hierarchy; alternating machines give $\text{APTIME} = \text{PSPACE}$ ([Chandra, Kozen and Stockmeyer 1981](https://doi.org/10.1145/322234.322243)); interactive proofs give $\text{IP} = \text{PSPACE}$ ([Shamir 1992](https://doi.org/10.1145/146585.146609)).
 - **Real world:** board games. Go is PSPACE-hard through planar geography ([Lichtenstein and Sipser 1980](https://doi.org/10.1145/322186.322201)) and $n \times n$ chess is EXPTIME-complete ([Fraenkel and Lichtenstein 1981](https://doi.org/10.1016/0097-3165(81)90016-9)). QBF solvers, which decide TQBF instances in practice, are used for hardware verification and controller synthesis, where "a controller exists for every environment input" is an $\exists\forall$ sentence.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [38:10](https://www.youtube.com/watch?v=aVv9WXwW95w&t=2290s) MIT Lecture 18, PSPACE-completeness (Definition 8.8): defines it on the NP-completeness pattern, shows a complete problem in P would pull all of PSPACE into P, and explains why polynomial-space reductions would make the notion useless. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [48:57](https://www.youtube.com/watch?v=cT_qwkTigv4&t=2937s) MIT Lecture 17, TQBF is in PSPACE: strips the leading quantifier, evaluates the rest with the variable set to true and then to false in the same space, and combines the answers. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [50:08](https://www.youtube.com/watch?v=aVv9WXwW95w&t=3008s) MIT Lecture 18, the reduction to TQBF and the first try (Theorem 8.9): sets up the map from $w$ to a formula and shows why copying the Cook-Levin tableau fails, since that tableau is exponentially tall. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [58:05](https://www.youtube.com/watch?v=aVv9WXwW95w&t=3485s) MIT Lecture 18, the second try: builds the reachability formula recursively through a middle configuration, then shows that two copies per level make it exponentially long. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [1:11:20](https://www.youtube.com/watch?v=aVv9WXwW95w&t=4280s) MIT Lecture 18, the third try, the abbreviation trick: folds the two recursive copies into one under a universal quantifier, so each level adds only polynomial size. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [16:31](https://www.youtube.com/watch?v=4dFPVJrNLDs&t=991s) MIT Lecture 19, the formula game (Theorem 8.11): lets the $\exists$ and $\forall$ players set variables in quantifier order, shows the $\exists$ player has a forced win exactly when the formula is true, and pads with dummy variables to force alternation. ([[Sipser 18404 Lecture 19 - Games Generalized Geography|transcript]])
+- [06:26](https://www.youtube.com/watch?v=4dFPVJrNLDs&t=386s) MIT Lecture 19, Generalized Geography: turns the place-name game into a game on any directed graph with a start node and polls a small example where Player II has the forced win. ([[Sipser 18404 Lecture 19 - Games Generalized Geography|transcript]])
+- [41:26](https://www.youtube.com/watch?v=4dFPVJrNLDs&t=2486s) MIT Lecture 19, $\mathrm{TQBF} \le_p \mathrm{GG}$ (Theorem 8.14): builds one diamond per variable plus the clause endgame and plays out how a false claim by either player leaves that player stuck. ([[Sipser 18404 Lecture 19 - Games Generalized Geography|transcript]])
 
 ## Sources
 

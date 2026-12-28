@@ -4,7 +4,7 @@ title: "L02 Regular Operations and NFAs"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 2
 sipser: "1.1 (Definition 1.23, Theorems 1.25-1.26), 1.2 (Theorems 1.45, 1.47, 1.49)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L01 Introduction and Deterministic Finite Automata]]"
   - "[[L03 NFA to DFA and Regular Expressions]]"
   - "[[Subset Construction]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1147/rd.32.0114"
   - "https://amturing.acm.org/award_winners/scott_1193622.cfm"
@@ -274,6 +275,19 @@ On `0100` the last two steps give $\{q_1, p_0\}$ twice; no clone reaches $p_1$ a
 - Forward: [[L06 CFL Pumping Lemma and Pushdown Automata]] keeps the same clone semantics for pushdown automata, where nondeterminism finally adds power.
 - Forward: [[L14 NP and the Cook-Levin Theorem]] turns "guess the split, then verify" into the definition of NP; whether that guessing helps for polynomial time is the open [[P versus NP]] question.
 - Real world: RE2 (Google), Go's `regexp` and Rust's `regex` crate simulate the clone set directly (Thompson's method), which guarantees time linear in the text and avoids catastrophic backtracking ([Cox 2007](https://swtch.com/~rsc/regexp/regexp1.html)).
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [33:47](https://www.youtube.com/watch?v=9syvZr-9xwk&t=2027s) MIT Lecture 1, the regular operations: introduces union, concatenation and star as operations on languages, works them on small word languages, and stresses that star always contains the empty string. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [45:33](https://www.youtube.com/watch?v=9syvZr-9xwk&t=2733s) MIT Lecture 1, closure under union by the product construction: builds a machine on pairs of states that runs both DFAs at once, and notes that requiring both coordinates to accept would give intersection instead. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [56:06](https://www.youtube.com/watch?v=9syvZr-9xwk&t=3366s) MIT Lecture 1, why a direct DFA for concatenation stalls: tries simulating the first machine and then switching to the second, and shows the switch point cannot be known before the rest of the input arrives. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [06:30](https://www.youtube.com/watch?v=oNsscmUwjMU&t=390s) MIT Lecture 2, nondeterminism and the NFA: introduces NFAs by example, showing several moves or none on a symbol, empty-string arrows, and the rule that one accepting path overrules every rejecting one. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [16:37](https://www.youtube.com/watch?v=oNsscmUwjMU&t=997s) MIT Lecture 2, when every clone dies: finishes the N1 example on abb, where all branches die, so that input and every extension of it are rejected. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [24:00](https://www.youtube.com/watch?v=oNsscmUwjMU&t=1440s) MIT Lecture 2, three ways to picture nondeterminism: compares the parallel view (the machine copies itself at each choice), the tree-of-possibilities view, and the view of a machine that always guesses right. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [40:44](https://www.youtube.com/watch?v=oNsscmUwjMU&t=2444s) MIT Lecture 2, NFA concatenation: adds empty-string arrows from the first machine's accept states to the second machine's start state, so the NFA guesses where the split falls. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [44:26](https://www.youtube.com/watch?v=oNsscmUwjMU&t=2666s) MIT Lecture 2, NFA star and the start-state trap: adds loop-back arrows from accept states to the start, then explains why making the old start state accepting is wrong and adds a fresh accepting start state instead. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
 
 ## Sources
 

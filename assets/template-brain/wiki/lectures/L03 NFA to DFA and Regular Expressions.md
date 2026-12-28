@@ -4,7 +4,7 @@ title: "L03 NFA to DFA and Regular Expressions"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 3
 sipser: "1.2 (Definition 1.37, Theorem 1.39, Corollary 1.40), 1.3 (Definition 1.52, Theorem 1.54, Lemma 1.55)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L02 Regular Operations and NFAs]]"
   - "[[L04 GNFAs and the Pumping Lemma]]"
   - "[[Myhill-Nerode and DFA Minimization]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1147/rd.32.0114"
   - "https://www.rand.org/pubs/research_memoranda/RM704.html"
@@ -289,6 +290,18 @@ Five states. Sanity check on `0110` (third-last is 1): $\{A\} \to \{A\} \to \{A,
 - Forward: [[L05 Context-Free Grammars]] generalizes regular expressions to grammars; every regular language is context-free.
 - Forward: [[L19 PSPACE-Completeness]]: because determinizing can blow up, deciding whether an NFA accepts every string ($ALL_{\mathrm{NFA}}$) or whether two regular expressions are equivalent is PSPACE-complete (Stockmeyer and Meyer 1973), see [[PSPACE-Completeness and TQBF]].
 - Real world: lexer generators (`lex`, `flex`) run exactly regex to NFA to DFA to minimal DFA; engines such as RE2 avoid the $2^k$ blow-up of patterns like `.*a.{20}` by simulating the NFA or caching only the subset states actually visited ([Cox 2007](https://swtch.com/~rsc/regexp/regexp1.html)).
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [20:51](https://www.youtube.com/watch?v=oNsscmUwjMU&t=1251s) MIT Lecture 2, formal definition of an NFA: gives the 5-tuple, whose transition function reads a symbol or the empty string and returns a set of states from the power set. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [27:11](https://www.youtube.com/watch?v=oNsscmUwjMU&t=1631s) MIT Lecture 2, every NFA has an equivalent DFA: states the theorem and says he will leave out empty-string arrows, so the epsilon-closure step of this note is not shown in the video. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [28:42](https://www.youtube.com/watch?v=oNsscmUwjMU&t=1722s) MIT Lecture 2, the subset construction: has the DFA track the set of states the NFA could be in, with one DFA state per subset, the start subset as start state, and accept states for subsets that contain an NFA accept state. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [33:28](https://www.youtube.com/watch?v=oNsscmUwjMU&t=2008s) MIT Lecture 2, size of the subset DFA: asks how many states the construction produces and explains the count of 2^n subsets. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [52:21](https://www.youtube.com/watch?v=oNsscmUwjMU&t=3141s) MIT Lecture 2, regular expression to NFA (Kleene, part I): states the theorem and splits regular expressions into atomic and composite cases for the conversion. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [54:17](https://www.youtube.com/watch?v=oNsscmUwjMU&t=3257s) MIT Lecture 2, the three base cases: builds the small NFAs for a single symbol, the empty string and the empty language, which show why ε and ∅ behave differently. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
+- [57:07](https://www.youtube.com/watch?v=oNsscmUwjMU&t=3427s) MIT Lecture 2, worked conversion: converts (a ∪ ab)* step by step, using the concatenation, union and star constructions from earlier in the lecture. ([[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite|transcript]])
 
 ## Sources
 

@@ -4,7 +4,7 @@ title: "L01 Introduction and Deterministic Finite Automata"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 1
 sipser: "0.2, 1.1"
 tags:
@@ -18,6 +18,7 @@ related:
   - "[[Myhill-Nerode and DFA Minimization]]"
   - "[[L02 Regular Operations and NFAs]]"
   - "[[Course Map]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1007/BF02478259"
   - "https://www.rand.org/pubs/research_memoranda/RM704.html"
@@ -255,6 +256,19 @@ flowchart LR
 - Forward: [[Myhill-Nerode and DFA Minimization]] is the full theory behind the tennis merges and PS2.
 - Later: [[L09 Church-Turing Thesis and Decidability]] uses DFAs for the first decidable languages $A_{\mathrm{DFA}}$, $E_{\mathrm{DFA}}$, $EQ_{\mathrm{DFA}}$.
 - Real world: compiler lexers (flex, re2c) and multi-pattern scanners (Aho-Corasick, used in intrusion detection and antivirus signature matching) run minimized DFAs at a few CPU cycles per byte.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [24:01](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1441s) MIT Lecture 1, strings and languages: defines a string as a finite sequence of alphabet symbols and a language as a set of strings, then separates the empty string from the empty language. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [19:55](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1195s) MIT Lecture 1, the finite automaton as a 5-tuple: walks through states, alphabet, transition function, start state and accept states, and notes there is exactly one start state but any number of accept states, even none. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [25:54](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1554s) MIT Lecture 1, formal acceptance: writes acceptance as a sequence of states that begins at the start state, follows the transition function one symbol at a time, and ends in an accept state. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [28:20](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1700s) MIT Lecture 1, recognized language and regular languages: explains that every machine recognizes exactly one language (the empty language if it accepts nothing) and calls a language regular when some finite automaton recognizes it. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [31:59](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1919s) MIT Lecture 1, designing a DFA by deciding what to remember: uses the even-number-of-1s language to show that each state stands for one fact the machine must keep track of while reading. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [10:50](https://www.youtube.com/watch?v=9syvZr-9xwk&t=650s) MIT Lecture 1, worked example, running a state diagram: introduces his lecture M1 (strings containing 11, not the book's M1), names its parts, points out that every state has an arrow for each symbol, and follows 01101 to acceptance. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [22:18](https://www.youtube.com/watch?v=9syvZr-9xwk&t=1338s) MIT Lecture 1, worked example, M1 as a 5-tuple: turns the same diagram into its five components and writes the transition function as a table. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
+- [45:33](https://www.youtube.com/watch?v=9syvZr-9xwk&t=2733s) MIT Lecture 1, the product construction behind Practice problem 3: proves closure under union by running both machines in parallel, with one state for each pair of their states. ([[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions|transcript]])
 
 ## Sources
 

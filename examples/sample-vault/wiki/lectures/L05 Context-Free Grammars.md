@@ -4,7 +4,7 @@ title: "L05 Context-Free Grammars"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 5
 sipser: "2.1, 7.2 (Theorem 7.16, CYK)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L06 CFL Pumping Lemma and Pushdown Automata]]"
   - "[[L07 PDA and CFG Equivalence]]"
   - "[[Course Map]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://mathshistory.st-andrews.ac.uk/Biographies/Panini/"
   - "https://doi.org/10.1109/TIT.1956.1056813"
@@ -318,6 +319,19 @@ They differ at step 2, so the trees differ. The language is not inherently ambig
 - **Forward:** [[L07 PDA and CFG Equivalence]] uses CNF directly: the instructor's CFG-to-PDA construction (slide 44) assumes a CNF grammar.
 - **Later:** [[L09 Church-Turing Thesis and Decidability]] decides $A_{\text{CFG}}$ by checking all derivations of $2n - 1$ steps; [[L12 The Computation History Method]] shows $\text{ALL}_{\text{CFG}}$ is undecidable; [[L13 Time Complexity]] uses CYK to put every CFL in P.
 - **Real world:** every compiler front end (Yacc/Bison, ANTLR, hand-written recursive descent) starts from a BNF grammar engineered to be unambiguous by precedence stratification; probabilistic CYK is still the exact inference algorithm for constituency parsing in computational linguistics.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [1:00:25](https://www.youtube.com/watch?v=KAySmSEGc9U&t=3625s) MIT Lecture 3, what a context-free grammar is: introduces rules, variables, terminals and the start variable, and explains why the empty string is not a terminal. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [07:46](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=466s) MIT Lecture 4, formal definition, yields and derives: gives the 4-tuple, then defines one-step yields, multi-step derives, derivations, and the language of a grammar. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [12:07](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=727s) MIT Lecture 4, which rule sets count as CFGs: resolves a check-in, ruling out a rule with context on its left side, while a grammar that can never finish a derivation is still legal and has the empty language. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [1:04:22](https://www.youtube.com/watch?v=KAySmSEGc9U&t=3862s) MIT Lecture 3, derivations and parse trees: derives 0011 in G1 while drawing the parse tree beside the intermediate strings, and identifies the language as {0^k 1^k}, context-free but not regular. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [23:06](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=1386s) MIT Lecture 4, ambiguity: shows a second arithmetic grammar with the same language in which a+a×a has two parse trees, and defines ambiguous strings and grammars. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [1:03:44](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3824s) MIT Lecture 4, every regular language is context-free: answers a check-in by viewing a DFA as a pushdown automaton that never uses its stack, a different route from this note's DFA-to-grammar construction. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [14:31](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=871s) MIT Lecture 4, grammar layers that encode precedence: derives a+a×a in the E, T, F grammar and shows the parse tree puts × below +, which is how the layered grammar fixes precedence. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [13:58](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=838s) MIT Lecture 4, whether a string derives itself: answers a student question with yes, because derives allows zero steps. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
 
 ## Sources
 

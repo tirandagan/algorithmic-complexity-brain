@@ -4,7 +4,7 @@ title: "L21 Hierarchy Theorems, BPP and Interactive Proofs"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 21
 sipser: "9.1, 10.2, 10.4"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Immerman-Szelepcsenyi Theorem]]"
   - "[[L20 Sublinear Space and NL]]"
   - "[[L22 Interactive Proofs and Sharp SAT]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1137/0217058"
   - "https://doi.org/10.1007/BF00299636"
@@ -398,6 +399,19 @@ Take $\epsilon = 1/3$ and odd $k$ (no ties). $M_2$ errs iff at least $\lceil k/2
 - **Forward:** [[L22 Interactive Proofs and Sharp SAT]] proves $\mathrm{coNP} \subseteq \mathrm{IP}$ with [[Arithmetization and Sum-Check]] and the [[Schwartz-Zippel Lemma]]; [[Hardness of Approximation]] rests on PCPs, the non-interactive descendants of IP.
 - **Forward:** [[Complexity Class Zoo]] places BPP, RP, IP and EXPSPACE; [[P versus NP]] remains open beside $\mathrm{P} \stackrel{?}{=} \mathrm{BPP}$.
 - **Real world:** randomized primality testing (Miller-Rabin) still generates RSA keys because it is faster than the deterministic AKS test; interactive and zero-knowledge proofs, compiled into non-interactive form, are deployed in privacy-preserving cryptocurrencies and in "proofs of computation" for outsourced work.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [14:11](https://www.youtube.com/watch?v=vqFRAWeEcUs&t=851s) MIT Lecture 21, inductive counting for NL = coNL: explains why a branch that knows exactly how many nodes are reachable can find them all and so certify that $t$ is not among them, before writing out the algorithm. ([[Sipser 18404 Lecture 21 - Hierarchy Theorems|transcript]])
+- [45:24](https://www.youtube.com/watch?v=vqFRAWeEcUs&t=2724s) MIT Lecture 21, the space hierarchy theorem: states that every space constructible bound has a language needing exactly that much space, then outlines the diagonalizing machine $D$ that does the opposite of each small-space machine. ([[Sipser 18404 Lecture 21 - Hierarchy Theorems|transcript]])
+- [58:58](https://www.youtube.com/watch?v=vqFRAWeEcUs&t=3538s) MIT Lecture 21, why $D$ reads its input as $\langle M\rangle$ followed by trailing zeros: a machine inside $o(f(n))$ space may carry a huge constant, so $D$ meets each machine on infinitely many padded inputs until the simulation fits (Self-check 1). ([[Sipser 18404 Lecture 21 - Hierarchy Theorems|transcript]])
+- [1:09:07](https://www.youtube.com/watch?v=vqFRAWeEcUs&t=4147s) MIT Lecture 21, the time hierarchy theorem and its log gap: reruns the diagonal argument with $f(n)$ as a clock and traces the extra log factor to carrying $M$'s description and the counter along with the single tape head (Self-check 3). ([[Sipser 18404 Lecture 21 - Hierarchy Theorems|transcript]])
+- [12:41](https://www.youtube.com/watch?v=N32bnUliSzo&t=761s) MIT Lecture 22, EXPTIME- and EXPSPACE-complete problems are provably intractable: defines completeness for the exponential classes and argues that a complete problem inherits the separation the hierarchy theorems give, so it lies outside P. ([[Sipser 18404 Lecture 22 - Provably Intractable Problems Oracles|transcript]])
+- [11:30](https://www.youtube.com/watch?v=Vp_AzDGQyrA&t=690s) MIT Lecture 23, the class BPP: defines it through polynomial-time probabilistic machines that may err with probability at most 1/3 on every input, in either direction. ([[Sipser 18404 Lecture 23 - Probabilistic Computation BPP|transcript]])
+- [12:57](https://www.youtube.com/watch?v=Vp_AzDGQyrA&t=777s) MIT Lecture 23, the amplification lemma: explains why the constant 1/3 is arbitrary, why error 1/2 is worthless (a coin flip achieves it), and how repeated runs with a majority vote drive the error down (Self-check 4). ([[Sipser 18404 Lecture 23 - Probabilistic Computation BPP|transcript]])
+- [10:40](https://www.youtube.com/watch?v=TSI3LR5WZmo&t=640s) MIT Lecture 25, interactive proofs through graph non-isomorphism: casts the verifier as a probabilistic polynomial-time professor and the prover as all-powerful students, then shows how secretly relabeled graphs let the students prove two graphs differ. ([[Sipser 18404 Lecture 25 - Interactive Proof Systems IP|transcript]])
 
 ## Sources
 

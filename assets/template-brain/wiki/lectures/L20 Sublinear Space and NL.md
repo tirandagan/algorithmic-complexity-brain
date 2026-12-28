@@ -4,7 +4,7 @@ title: "L20 Sublinear Space and NL"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 20
 sipser: "8.4, 8.5, 8.6"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Space Complexity]]"
   - "[[L18 Space Complexity]]"
   - "[[L21 Hierarchy Theorems, BPP and Interactive Proofs]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1109/FOCS.1965.11"
   - "https://doi.org/10.1016/S0019-9958(64)90120-2"
@@ -378,6 +379,19 @@ Same graph, but the guesser hides $b$ whenever it enumerates $R_1$. For $v = a, 
 - **Forward:** [[L21 Hierarchy Theorems, BPP and Interactive Proofs]] proves the space hierarchy behind $\mathrm{NL} \subsetneq \mathrm{PSPACE}$, recaps inductive counting, and introduces randomized computation ([[Probabilistic Computation and BPP]]), the setting of the random-walk algorithm for undirected reachability.
 - **Sideways:** [[Log Space and NL]] and [[Immerman-Szelepcsenyi Theorem]] collect the definitions and proof templates; [[Complexity Class Zoo]] places $\mathrm{L}$ and $\mathrm{NL}$ at the bottom of the zoo.
 - **Real world:** log space models computing with tiny working memory over a huge read-only input, such as a query over data that cannot be copied into memory. Reingold's algorithm is built on expander graphs and the zig-zag product, ideas also used in derandomization and coding theory, and 2-SAT, whose complement is the textbook $\mathrm{NL}$-complete satisfiability problem, is solved in linear time by implication-graph algorithms in practice.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [57:42](https://www.youtube.com/watch?v=4dFPVJrNLDs&t=3462s) MIT Lecture 19, the two-tape model, L and NL, and first examples: moves the input to a read-only tape so only work cells count, then decides $ww^{\mathcal R}$ with pointers and `PATH` by guessing one node at a time under a step counter. ([[Sipser 18404 Lecture 19 - Games Generalized Geography|transcript]])
+- [13:47](https://www.youtube.com/watch?v=q3xvno_KgRY&t=827s) MIT Lecture 20, $\mathrm{NL} \subseteq \mathrm{P}$ (Corollary 8.26): builds the configuration graph of a log-space machine on $w$, notes it has polynomially many nodes, and decides acceptance by reachability in polynomial time. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [21:47](https://www.youtube.com/watch?v=q3xvno_KgRY&t=1307s) MIT Lecture 20, NL-completeness and log-space reductions: explains why polynomial-time reductions would make every language in NL complete, then defines the log-space transducer with its write-only output tape. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [28:05](https://www.youtube.com/watch?v=q3xvno_KgRY&t=1685s) MIT Lecture 20, L is closed under $\le_L$ (Theorem 8.23): shows why writing $f(w)$ down breaks the space bound and recomputes each needed output symbol by rerunning the transducer. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [41:45](https://www.youtube.com/watch?v=q3xvno_KgRY&t=2505s) MIT Lecture 20, `PATH` is NL-complete (Theorem 8.25): maps $w$ to the configuration graph of the NL machine and answers students on why the transducer only ever holds two configurations. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [57:37](https://www.youtube.com/watch?v=q3xvno_KgRY&t=3457s) MIT Lecture 20, NL = coNL, the plan (Theorem 8.27): reduces the theorem to putting $\overline{\mathrm{PATH}}$ in NL and warns that a nondeterministic machine cannot simply flip its answer. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [1:10:13](https://www.youtube.com/watch?v=q3xvno_KgRY&t=4213s) MIT Lecture 20, the count certifies NO: given the number of nodes reachable from $s$, a branch re-finds that many reachable nodes by guessed paths and answers no when $t$ is not among them. ([[Sipser 18404 Lecture 20 - L and NL NL equals coNL|transcript]])
+- [33:13](https://www.youtube.com/watch?v=vqFRAWeEcUs&t=1993s) MIT Lecture 21, computing the counts layer by layer: obtains $c_{d+1}$ from $c_d$ by reusing the certify-by-count test one distance level at a time. ([[Sipser 18404 Lecture 21 - Hierarchy Theorems|transcript]])
 
 ## Sources
 

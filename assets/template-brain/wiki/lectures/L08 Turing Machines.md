@@ -4,7 +4,7 @@ title: "L08 Turing Machines"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 8
 sipser: "3.1, 3.2, 3.3 (plus a preview of 7.4)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Decidable and Recognizable Languages]]"
   - "[[L07 PDA and CFG Equivalence]]"
   - "[[L09 Church-Turing Thesis and Decidability]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1112/plms/s2-42.1.230"
   - "https://doi.org/10.1112/plms/s2-43.6.544"
@@ -309,6 +310,19 @@ If $\delta$ says "tape 2: write $c$, move R", then $\dot a$ becomes $c$ and the 
 - **Forward:** [[L12 The Computation History Method]] and [[L14 NP and the Cook-Levin Theorem]] turn the $2\times 3$ window idea into computation histories and the Cook-Levin tableau.
 - **Forward:** [[L13 Time Complexity]] reuses the $O(t^2)$ multitape bound to show that the class P does not depend on the number of tapes.
 - **Real world:** systems that must always terminate are deliberately *not* Turing-complete: eBPF programs in the Linux kernel are checked by a verifier that bounds their execution, and Bitcoin Script has no loops, precisely so that termination can be guaranteed before running them.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [47:41](https://www.youtube.com/watch?v=IycOPFmEQk8&t=2861s) MIT Lecture 5, the Turing machine model: introduces the read/write head that moves both ways on an unbounded tape, with accept and reject taking effect immediately. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [52:10](https://www.youtube.com/watch?v=IycOPFmEQk8&t=3130s) MIT Lecture 5, a first TM: crossing off $a$s, $b$s and $c$s: runs a multi-pass machine for $\{a^kb^kc^k\}$ and polls on how crossing off fits the model (extra tape symbols). ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [1:00:24](https://www.youtube.com/watch?v=IycOPFmEQk8&t=3624s) MIT Lecture 5, the 7-tuple (Definition 3.3): defines the input and tape alphabets, why the blank is not an input symbol, and the transition function. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [1:02:44](https://www.youtube.com/watch?v=IycOPFmEQk8&t=3764s) MIT Lecture 5, three outcomes: accept, reject, loop: explains that looping just means never halting and that rejecting by looping still counts as not accepting. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [1:07:28](https://www.youtube.com/watch?v=IycOPFmEQk8&t=4048s) MIT Lecture 5, deciders versus recognizers (Definitions 3.5, 3.6): defines a decider as a machine that halts on every input and draws decidable inside recognizable. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [07:22](https://www.youtube.com/watch?v=TTArY7ojshU&t=442s) MIT Lecture 6, multitape TMs (Theorem 3.13): defines $k$-tape machines and states that one tape recognizes the same languages. ([[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis|transcript]])
+- [18:27](https://www.youtube.com/watch?v=TTArY7ojshU&t=1107s) MIT Lecture 6, when a simulated tape outgrows its block: shows the single-tape simulator shifting the rest of its tape to make room, the step that costs the extra time. ([[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis|transcript]])
+- [20:11](https://www.youtube.com/watch?v=TTArY7ojshU&t=1211s) MIT Lecture 6, nondeterministic TMs (Theorem 3.16): contrasts with NFAs and PDAs, then searches the computation tree, storing each live branch in its own block (the book uses an address tape). ([[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis|transcript]])
 
 ## Sources
 

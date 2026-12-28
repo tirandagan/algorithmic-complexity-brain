@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 - 2026-12-28
+
+Timestamped "Watch Sipser explain this" links in every lecture note:
+
+- L01 to L22 each gain a `## Watch Sipser explain this` section before `## Sources`: 161 links in all, each opening Michael Sipser's MIT 18.404 Fall 2020 video at the second he starts teaching one of the note's ideas, with a label written in the note's own words and a link to the lecture's transcript source note.
+- Ideas Sipser does not teach in the recorded lectures get no link. L16 links only its NP-completeness half, and L17 says no recorded lecture covers approximation algorithms.
+- Each note's frontmatter now relates to `Sipser 18404 Lecture Transcripts` and is dated 2026-12-28.
+- `tests/fixtures/sample-vault.sha256` re-pinned for the rebuilt sample vault.
+
 ## 1.2.0 - 2026-12-28
 
 Michael Sipser's MIT 18.404J Fall 2020 lecture transcripts, ingested with his personal permission:

@@ -4,7 +4,7 @@ title: "L17 Approximation Algorithms II"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 17
 sipser: "10.1"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Approximation Algorithms]]"
   - "[[L16 NP-Completeness and Approximation I]]"
   - "[[L18 Space Complexity]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.6028/JRES.069B.013"
   - "https://doi.org/10.1007/s43069-021-00101-z"
@@ -303,6 +304,10 @@ flowchart LR
 - **Forward:** [[Hardness of Approximation]] explains why $\tfrac78$ and $\ln n$ are thresholds and what the PCP Theorem says.
 - **Forward:** [[L18 Space Complexity]] returns to exact classes above NP; approximation is the practical answer for NP, PSPACE-hardness the next level of impossibility.
 - **Real world:** Christofides-style tours seed exact and heuristic TSP solvers (Concorde, LKH) used in vehicle routing, circuit-board drilling and genome assembly; randomized rounding and greedy Set Cover drive sensor placement, test-suite minimization and ad allocation.
+
+## Watch Sipser explain this
+
+None of Michael Sipser's recorded MIT 18.404 Fall 2020 lectures teaches approximation algorithms, so this lecture has no video moments to link; the lectures that do exist are listed in [[Sipser 18404 Lecture Transcripts]].
 
 ## Sources
 

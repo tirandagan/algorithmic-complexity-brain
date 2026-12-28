@@ -4,7 +4,7 @@ title: "L12 The Computation History Method"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 12
 sipser: "5.1, 5.2, 3.1"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Mapping Reducibility]]"
   - "[[L11 The Recursion Theorem]]"
   - "[[L14 NP and the Cook-Levin Theorem]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1090/S0002-9904-1946-08555-9"
   - "https://doi.org/10.1147/rd.32.0114"
@@ -330,6 +331,19 @@ $$P = \left\{\left[\frac{\star t_1}{\star b_1\star}\right]\right\} \cup \left\{\
 - **Forward:** [[L14 NP and the Cook-Levin Theorem]] lays a polynomial-length history out as a tableau and checks the same 3-cell windows with Boolean clauses.
 - **Forward:** [[L18 Space Complexity]] identifies LBAs with linear space and turns configuration counting into the configuration graph of Savitch's theorem; [[L19 PSPACE-Completeness]] encodes reachability between configurations in a quantified formula.
 - **Real world:** because $\text{AMBIG}_{\text{CFG}}$ and $\text{EQ}_{\text{CFG}}$ are undecidable, parser generators (Yacc/Bison, ANTLR) restrict grammars to LR($k$) or LL($k$) classes they can check. Equivalence of *deterministic* PDAs is decidable, a hard theorem of [Sénizergues (ICALP 1997)](https://doi.org/10.1007/3-540-63165-8_221).
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [17:45](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=1065s) MIT Lecture 10, configurations and accepting computation histories: defines a configuration as a snapshot of state, head and tape, fixes the string format with the state left of the head, then chains configurations with # into a history. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [28:23](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=1703s) MIT Lecture 10, linear bounded automata and why $A_{\text{LBA}}$ is decidable: defines a TM confined to its input cells, then counts states times head positions times tape contents to bound how long a non-looping run can last. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [34:51](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=2091s) MIT Lecture 10, $E_{\text{LBA}}$ is undecidable: builds the LBA that accepts only accepting histories of M on w and explains it is handed to the emptiness decider, never run. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [1:08:32](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=4112s) MIT Lecture 10, $\text{ALL}_{\text{CFG}}$ is undecidable: switches to a PDA that accepts every string failing to be an accepting history and tests whether it accepts everything. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [1:14:49](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=4489s) MIT Lecture 10, why every other configuration is written reversed: shows the stack pops a configuration backwards and fixes this by reversing the even-numbered blocks. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [1:18:13](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=4693s) MIT Lecture 10, why the PDA accepts the junk rather than the histories: answers a student by noting that a bad string fails in one guessable place, while a good one must be checked everywhere. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [06:52](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=412s) MIT Lecture 10, the Post Correspondence Problem: defines dominoes and matches, then builds a match for a four-domino example step by step. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
+- [54:25](https://www.youtube.com/watch?v=MGqoLm2aAgc&t=3265s) MIT Lecture 10, building the dominoes $P_{M,w}$: starts from the opening domino for w = 223, adds transition, copy and # dominoes, then the Pac-Man and closing dominoes. ([[Sipser 18404 Lecture 10 - Computation History Method|transcript]])
 
 ## Sources
 

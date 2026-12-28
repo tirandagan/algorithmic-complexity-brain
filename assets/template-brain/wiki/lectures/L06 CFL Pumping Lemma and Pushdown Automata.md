@@ -4,7 +4,7 @@ title: "L06 CFL Pumping Lemma and Pushdown Automata"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 6
 sipser: "2.1 (closure), 2.2, 2.3"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L05 Context-Free Grammars]]"
   - "[[L07 PDA and CFG Equivalence]]"
   - "[[Course Map]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1524/stuf.1961.14.14.143"
   - "https://doi.org/10.1007/BF01694004"
@@ -287,6 +288,19 @@ In every case $uv^2xy^2z \notin L$.
 - **Forward:** [[L08 Turing Machines]] and [[Turing Machine Variants]]: give a PDA a second stack (or replace the stack with a queue) and it becomes as powerful as a Turing machine, which is why intersecting two CFLs can leave the class ([[PS3 Problem 2 Coaching]], [[PS3 Problem 3 Coaching]]).
 - **Later:** [[L09 Church-Turing Thesis and Decidability]] shows every CFL is decidable; [[L12 The Computation History Method]] shows $\text{ALL}_{\text{CFG}}$ is undecidable, consistent with non-closure under complement.
 - **Real world:** CFL-and-regular intersection is the engine of pushdown model checking: a recursive program's call stack is a pushdown system, a safety property ("never release a lock you do not hold") is a finite automaton, and checking the program reduces to emptiness of their product.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [14:26](https://www.youtube.com/watch?v=IycOPFmEQk8&t=866s) MIT Lecture 5, the CFL pumping lemma (Theorem 2.34): states the five-piece split $uvxyz$ and explains why $v$ and $y$ must be pumped together. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [18:31](https://www.youtube.com/watch?v=IycOPFmEQk8&t=1111s) MIT Lecture 5, proof idea: a tall parse tree repeats a variable: argues that a long string forces a tall tree, finds a variable repeated on one path, and cuts and pastes subtrees to pump up and down. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [33:01](https://www.youtube.com/watch?v=IycOPFmEQk8&t=1981s) MIT Lecture 5, $\{0^k1^k2^k\}$ is not context-free (Example 2.36): works the standard refutation, using $|vxy| \le p$ to show the window cannot reach all three blocks. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [40:53](https://www.youtube.com/watch?v=IycOPFmEQk8&t=2453s) MIT Lecture 5, choosing the witness string: shows a witness the adversary can pump safely, then a better witness whose blocks are too far apart for $vxy$ to span. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [10:15](https://www.youtube.com/watch?v=IycOPFmEQk8&t=615s) MIT Lecture 5, closure facts: CFL $\cap$ regular, and the regular operations: has the PDA carry the DFA in its finite control, explains why two stacks cannot share one, and lists closure under union, concatenation and star. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [36:58](https://www.youtube.com/watch?v=IycOPFmEQk8&t=2218s) MIT Lecture 5, non-closure under intersection and complement: uses two context-free languages whose intersection is $\{0^k1^k2^k\}$, then rules out complement with De Morgan's laws. ([[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines|transcript]])
+- [35:49](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=2149s) MIT Lecture 4, the PDA 6-tuple (Definition 2.13): defines the transition function and spells out what $\epsilon$ means in the input, pop and push positions. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [49:50](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=2990s) MIT Lecture 4, the bottom-of-stack marker `$`: explains that the model cannot test for an empty stack and how pushing a marker first gives the same effect. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
 
 ## Sources
 

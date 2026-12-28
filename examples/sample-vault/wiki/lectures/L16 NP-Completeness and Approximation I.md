@@ -4,7 +4,7 @@ title: "L16 NP-Completeness and Approximation I"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 16
 sipser: "7.4, 7.5, 10.1"
 tags:
@@ -20,6 +20,7 @@ related:
   - "[[NP-Complete Problems]]"
   - "[[L15 NP-Complete Problems]]"
   - "[[L17 Approximation Algorithms II]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1007/978-1-4684-2001-2_9"
   - "https://doi.org/10.1016/0041-5553(80)90061-0"
@@ -321,6 +322,14 @@ flowchart LR
 - **Forward:** [[Set Cover Greedy Approximation]] and [[PS6 Problem 1 Coaching]] analyze the greedy algorithm for the Set Cover problem introduced here.
 - **Forward:** [[Hardness of Approximation]] generalizes the slide-24 gap idea into PCP-based lower bounds.
 - **Real world:** LP relaxations and branch-and-bound over them are the engine of industrial integer-programming solvers (airline crew scheduling, cloud placement), and farthest-first traversal is the standard seeding for $k$-center clustering of large data sets.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [49:32](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=2972s) MIT Lecture 15, what NP-complete means: defines NP-completeness as membership in NP plus every NP problem reducing to it, and shows that one such problem in P would put all of NP in P. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [53:44](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=3224s) MIT Lecture 15, which way the reduction goes: states that a hardness proof reduces 3SAT, or another problem already known to be NP-complete, to the new problem. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [54:29](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=3269s) MIT Lecture 15, what an NP-completeness proof buys you: tells of a robotics student whose problem turned out NP-complete and treats that as strong evidence to stop hunting for an exact polynomial algorithm. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
 
 ## Sources
 

@@ -4,7 +4,7 @@ title: "L14 NP and the Cook-Levin Theorem"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 14
 sipser: "7.3, 7.4"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[P versus NP]]"
   - "[[L13 Time Complexity]]"
   - "[[L15 NP-Complete Problems]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1145/800157.805047"
   - "https://www.mathnet.ru/eng/ppi914"
@@ -309,6 +310,19 @@ flowchart LR
 - Forward: [[L16 NP-Completeness and Approximation I]] asks what to do when an optimization problem is NP-hard.
 - Forward: [[L19 PSPACE-Completeness]] reuses the tableau idea for $\mathrm{TQBF}$, with quantifiers in place of one existential guess.
 - Real world: modern CDCL SAT solvers turn Cook-Levin around, compiling hardware verification, planning and scheduling problems into CNF and often solving million-clause instances; public-key cryptography needs one-way functions, which can exist only if $\mathbf{P}\ne\mathbf{NP}$.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [29:23](https://www.youtube.com/watch?v=1VhnDdQsELo&t=1763s) MIT Lecture 14, NP as easy verification: recasts NP as languages whose members have short, quickly checkable certificates, using the path for HAMPATH and a factor for COMPOSITES. ([[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility|transcript]])
+- [07:36](https://www.youtube.com/watch?v=1VhnDdQsELo&t=456s) MIT Lecture 14, nondeterministic running time, NTIME and NP: defines time for an NTM as the longest branch, then takes the union of $\mathrm{NTIME}(n^k)$ to get NP. ([[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility|transcript]])
+- [25:59](https://www.youtube.com/watch?v=1VhnDdQsELo&t=1559s) MIT Lecture 14, COMPOSITES is in NP: guesses a factor, explains why numbers must be written in binary rather than unary, and notes that primality is in fact in P. ([[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility|transcript]])
+- [34:54](https://www.youtube.com/watch?v=1VhnDdQsELo&t=2094s) MIT Lecture 14, coNP and the complement of HAMPATH: polls whether non-Hamiltonian graphs have short certificates and warns that flipping an NTM's answer does not complement its language. ([[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility|transcript]])
+- [1:12:59](https://www.youtube.com/watch?v=1VhnDdQsELo&t=4379s) MIT Lecture 14, polynomial-time reducibility: adapts mapping reductions to run in polynomial time and shows that a reduction to an easy problem makes the source easy. ([[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility|transcript]])
+- [08:14](https://www.youtube.com/watch?v=6Az1gtDRaAU&t=494s) MIT Lecture 16, the Cook-Levin plan and the tableau: states that every NP language reduces to SAT, then defines the $n^k\times n^k$ tableau as one accepting branch written row by row. ([[Sipser 18404 Lecture 16 - Cook-Levin Theorem|transcript]])
+- [24:08](https://www.youtube.com/watch?v=6Az1gtDRaAU&t=1448s) MIT Lecture 16, the cell variables and $\phi_{\text{cell}}$: introduces one indicator variable per cell and symbol, forces exactly one per cell, and polls on why there are $O(n^{2k})$ variables. ([[Sipser 18404 Lecture 16 - Cook-Levin Theorem|transcript]])
+- [47:48](https://www.youtube.com/watch?v=6Az1gtDRaAU&t=2868s) MIT Lecture 16, $\phi_{\text{move}}$ and legal $2\times 3$ windows: shows legal and illegal windows and builds the move formula as an AND over all windows of an OR over the legal ones. ([[Sipser 18404 Lecture 16 - Cook-Levin Theorem|transcript]])
 
 ## Sources
 

@@ -4,7 +4,7 @@ title: "L22 Interactive Proofs and Sharp SAT"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 22
 sipser: "10.4"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L21 Hierarchy Theorems, BPP and Interactive Proofs]]"
   - "[[Probabilistic Computation and BPP]]"
   - "[[PSPACE-Completeness and TQBF]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1145/146585.146605"
   - "https://doi.org/10.1145/146585.146609"
@@ -338,6 +339,19 @@ The prover claims $k = 3$. Its best simple move is to patch the true polynomial 
 - **Back:** [[L17 Approximation Algorithms II]] and [[Hardness of Approximation]] used the PCP theorem as a black box; this lecture shows the algebraic ideas inside it.
 - **Forward:** [[Arithmetization and Sum-Check]] and [[Schwartz-Zippel Lemma]] collect the method; [[Complexity Class Zoo]] places IP $=$ PSPACE next to NP, coNP and BPP.
 - **Real world:** sum-check is the core of modern *verifiable computation*: a weak client can check a powerful server's computation ([Goldwasser, Kalai and Rothblum 2015](https://doi.org/10.1145/2699436)), and many succinct proof systems build on it ([Thaler 2022](https://doi.org/10.1561/3300000030)).
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [19:46](https://www.youtube.com/watch?v=TSI3LR5WZmo&t=1186s) MIT Lecture 25, the formal definition of IP: turns the informal story into a verifier and prover model with an acceptance guarantee for the honest prover and a rejection guarantee against every crooked prover. ([[Sipser 18404 Lecture 25 - Interactive Proof Systems IP|transcript]])
+- [41:45](https://www.youtube.com/watch?v=TSI3LR5WZmo&t=2505s) MIT Lecture 25, #SAT and why it is coNP-hard: defines the language of formulas paired with their exact count of satisfying assignments, introduces hardness without membership, and reduces unsatisfiability to #SAT with $k = 0$. ([[Sipser 18404 Lecture 25 - Interactive Proof Systems IP|transcript]])
+- [50:40](https://www.youtube.com/watch?v=TSI3LR5WZmo&t=3040s) MIT Lecture 25, the two counting identities: splitting a count on the value of the next variable, and a fully preset formula counting as its own truth value, followed by a short check-in that uses the first one. ([[Sipser 18404 Lecture 25 - Interactive Proof Systems IP|transcript]])
+- [53:13](https://www.youtube.com/watch?v=TSI3LR5WZmo&t=3193s) MIT Lecture 25, the first attempt at a #SAT protocol: the prover justifies each claimed count by the two counts below it, which catches every lie but grows into an exponential tree (Self-check 3). ([[Sipser 18404 Lecture 25 - Interactive Proof Systems IP|transcript]])
+- [27:00](https://www.youtube.com/watch?v=eEXSv0jChO4&t=1620s) MIT Lecture 26, from the tree to a single path: shows why choosing a random Boolean child cannot catch a prover who keeps one chain of lies, which motivates plugging in non-Boolean field values. ([[Sipser 18404 Lecture 26 - coNP subset of IP|transcript]])
+- [29:24](https://www.youtube.com/watch?v=eEXSv0jChO4&t=1764s) MIT Lecture 26, arithmetization: simulates AND, OR and NOT with field arithmetic, notes that the degree stays at most the formula length, and asks for a prime field big enough to hold every count from 0 to $2^m$. ([[Sipser 18404 Lecture 26 - coNP subset of IP|transcript]])
+- [49:12](https://www.youtube.com/watch?v=eEXSv0jChO4&t=2952s) MIT Lecture 26, the core sum-check step: the prover sends the claimed one-variable polynomial by its coefficients, the verifier checks its values at 0 and 1 against the previous claim, then evaluates it at a random field element to get the next claim. ([[Sipser 18404 Lecture 26 - coNP subset of IP|transcript]])
+- [1:11:53](https://www.youtube.com/watch?v=eEXSv0jChO4&t=4313s) MIT Lecture 26, soundness against a prover who lies about $k$: follows the lie down the rounds, where each false claim forces a wrong polynomial that a random point exposes with high probability, until the final direct evaluation (Exam trap on where the lie is caught). ([[Sipser 18404 Lecture 26 - coNP subset of IP|transcript]])
 
 ## Sources
 

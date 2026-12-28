@@ -4,7 +4,7 @@ title: "L10 Undecidability and Reductions"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 10
 sipser: "4.2, 5.1, 5.3"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Decidable and Recognizable Languages]]"
   - "[[L09 Church-Turing Thesis and Decidability]]"
   - "[[L11 The Recursion Theorem]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1112/plms/s2-42.1.230"
   - "https://doi.org/10.1112/plms/s2-43.6.544"
@@ -302,6 +303,19 @@ flowchart LR
 - **Forward:** [[L12 The Computation History Method]] reduces $A_{\text{TM}}$ to problems about LBAs, CFGs and dominoes ([[Post Correspondence Problem]]), where the "machine" in the target is no longer a TM.
 - **Forward:** [[L14 NP and the Cook-Levin Theorem]] and [[Polynomial-Time Reductions]] restrict $\le_m$ to polynomial-time $f$; the direction discipline is identical.
 - **Real world:** by Rice's theorem, static analyzers, type checkers and malware scanners cannot decide nontrivial behavioral properties of arbitrary programs exactly. They choose to be sound but incomplete (false alarms), unsound (missed bugs), or bounded (check only the first $k$ steps).
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [40:57](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=2457s) MIT Lecture 8, $A_{\text{TM}}$ is undecidable (Theorem 4.11): assumes a decider $H$, builds $D$ that does the opposite of $H$ on a machine's own description, and runs $D$ on itself. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
+- [47:07](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=2827s) MIT Lecture 8, why it is called diagonalization: fills a table of machines against descriptions and shows $D$'s row is the flipped diagonal, so it matches no row. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
+- [55:52](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=3352s) MIT Lecture 8, $\overline{A_{\text{TM}}}$ is not recognizable (Theorem 4.22, Corollary 4.23): proves a language is decidable when it and its complement are both recognizable by running the two recognizers in parallel. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
+- [1:06:44](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=4004s) MIT Lecture 8, $A_{\text{TM}} \le HALT_{\text{TM}}$ (Theorem 5.1): uses a halting decider first and simulates only when told the machine will halt. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
+- [22:09](https://www.youtube.com/watch?v=N28g_YBXY8Y&t=1329s) MIT Lecture 9, $A_{\text{TM}} \le E_{\text{TM}}$ (Theorem 5.2): tries the naive call, sees why a nonempty answer says nothing about $w$, and fixes it with a machine that rejects every input except $w$. ([[Sipser 18404 Lecture 09 - Reducibility|transcript]])
+- [34:45](https://www.youtube.com/watch?v=N28g_YBXY8Y&t=2085s) MIT Lecture 9, mapping reducibility (Definitions 5.17, 5.20): defines computable functions and $\le_m$, then shows decidability and recognizability both carry back along a mapping reduction. ([[Sipser 18404 Lecture 09 - Reducibility|transcript]])
+- [1:05:00](https://www.youtube.com/watch?v=N28g_YBXY8Y&t=3900s) MIT Lecture 9, $E_{\text{TM}}$ is not recognizable: reuses the machine that filters out every input except $w$, now as a mapping reduction from $\overline{A_{\text{TM}}}$, so a machine that rejects $w$ maps to an empty language. ([[Sipser 18404 Lecture 09 - Reducibility|transcript]])
+- [1:07:29](https://www.youtube.com/watch?v=N28g_YBXY8Y&t=4049s) MIT Lecture 9, $EQ_{\text{TM}}$ is neither recognizable nor co-recognizable (Theorem 5.30): gives two mapping reductions from $\overline{A_{\text{TM}}}$, comparing a machine $T_w$ against one that rejects everything and one that accepts everything. ([[Sipser 18404 Lecture 09 - Reducibility|transcript]])
 
 ## Sources
 

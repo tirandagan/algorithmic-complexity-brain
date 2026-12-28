@@ -4,7 +4,7 @@ title: "L11 The Recursion Theorem"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 11
 sipser: "6.1, 6.2, 5.3"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Mapping Reducibility]]"
   - "[[L10 Undecidability and Reductions]]"
   - "[[L12 The Computation History Method]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.2307/2267778"
   - "https://doi.org/10.1007/bf01700692"
@@ -310,6 +311,19 @@ Let $f(\langle M\rangle)$ = description of $M$ with accept and reject states swa
 - **Forward:** [[Rice's Theorem]] and [[PS3 Problem 6 Coaching]] generalize the $\text{REGULAR}_{\text{TM}}$ proof to every nontrivial semantic property.
 - **Forward:** [[L18 Space Complexity]] and the hierarchy theorems reuse diagonalization with self-simulation.
 - **Real world:** reproducible and bootstrappable builds, and Diverse Double-Compiling ([Wheeler 2005](https://doi.org/10.1109/CSAC.2005.17)), exist because of Thompson's compiler quine; undecidability of perfect antivirus scanning ([Cohen 1987](https://doi.org/10.1016/0167-4048(87)90122-2)) is why security tools rely on heuristics and sandboxing.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [10:27](https://www.youtube.com/watch?v=N-_XmLanPYg&t=627s) MIT Lecture 11, the printer constructor $q$ (Lemma 6.1): introduces the map from a string to a machine that prints it and calls it a kind of quoting. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [12:40](https://www.youtube.com/watch?v=N-_XmLanPYg&t=760s) MIT Lecture 11, building `SELF = AB`: draws the two-stage machine where A writes ⟨B⟩ and B rebuilds ⟨A⟩ by applying q to the tape. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [19:49](https://www.youtube.com/watch?v=N-_XmLanPYg&t=1189s) MIT Lecture 11, why `SELF = AB` is not circular: answers a student by noting that B is written first and never contains A. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [23:41](https://www.youtube.com/watch?v=N-_XmLanPYg&t=1421s) MIT Lecture 11, the English quine: builds up from simple print instructions to a sentence that reproduces itself without the word "this", then polls which part is action and which is template. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [31:26](https://www.youtube.com/watch?v=N-_XmLanPYg&t=1886s) MIT Lecture 11, the Recursion Theorem `R = ABT`: states the theorem as a compiler that hands T its own description and walks through the three-part proof. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [38:34](https://www.youtube.com/watch?v=N-_XmLanPYg&t=2314s) MIT Lecture 11, $A_{\text{TM}}$ undecidable via self-reference: gives the short proof where R asks H about itself and does the opposite. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [48:35](https://www.youtube.com/watch?v=N-_XmLanPYg&t=2915s) MIT Lecture 11, $\text{MIN}_{\text{TM}}$ is not Turing-recognizable: defines minimal machines, runs the wait-for-a-longer-machine proof, then polls on infinite subsets of $\text{MIN}_{\text{TM}}$ (Problem 11.5). ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
+- [1:03:25](https://www.youtube.com/watch?v=N-_XmLanPYg&t=3805s) MIT Lecture 11, a true but unprovable statement (Gödel): lists soundness and checkability, derives that some true statement about $\overline{A_{\text{TM}}}$ has no proof, and sketches the explicit sentence. ([[Sipser 18404 Lecture 11 - Recursion Theorem and Logic|transcript]])
 
 ## Sources
 

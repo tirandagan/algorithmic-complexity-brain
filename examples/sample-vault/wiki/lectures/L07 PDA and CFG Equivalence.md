@@ -4,7 +4,7 @@ title: "L07 PDA and CFG Equivalence"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 7
 sipser: "2.2, 2.4"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L06 CFL Pumping Lemma and Pushdown Automata]]"
   - "[[L08 Turing Machines]]"
   - "[[Course Map]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1090/psapm/012"
   - "https://doi.org/10.1016/S0019-9958(63)90306-1"
@@ -307,6 +308,18 @@ Check the cells: in $q_2$ with top `$` only $\delta(q_2, \epsilon, \$)$ is defin
 - **Forward:** [[L09 Church-Turing Thesis and Decidability]] decides $A_{\text{CFG}}$ and $E_{\text{CFG}}$, freely switching between grammars and PDAs; [[L12 The Computation History Method]] shows $\text{ALL}_{\text{CFG}}$ and hence $\text{EQ}_{\text{CFG}}$ are undecidable, in contrast with Sénizergues's decidable DPDA equivalence.
 - **Forward:** [[L13 Time Complexity]]: every CFL is in P (CYK), even though PDAs are nondeterministic.
 - **Real world:** production parsers are DPDAs. Knuth's LR(1) = DCFL theorem is why Yacc, Bison and Menhir run in linear time, and why language designers add delimiters (`end`, braces, `;`) that play the role of the `#` in $w\#w^R$.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [43:23](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=2603s) MIT Lecture 4, $\{ww^R\}$ needs nondeterminism: builds a PDA that pushes the first half and guesses where the middle is, and says deterministic PDAs are strictly weaker. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [48:29](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=2909s) MIT Lecture 4, what happens to the stack when a PDA branches: answers a common question by explaining that each branch gets its own copy of the stack and runs independently. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [51:19](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3079s) MIT Lecture 4, CFG to PDA (Lemma 2.21): frames the PDA as a recognizer that guesses the grammar's substitutions and keeps the intermediate string on the stack. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [57:15](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3435s) MIT Lecture 4, the trap of rewriting below the top of the stack: shows the naive simulation cheating by editing deep in the stack, then fixes it by expanding only the top symbol and matching terminals against the input. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [1:00:50](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3650s) MIT Lecture 4, the full construction and its stack trace: lists the four steps of the PDA and replays the stack contents on a sample input. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [1:02:08](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3728s) MIT Lecture 4, the converse direction (Theorem 2.20): states that every PDA has an equivalent grammar and leaves the proof to the book. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
+- [1:03:34](https://www.youtube.com/watch?v=m9eHViDPAJQ&t=3814s) MIT Lecture 4, every regular language is context-free (Corollary 2.32): uses a poll to point out that an NFA is a PDA that never touches its stack. ([[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA|transcript]])
 
 ## Sources
 

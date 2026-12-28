@@ -4,7 +4,7 @@ title: "L09 Church-Turing Thesis and Decidability"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 9
 sipser: "3.2 (enumerators), 3.3, 4.1, 4.2 (countability and diagonalization)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Turing Machines]]"
   - "[[L08 Turing Machines]]"
   - "[[L10 Undecidability and Reductions]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1090/S0002-9904-1902-00923-3"
   - "https://doi.org/10.1007/978-3-662-41928-1"
@@ -286,6 +287,19 @@ flowchart LR
 - **Forward:** [[L12 The Computation History Method]] proves $ALL_{\text{CFG}}$ and $EQ_{\text{CFG}}$ undecidable, the other side of this lecture's CFG results.
 - **Forward:** [[L13 Time Complexity]] asks how *fast* these decidable problems can be decided (CYK for $A_{\text{CFG}}$, path search for $E_{\text{DFA}}$).
 - **Real world:** model checking of finite-state protocols is $E_{\text{DFA}}$ on a product automaton ("can the error state be reached?"), regex-filter equivalence is $EQ_{\text{DFA}}$, and checking recursive programs against regular safety properties is a $DISJOINT_{\text{CFG,DFA}}$ test.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [48:29](https://www.youtube.com/watch?v=TTArY7ojshU&t=2909s) MIT Lecture 6, the Church-Turing thesis: tells how the 1930s attempts to define an algorithm all turned out equivalent, and why that justifies working with Turing machines. ([[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis|transcript]])
+- [07:29](https://www.youtube.com/watch?v=4MgN6uxd4i4&t=449s) MIT Lecture 7, $A_{\text{DFA}}$ is decidable (Theorem 4.1): checks the encoding, simulates the DFA, and argues the simulation cannot loop. ([[Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars|transcript]])
+- [30:46](https://www.youtube.com/watch?v=4MgN6uxd4i4&t=1846s) MIT Lecture 7, $EQ_{\text{DFA}}$ via symmetric difference (Theorem 4.5): builds a DFA for the strings where the two languages disagree and tests it for emptiness. ([[Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars|transcript]])
+- [41:31](https://www.youtube.com/watch?v=4MgN6uxd4i4&t=2491s) MIT Lecture 7, $A_{\text{CFG}}$ and the Chomsky normal form bound (Theorem 4.7): explains why trying all derivations can run forever and how CNF caps a derivation of length-$n$ strings at $2n-1$ steps, then derives that every CFL is decidable. ([[Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars|transcript]])
+- [53:47](https://www.youtube.com/watch?v=4MgN6uxd4i4&t=3227s) MIT Lecture 7, $E_{\text{CFG}}$ by marking (Theorem 4.8): marks terminals and works backwards through the rules to see whether the start variable gets marked. ([[Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars|transcript]])
+- [36:20](https://www.youtube.com/watch?v=TTArY7ojshU&t=2180s) MIT Lecture 6, recognizer to enumerator by dovetailing (Theorem 3.21): builds the enumerator, admits the one-string-at-a-time plan fails on a looping input, and fixes it by running the first $i$ strings for $i$ steps. ([[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis|transcript]])
+- [20:30](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=1230s) MIT Lecture 8, the reals are uncountable (Cantor's diagonal): assumes a list of all reals and builds a number that differs from the $i$-th entry in its $i$-th digit. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
+- [31:14](https://www.youtube.com/watch?v=3PzuSPQPEU4&t=1874s) MIT Lecture 8, some languages are not Turing-recognizable (Corollary 4.18): matches languages with binary sequences to show they are uncountable while Turing machines are countable. ([[Sipser 18404 Lecture 08 - Undecidability|transcript]])
 
 ## Sources
 

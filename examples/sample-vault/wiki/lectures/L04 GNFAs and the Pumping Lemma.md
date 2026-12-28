@@ -4,7 +4,7 @@ title: "L04 GNFAs and the Pumping Lemma"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 4
 sipser: "1.3 (Lemma 1.60, Definition 1.64, Claim 1.65, Example 1.68), 1.4 (Theorem 1.70)"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[Myhill-Nerode and DFA Minimization]]"
   - "[[L03 NFA to DFA and Regular Expressions]]"
   - "[[L05 Context-Free Grammars]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1515/9781400882618-002"
   - "https://doi.org/10.1109/TEC.1960.5221603"
@@ -286,6 +287,19 @@ Reading it back: the starred part lists the ways to leave state 1 and return (vi
 - Forward: [[L05 Context-Free Grammars]] generates $\{0^n1^n\}$ and balanced strings, the languages this lecture proved non-regular; [[L06 CFL Pumping Lemma and Pushdown Automata]] pumps two pieces in lockstep to show $\{0^n1^n2^n\}$ is not even context-free.
 - Forward: [[L09 Church-Turing Thesis and Decidability]] decides $E_{\mathrm{DFA}}$ and related problems; the same pigeonhole bound gives one decider (a $p$-state DFA that accepts anything accepts a string shorter than $p$), while [[L11 The Recursion Theorem]] shows that "does this TM recognize a regular language?" is undecidable.
 - Real world: state elimination over the Kleene-algebra semiring is the engine behind path-expression dataflow analysis in compilers, and the regular/non-regular boundary is why nested data (HTML, JSON, balanced parentheses) cannot be parsed by a true regular expression.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [06:42](https://www.youtube.com/watch?v=KAySmSEGc9U&t=402s) MIT Lecture 3, the GNFA: introduces generalized NFAs whose arrows carry regular expressions and which read a whole matching chunk of input in one move. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [17:59](https://www.youtube.com/watch?v=KAySmSEGc9U&t=1079s) MIT Lecture 3, ripping out a state: reduces a k-state GNFA to k-1 states by removing one state and repairing the label of every remaining pair with R1 R2* R3 ∪ R4. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [27:40](https://www.youtube.com/watch?v=KAySmSEGc9U&t=1660s) MIT Lecture 3, from DFA to GNFA: explains why converting GNFAs is enough, since a DFA becomes a GNFA once you add a new start and accept state and fill missing arrows with the empty-language label. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [39:23](https://www.youtube.com/watch?v=KAySmSEGc9U&t=2363s) MIT Lecture 3, the pumping lemma: presents it as a property every regular language has, then states the three conditions on the split s = xyz. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [45:31](https://www.youtube.com/watch?v=KAySmSEGc9U&t=2731s) MIT Lecture 3, proof of the pumping lemma: feeds a long string through a p-state DFA, whose path must revisit a state, and the loop between visits is the piece y that can be repeated or removed. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [50:37](https://www.youtube.com/watch?v=KAySmSEGc9U&t=3037s) MIT Lecture 3, {0^k 1^k} is not regular: proves it by contradiction with s = 0^p 1^p, showing every legal split pumps out of the language. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [58:15](https://www.youtube.com/watch?v=KAySmSEGc9U&t=3495s) MIT Lecture 3, closure properties as a shortcut: intersects the equal-0s-and-1s language with 0*1* to get {0^k 1^k}, so it cannot be regular, without a new pumping argument. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
+- [32:42](https://www.youtube.com/watch?v=KAySmSEGc9U&t=1962s) MIT Lecture 3, "I couldn't find a DFA" is not a proof: contrasts equal numbers of 0s and 1s (not regular) with equal numbers of 01 and 10 substrings, which looks like counting but is regular. ([[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG|transcript]])
 
 ## Sources
 

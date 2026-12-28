@@ -4,7 +4,7 @@ title: "L18 Space Complexity"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 18
 sipser: "8.1, 8.2"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L14 NP and the Cook-Levin Theorem]]"
   - "[[L19 PSPACE-Completeness]]"
   - "[[Complexity Class Zoo]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1016/S0022-0000(70)80006-X"
   - "https://doi.org/10.1145/800125.804029"
@@ -323,6 +324,19 @@ Take $\phi = (x_1 \lor x_2) \land (\bar x_1 \lor x_3) \land (\bar x_2 \lor \bar 
 - **Forward:** [[Formula Games and Generalized Geography]] shows why two-player games with polynomially many moves live in $\mathrm{PSPACE}$.
 - **Sideways:** [[PS4 Problem 5 Coaching]] connects 3CNF formulas to NFAs and the hardness of NFA questions; it is the time-complexity cousin of $ALL_{\mathrm{NFA}}$.
 - **Real world:** model checkers such as SPIN and NuSMV decide reachability in state spaces exponential in the system description, and symbolic (BDD-based) and on-the-fly reachability rely on the same principle that memory can be reused, the principle Savitch's theorem exploits; regular-expression and NFA equivalence checking in verification tools is $\mathrm{PSPACE}$-hard in the worst case for the reasons in Stockmeyer-Meyer.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [01:35](https://www.youtube.com/watch?v=cT_qwkTigv4&t=95s) MIT Lecture 17, how space is measured (Definitions 8.1 and 8.2): counts the cells a decider visits, takes the worst single branch for a nondeterministic machine, then builds SPACE, NSPACE, PSPACE and NPSPACE from that measure. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [11:23](https://www.youtube.com/watch?v=cT_qwkTigv4&t=683s) MIT Lecture 17, time versus space: argues that a machine cannot visit more cells than it takes steps, then bounds the running time of a space-bounded decider by counting its configurations. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [24:26](https://www.youtube.com/watch?v=cT_qwkTigv4&t=1466s) MIT Lecture 17, `SAT` in linear space, hence $\mathrm{NP} \subseteq \mathrm{PSPACE}$ (Example 8.3): steps through the assignments like an odometer in the same cells, then uses reductions to `SAT` to bring all of NP along. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [1:01:36](https://www.youtube.com/watch?v=cT_qwkTigv4&t=3696s) MIT Lecture 17, guessing a long witness under a counter: puts the DFA ladder problem in nondeterministic linear space by guessing one rung at a time and capping the number of steps, the same pattern as the $\overline{ALL_{\mathrm{NFA}}}$ guesser of Example 8.4. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [1:07:55](https://www.youtube.com/watch?v=cT_qwkTigv4&t=4075s) MIT Lecture 17, the midpoint recursion as a warm-up for Savitch: solves the ladder problem deterministically by trying every middle string and halving the step bound on each side. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
+- [24:50](https://www.youtube.com/watch?v=aVv9WXwW95w&t=1490s) MIT Lecture 18, Savitch's theorem (Theorem 8.5): recasts the ladder recursion on configurations of a nondeterministic machine and totals $O(f(n))$ cells per level over $O(f(n))$ levels. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [34:13](https://www.youtube.com/watch?v=aVv9WXwW95w&t=2053s) MIT Lecture 18, one accepting configuration: answers a student by having the machine erase its tape and park its head before accepting, the fix behind the `CANYIELD` exam trap. ([[Sipser 18404 Lecture 18 - PSPACE-Completeness|transcript]])
+- [33:06](https://www.youtube.com/watch?v=cT_qwkTigv4&t=1986s) MIT Lecture 17, the map of the classes: places P, NP, coNP and PSPACE in one picture and stresses that even P versus PSPACE is open. ([[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem|transcript]])
 
 ## Sources
 

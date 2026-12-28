@@ -4,7 +4,7 @@ title: "L15 NP-Complete Problems"
 domain: "Theory of computation and computational complexity (Stevens CS 601, Sipser 3rd ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 lecture: 15
 sipser: "7.4, 7.5"
 tags:
@@ -19,6 +19,7 @@ related:
   - "[[L14 NP and the Cook-Levin Theorem]]"
   - "[[L16 NP-Completeness and Approximation I]]"
   - "[[Reduction Atlas]]"
+  - "[[Sipser 18404 Lecture Transcripts]]"
 source_urls:
   - "https://doi.org/10.1007/978-1-4684-2001-2_9"
   - "https://doi.org/10.1145/1008293.1008294"
@@ -333,6 +334,19 @@ flowchart LR
 - Forward: [[L16 NP-Completeness and Approximation I]] and [[L17 Approximation Algorithms II]] attack the optimization versions of vertex cover, set cover and TSP; the weights-1-and-2 TSP reduction, stretched to weights 1 and $M$, shows general TSP cannot be approximated at all unless $\mathbf{P} = \mathbf{NP}$ ([[Hardness of Approximation]]).
 - Forward: [[L19 PSPACE-Completeness]] repeats the gadget method one level up, from $\mathrm{TQBF}$ to formula games and generalized geography.
 - Real world: compilers allocate registers by heuristic graph coloring because exact coloring is NP-hard; logistics companies solve large routing instances with LP-based branch and cut; integer programming solvers attack scheduling and portfolio problems of exactly the knapsack type every day.
+
+## Watch Sipser explain this
+
+Moments in Michael Sipser's MIT 18.404 Fall 2020 lectures that teach this lecture's ideas. Full list: [[Sipser 18404 Lecture Transcripts]].
+
+- [06:56](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=416s) MIT Lecture 15, CNF and 3CNF formulas: names literals and clauses, defines 3CNF as exactly three literals per clause, and previews that this special case is no easier than general SAT. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [1:03:56](https://www.youtube.com/watch?v=6Az1gtDRaAU&t=3836s) MIT Lecture 16, converting SAT to 3SAT: turns a formula into an equisatisfiable 3CNF by giving each gate its own new variable, and explains why the result need not be logically equivalent. ([[Sipser 18404 Lecture 16 - Cook-Levin Theorem|transcript]])
+- [53:44](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=3224s) MIT Lecture 15, the NP-completeness recipe: sums up that proving a new problem NP-complete means reducing 3SAT, or another known NP-complete problem, to it. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [19:06](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=1146s) MIT Lecture 15, $\mathrm{3SAT}\le_{\mathrm{P}}\mathrm{CLIQUE}$: makes one node per literal, leaves out edges inside a clause and between contradictory literals, then proves the forward direction. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [34:02](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=2042s) MIT Lecture 15, the reverse direction of the clique proof: shows a k-clique must take one node per clause with no clashing labels, so it yields a satisfying assignment. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [38:25](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=2305s) MIT Lecture 15, where the 3 in 3CNF was used: polls whether the clique reduction needs exactly three literals per clause and explains that any clause size works. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [1:01:17](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=3677s) MIT Lecture 15, $\mathrm{3SAT}\le_{\mathrm{P}}\mathrm{HAMPATH}$: builds a zig-zag or zag-zig row per variable for its truth value and adds detours that let the path visit each clause node. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
+- [1:16:33](https://www.youtube.com/watch?v=iZPzBHGDsWI&t=4593s) MIT Lecture 15, why the HAMPATH gadget needs directed edges: polls whether the same graph works with the arrows removed and answers no, since the detours rely on direction. ([[Sipser 18404 Lecture 15 - NP-Completeness|transcript]])
 
 ## Sources
 
