@@ -1,5 +1,156 @@
 {
   "brain_schema": "algorithmic-complexity-brain.v1",
-  "sources": [],
+  "sources": [
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions.srt",
+      "sha256": "db5a7ae591e3cd10b864d9f23cd6879cb53a06d2778618beae9780eaa6b05dc8",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite Automata.srt",
+      "sha256": "cb21c9630d391352f03615cc83cb4e2f081001cc882acf367f1df4898dca357f",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFGs.srt",
+      "sha256": "122de6bb75999e8ac2d72ec2b59eeccd63f6e23a15f854af55ec5b332bebf515",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA.srt",
+      "sha256": "d15af08e6492786b8dc6bad424977239be306326db8fe3279345c4c7d5f13601",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines.srt",
+      "sha256": "0e93357070583a8094fa828525f03559f7600c87c8c288f2182e57e174f1c059",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis.srt",
+      "sha256": "caef5d8996bdc9116c30103410589a20788fa26fba69f1486d94160023590d41",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars.srt",
+      "sha256": "e42770dcbead19f62e4fbd32ec182d26707fbb7004a05aff517bc01648848f93",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 08 - Undecidability.srt",
+      "sha256": "ea1b26e336907ca235d46055f5124e1cfca5378cf1f69667c8d428b7b591428a",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 09 - Reducibility.srt",
+      "sha256": "c46ad7ee8162a28dc4f753dea162d50837d50e11cea38f4b753bb6a9894e4810",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 10 - Computation History Method.srt",
+      "sha256": "eebe5333485feab0b8f3eeb959b55df5ba17cd0a4cc40923680fcc65d1a28fb5",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 11 - Recursion Theorem and Logic.srt",
+      "sha256": "e626ead5ec2f47e4983a7cc2e1c0faed1bcce2ad7fb3b6b160675775eca7602f",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 12 - Time Complexity.srt",
+      "sha256": "18f53444dff827d89c87de52918c15fcef4714d472cb826e6e9a8ecddef80b6f",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility.srt",
+      "sha256": "cef0a03f59bd003206cdf355b4247f65f0fff64ec2b13ebbe032c20e419aa986",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 15 - NP-Completeness.srt",
+      "sha256": "310cfc368227c377120417167e7b3097699d7b152c3c1646d723b90da2837f05",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 16 - Cook-Levin Theorem.srt",
+      "sha256": "ad61ab8abdd4d9cc9f5b12030e2f4a4d368a1e1914305a9f4dedc89d5647ccad",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem.srt",
+      "sha256": "256f9adb3aee52872bdaadd427edfffaee15de04c8b119300b3285d4ffeabcfe",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 18 - PSPACE-Completeness.srt",
+      "sha256": "fbfa39634f847ef973bef3be2200d931176bea8d1e04e55eb969cad84b28ff10",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 19 - Games Generalized Geography.srt",
+      "sha256": "a24037c61b1e15b3186e905c34c9262b2444a96ef8d82828cb72f6a93929f381",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 20 - L and NL NL equals coNL.srt",
+      "sha256": "6cbd1e59e776dd5eba86244c427a5623a54c1ff154f9c7bff72b39c12e34c0c6",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 21 - Hierarchy Theorems.srt",
+      "sha256": "9261df1559ab013effdfe77d69212bfcef4b7be666c56b4a87357e31abcf7991",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 22 - Provably Intractable Problems Oracles.srt",
+      "sha256": "9dc3b7739f6fdf0196ae4ae6c0b17fd262845d22a2e26059edecfb884494e024",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 23 - Probabilistic Computation BPP.srt",
+      "sha256": "b0cbf21149a8ac9803eadf4d1b32f1165b0216a175c4cbede80284f0f113f0a2",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 24 - Probabilistic Computation continued.srt",
+      "sha256": "31f4ba62734ba8b472cb14806a4ab2c24bdeb02d19e0f21d508bbe90655c3f19",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 25 - Interactive Proof Systems IP.srt",
+      "sha256": "79df0ba1560b366492813b83fa0b79b0ec689d11d4389c855b22869da0c98d7e",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    },
+    {
+      "path": ".raw/sources/Sipser 18404 Lecture 26 - coNP subset of IP.srt",
+      "sha256": "5dfb857b1a11dc5f0d61fc3f0ecc44949fab856dcffa349911e9c969ac62b281",
+      "retrieved": "2026-12-28",
+      "source_type": "transcript"
+    }
+  ],
   "notes": "Template manifest. Client vaults append immutable source entries here."
 }

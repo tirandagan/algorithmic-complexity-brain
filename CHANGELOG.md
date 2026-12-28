@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2026-12-28
+
+Michael Sipser's MIT 18.404J Fall 2020 lecture transcripts, ingested with his personal permission:
+
+- 25 timestamped caption transcripts (Lectures 1 to 12 and 14 to 26; Lecture 13 was the midterm) stored unchanged as raw sources in `assets/template-brain/.raw/sources/` and hashed in `.raw/.manifest.json`. They record how Sipser teaches the material: his order of ideas, examples, intuitions and student questions.
+- One source note per lecture with the video and OCW links and the matching brain lectures, plus an index note, `Sipser 18404 Lecture Transcripts`, that maps the 25 MIT lectures onto L01 to L22. The Sources Hub links to it.
+- New source-ledger entry `sipser-2020-mit-ocw-18404j-transcripts` (permission and CC BY-NC-SA 4.0 recorded), a new raw input type in `adapter-manifest.json`, and a "Lecture transcripts" section in `THIRD_PARTY_NOTICES.md`.
+- `tests/fixtures/sample-vault.sha256` re-pinned for the rebuilt sample vault.
+
 ## 1.1.2 - 2026-12-26
 
 Coverage and audit fixes after checking the brain against the full CS 601 Fall 2026 course (all 22 lecture decks and 6 problem sets confirmed ingested and covered):

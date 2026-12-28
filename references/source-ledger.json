@@ -3217,6 +3217,24 @@
         "L21",
         "L22"
       ]
+    },
+    {
+      "id": "sipser-2020-mit-ocw-18404j-transcripts",
+      "title": "Sipser, M. (2020). 18.404J/6.840J Theory of Computation, Fall 2020: lecture video caption transcripts, Lectures 1-12 and 14-26. MIT OpenCourseWare.",
+      "url": "https://archive.org/details/MIT18.404F20",
+      "source_type": "official",
+      "retrieved": "2026-12-28",
+      "refresh_due": "2027-12-28",
+      "evergreen": true,
+      "confidence": "high",
+      "claims": [
+        "Michael Sipser recorded 25 lectures for MIT 18.404J/6.840J in Fall 2020 (Lectures 1-12 and 14-26; Lecture 13 was the midterm), published by MIT OpenCourseWare with timestamped captions under CC BY-NC-SA 4.0.",
+        "The full caption transcripts are stored as immutable raw sources in assets/template-brain/.raw/sources/Sipser 18404 Lecture NN - <title>.srt and indexed in wiki/sources/Sipser 18404 Lecture Transcripts.md, which maps each MIT lecture to this brain's L01-L22 notes.",
+        "Ingested with Michael Sipser's personal permission to the brain owner, Tiran Dagan (2026-12-28)."
+      ],
+      "used_by": [
+        "lead"
+      ]
     }
   ],
   "notes": "Merged from six Gemini 4 Neon researcher packs (R1-R6, 2026-12-10). DOIs verified against Crossref on 2026-12-10; four wrong DOIs corrected (Ehrenfeucht-Zeiger 1976, Ehrenfeucht-Karhumaki-Rozenberg 1982, Senizergues 2001, Szelepcsenyi 1988). used_by lists the research clusters citing each source."

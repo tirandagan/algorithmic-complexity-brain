@@ -83,6 +83,9 @@ This hub keeps the `wiki/sources/` layer navigable. It is not a dumping ground; 
 
 Add generated notes here and keep this hub linked both ways.
 
+- [[research-pack-cs601|Research Pack CS 601]]
+- [[Sipser 18404 Lecture Transcripts]]: 25 timestamped transcripts of Sipser's MIT 18.404 Fall 2020 lectures, mapped to L01 to L22.
+
 ## See Also
 
 - [[Index]] because it owns the full vault map.

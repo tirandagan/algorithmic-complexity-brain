@@ -32,3 +32,28 @@ Related: [[Hot]] | [[Index]] | [[Dashboard]]
 - 2026-12-10 - Fresh-eyes cross-review of every lecture by a different builder; 98 fixes; the reports are kept with the private research materials, outside the repository.
 - 2026-12-10 - Published publicly. Course slides, problem sets, research dossiers and review reports moved to a private folder outside the repository.
 - 2026-12-10 - L20 to L22 added from the instructor's new decks (kept outside the repository): three Claude Opus builders wrote 3 lecture notes, 7 concept notes, 6 infographics and 3 labs (46 engine checks); three fresh-eyes reviewers checked the mathematics. The lead added Act IV to the Course Map, canvas, Class Zoo, Reduction Atlas, Proof Techniques, Lab Hub and Final Review (mock problems 11 to 16), wrote the 24-question [[Act IV Quiz]], and added 36 sources and 5 canon entries.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions]] from `.raw/sources/Sipser 18404 Lecture 01 - Introduction Finite Automata Regular Expressions.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite]] from `.raw/sources/Sipser 18404 Lecture 02 - Nondeterminism Closure Properties Regular Expressions to Finite Automata.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFG]] from `.raw/sources/Sipser 18404 Lecture 03 - Regular Pumping Lemma Finite Automata to Regular Expressions CFGs.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA]] from `.raw/sources/Sipser 18404 Lecture 04 - Pushdown Automata CFG and PDA.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines]] from `.raw/sources/Sipser 18404 Lecture 05 - CF Pumping Lemma Turing Machines.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis]] from `.raw/sources/Sipser 18404 Lecture 06 - TM Variants Church-Turing Thesis.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars]] from `.raw/sources/Sipser 18404 Lecture 07 - Decision Problems for Automata and Grammars.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 08 - Undecidability]] from `.raw/sources/Sipser 18404 Lecture 08 - Undecidability.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 09 - Reducibility]] from `.raw/sources/Sipser 18404 Lecture 09 - Reducibility.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 10 - Computation History Method]] from `.raw/sources/Sipser 18404 Lecture 10 - Computation History Method.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 11 - Recursion Theorem and Logic]] from `.raw/sources/Sipser 18404 Lecture 11 - Recursion Theorem and Logic.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 12 - Time Complexity]] from `.raw/sources/Sipser 18404 Lecture 12 - Time Complexity.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility]] from `.raw/sources/Sipser 18404 Lecture 14 - P and NP SAT Poly-Time Reducibility.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 15 - NP-Completeness]] from `.raw/sources/Sipser 18404 Lecture 15 - NP-Completeness.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 16 - Cook-Levin Theorem]] from `.raw/sources/Sipser 18404 Lecture 16 - Cook-Levin Theorem.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem]] from `.raw/sources/Sipser 18404 Lecture 17 - Space Complexity PSPACE Savitchs Theorem.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 18 - PSPACE-Completeness]] from `.raw/sources/Sipser 18404 Lecture 18 - PSPACE-Completeness.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 19 - Games Generalized Geography]] from `.raw/sources/Sipser 18404 Lecture 19 - Games Generalized Geography.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 20 - L and NL NL equals coNL]] from `.raw/sources/Sipser 18404 Lecture 20 - L and NL NL equals coNL.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 21 - Hierarchy Theorems]] from `.raw/sources/Sipser 18404 Lecture 21 - Hierarchy Theorems.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 22 - Provably Intractable Problems Oracles]] from `.raw/sources/Sipser 18404 Lecture 22 - Provably Intractable Problems Oracles.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 23 - Probabilistic Computation BPP]] from `.raw/sources/Sipser 18404 Lecture 23 - Probabilistic Computation BPP.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 24 - Probabilistic Computation continued]] from `.raw/sources/Sipser 18404 Lecture 24 - Probabilistic Computation continued.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 25 - Interactive Proof Systems IP]] from `.raw/sources/Sipser 18404 Lecture 25 - Interactive Proof Systems IP.srt`.
+- 2026-12-28 - Ingested source [[Sipser 18404 Lecture 26 - coNP subset of IP]] from `.raw/sources/Sipser 18404 Lecture 26 - coNP subset of IP.srt`.
